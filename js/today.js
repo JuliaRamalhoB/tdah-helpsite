@@ -12,25 +12,13 @@ import { aoTique } from './timer.js';
 import { chaveBloco } from './schedule.js';
 import { mascoteSVG } from './mascot.js';
 import { abrirCartaoHumor } from './mood.js';
-import { esc, icone, toast, soltarEstrelinhas } from './ui.js';
+import { esc, icone, toast, soltarEstrelinhas, confete } from './ui.js';
 import { formatCountdown, formatDuracao, formatDataLonga, segundosParaHora, toMinutes } from './time.js';
+import { PARABENS, DIA_COMPLETO, SUGESTOES_PAUSA, sortear, escolherFixo } from './messages.js';
+import { calcularSequencia } from './rewards.js';
 
 const RAIO = 96;
 const CIRCUNFERENCIA = 2 * Math.PI * RAIO;
-
-// Frases curtas e gentis ao concluir um bloco (a Fase 4 traz mais).
-const PARABENS = [
-  'Feito! Um passinho de cada vez.',
-  'Boa! Isso conta muito.',
-  'Mais um bloco no bolso!',
-  'Arrasou! Respira e segue.',
-  'Que orgulho desse foco!',
-  'Check! Você está indo bem.',
-];
-
-function sortear(lista) {
-  return lista[Math.floor(Math.random() * lista.length)];
-}
 
 export function montarHoje(el) {
   let ultimoTique = null;
@@ -39,6 +27,14 @@ export function montarHoje(el) {
 
   function feitosDoDia(dia) {
     return getEstado().progresso[dia]?.feitos ?? {};
+  }
+
+  // Selo pequeno com a sequência gentil (só aparece a partir de 2 dias).
+  function seloSequencia() {
+    const { dias } = calcularSequencia();
+    return dias >= 2
+      ? `<a class="selo selo-sequencia" href="#colecao">🌱 ${dias} dias seguidos</a>`
+      : '';
   }
 
   function desenharEstrutura() {
@@ -51,6 +47,7 @@ export function montarHoje(el) {
           <div>
             <p class="eyebrow">${esc(formatDataLonga(hoje))}</p>
             <h1>Oi, <span class="nome">${esc(perfil?.nome ?? '')}</span>!</h1>
+            ${seloSequencia()}
           </div>
           <div class="grupo-botoes hoje-acoes">
             <button type="button" class="botao botao--fantasma" data-fechar-dia>${icone('estrela')} Fechar o dia</button>
@@ -129,7 +126,7 @@ export function montarHoje(el) {
           <li class="bloco bloco--pausa bloco--${estado}">
             <div class="bloco-hora"><span>${b.inicio}</span></div>
             <div class="bloco-corpo">${icone('cha')}
-              <span><strong>Pausa</strong>${b.objetivo ? ` · ${esc(b.objetivo)}` : ''}${agora ? ' <span class="selo selo--manteiga">agora</span>' : ''}</span>
+              <span><strong>Pausa</strong> · ${esc(b.objetivo || `Ideia: ${escolherFixo(SUGESTOES_PAUSA, r.dia + b.id)}`)}${agora ? ' <span class="selo selo--manteiga">agora</span>' : ''}</span>
             </div>
           </li>`;
       }
@@ -204,7 +201,7 @@ export function montarHoje(el) {
         <div><dt>Volta às</dt><dd>${segundosParaHora(r.alvoS)}</dd></div>
         <div><dt>Depois</dt><dd>${esc(r.proximoBloco?.materia || '—')}</dd></div>`;
       agoraHTML = `<div class="bloco-corpo"><p class="bloco-materia">Pausa</p>
-        <p class="bloco-objetivo">${esc(r.atual.objetivo || 'Respira, bebe água, mexe o corpo.')}</p></div>`;
+        <p class="bloco-objetivo">${esc(r.atual.objetivo || escolherFixo(SUGESTOES_PAUSA, r.dia + r.atual.id))}</p></div>`;
     } else if (r.fase === 'livre') {
       detalhesHTML = `
         <div><dt>Próximo bloco</dt><dd>às ${r.proximoBloco.inicio}</dd></div>
@@ -272,7 +269,15 @@ export function montarHoje(el) {
       if (marcar) {
         if (getEstado().config.animacoes) soltarEstrelinhas(novo ?? check);
         felizAte = Date.now() + 3000;
-        toast(sortear(PARABENS));
+        // Foi o último bloco de estudo que faltava hoje? Celebração maior.
+        const feitosAgora = feitosDoDia(dia);
+        const estudos = ultimoTique.blocos.filter((b) => b.tipo === 'estudo');
+        if (estudos.length && estudos.every((b) => feitosAgora[chaveBloco(b)])) {
+          if (getEstado().config.animacoes) confete();
+          toast(sortear(DIA_COMPLETO), 4000);
+        } else {
+          toast(sortear(PARABENS));
+        }
       }
       return;
     }

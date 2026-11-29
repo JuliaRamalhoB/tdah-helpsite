@@ -70,6 +70,27 @@ export function icone(nome) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${estrela ? '' : TRACO}>${ICONES[nome] ?? ''}</svg>`;
 }
 
+// Confete rápido (≈1,5 s) para momentos grandes: dia completo, sticker novo.
+// Poucas peças e curto de propósito, para não distrair.
+export function confete(quantidade = 36) {
+  if (reduzirMovimento()) return;
+  const cores = ['#ffb3c8', '#ffd966', '#9fe2c6', '#cdb9ff', '#a9d6ff', '#ffc6a0'];
+  const caixa = document.createElement('div');
+  caixa.className = 'confete';
+  caixa.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < quantidade; i++) {
+    const p = document.createElement('i');
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.background = cores[i % cores.length];
+    p.style.animationDelay = `${Math.random() * 250}ms`;
+    p.style.setProperty('--deriva', `${(Math.random() - 0.5) * 160}px`);
+    p.style.setProperty('--giro', `${Math.random() * 720 - 360}deg`);
+    caixa.append(p);
+  }
+  document.body.append(caixa);
+  setTimeout(() => caixa.remove(), 1900);
+}
+
 // Estrelinhas que "saltam" de um ponto do ecrã (ao marcar um bloco).
 export function soltarEstrelinhas(elemento, quantidade = 6) {
   if (reduzirMovimento()) return;

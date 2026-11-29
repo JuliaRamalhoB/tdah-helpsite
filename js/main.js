@@ -18,32 +18,24 @@ import { montarCronograma } from './editor.js';
 import { montarQuestoes } from './questions.js';
 import { montarPixels } from './pixels.js';
 import { verificarFimDoDia } from './mood.js';
+import { montarColecao } from './collection.js';
+import { idsGanhos, STICKERS } from './rewards.js';
+import { baixarBackup, lerBackup, aplicarBackup } from './backup.js';
+import { SUGESTOES_PAUSA, sortear } from './messages.js';
 import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
 import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
 import { mascoteSVG } from './mascot.js';
-import { esc, icone, toast } from './ui.js';
+import { esc, icone, toast, confete } from './ui.js';
 import { formatCountdown } from './time.js';
 
 const app = document.getElementById('app');
-
-// Telas ainda por fazer mostram um cartão "em breve".
-function telaEmBreve(titulo, fase) {
-  return (el) => {
-    el.innerHTML = `
-      <div class="card vazio em-breve">
-        ${mascoteSVG(getEstado().perfil?.mascote, 'dormindo')}
-        <h2>${titulo}</h2>
-        <p>Esta parte chega na ${fase}. Por enquanto, o mascote está guardando o lugar.</p>
-      </div>`;
-    return () => {};
-  };
-}
 
 const ROTAS = {
   hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
   questoes: { titulo: 'Questões', icone: 'questoes', montar: montarQuestoes },
   humor: { titulo: 'Humor', icone: 'humor', montar: montarPixels },
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
+  colecao: { titulo: 'Coleção', icone: 'estrela', montar: montarColecao },
 };
 
 let desmontarTela = null;
@@ -52,6 +44,7 @@ let shellMontado = false;
 // o primeiro aviso do Supabase pode ser "sem sessão" e tem de mostrar o login.
 let usuarioAtual;
 let pararTitulo = null;
+let stickersConhecidos = null; // para avisar quando aparece um sticker novo
 
 // ---------- Moldura (menu + área da tela) ----------
 function montarShell() {
@@ -114,6 +107,17 @@ function abrirDialogoPerfil() {
         <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
       <p class="suave" style="font-size:.88rem">Também pergunta quando o último bloco do dia termina.</p>
 
+      <h2 style="margin:32px 0 8px">Seus dados</h2>
+      <p class="aviso-local">${nuvemAtiva
+        ? 'Seus dados ficam guardados neste navegador e na sua conta (nuvem). Mesmo assim, vale baixar um backup de vez em quando.'
+        : '⚠️ Seus dados vivem SÓ neste navegador. Se limpar o navegador ou trocar de computador, eles somem. Baixe um backup de vez em quando!'}</p>
+      <div class="grupo-botoes">
+        <button type="button" class="botao botao--secundario" data-backup>${icone('baixar')} Baixar backup</button>
+        <label class="botao botao--secundario">${icone('subir')} Restaurar backup
+          <input type="file" accept=".json,application/json" class="visually-hidden" data-restaurar></label>
+      </div>
+      <p class="suave" style="font-size:.88rem" data-msg-backup></p>
+
       ${nuvemAtiva ? `<div class="grupo-botoes" style="margin-top:20px">
         <button type="button" class="botao botao--secundario" data-sair>${icone('sair')} Sair da conta</button></div>` : ''}
     </div>`;
@@ -133,8 +137,26 @@ function abrirDialogoPerfil() {
   dialogo.onclick = async (e) => {
     if (e.target.closest('[data-fechar]')) dialogo.close();
     if (e.target.closest('[data-sair]')) { dialogo.close(); await sair(); }
+    if (e.target.closest('[data-backup]')) baixarBackup();
   };
-  dialogo.onchange = (e) => {
+  dialogo.onchange = async (e) => {
+    if ('restaurar' in e.target.dataset) {
+      const arquivo = e.target.files[0];
+      e.target.value = '';
+      if (!arquivo) return;
+      const r = await lerBackup(arquivo);
+      const msg = dialogo.querySelector('[data-msg-backup]');
+      if (!r.ok) { msg.textContent = r.mensagem; return; }
+      if (!confirm(`${r.mensagem}. Restaurar substitui TODOS os dados atuais por estes. Continuar?`)) return;
+      aplicarBackup(r.dados);
+      stickersConhecidos = idsGanhos();
+      dialogo.close();
+      aplicarTema(getEstado().perfil?.tema);
+      aplicarAnimacoes(getEstado().config.animacoes);
+      montarShell();
+      toast('Backup restaurado ✨');
+      return;
+    }
     if ('horaFechar' in e.target.dataset) {
       if (e.target.value) atualizar((estado) => { estado.config.horaFechar = e.target.value; });
       return;
@@ -184,7 +206,7 @@ function ligarAvisos() {
       const config = getEstado().config;
       if (faseAnterior === 'estudo' && fase === 'pausa') {
         avisarTransicao(true, config);
-        toast('Hora da pausa! Levanta, bebe água 💧', 5000);
+        toast(`Hora da pausa! ${r.atual.objetivo || sortear(SUGESTOES_PAUSA)}`, 6000);
       } else if (faseAnterior === 'pausa' && fase === 'estudo') {
         avisarTransicao(false, config);
         toast(`Bora voltar? Agora: ${r.atual.materia} ✨`, 5000);
@@ -205,6 +227,7 @@ function ligarAvisos() {
 }
 
 function abrirSite() {
+  stickersConhecidos = idsGanhos();
   aplicarTema(getEstado().perfil?.tema);
   aplicarAnimacoes(getEstado().config.animacoes);
   montarShell();
@@ -243,6 +266,23 @@ aoMudar((estado, origem) => {
   if (!estado.perfil) return;
   aplicarTema(estado.perfil.tema);
   if (shellMontado) montarShell();
+});
+
+// Sticker novo? Só conta para alterações feitas AQUI (não as que chegam da
+// nuvem), e espera um pouco para não tapar a mensagem do check.
+aoMudar((_estado, origem) => {
+  if (!stickersConhecidos) return;
+  const agora = idsGanhos();
+  if (origem === 'local') {
+    const novos = STICKERS.filter((s) => agora.has(s.id) && !stickersConhecidos.has(s.id));
+    if (novos.length) {
+      setTimeout(() => {
+        toast(`Sticker novo: ${novos.map((s) => s.nome).join(', ')}! Veja na Coleção 🎉`, 4500);
+        if (getEstado().config.animacoes) confete();
+      }, 2200);
+    }
+  }
+  stickersConhecidos = agora;
 });
 
 aoMudarEstadoSync((estado) => {
@@ -284,6 +324,16 @@ async function arrancar() {
       if (id) iniciarComUsuario(id);
       else fecharSessao();
     }, 0);
+  });
+}
+
+// ---------- Funcionar offline (PWA) ----------
+// O service worker (sw.js) guarda os ficheiros do site para abrir sem
+// internet. Caminho RELATIVO ('sw.js'): assim funciona também dentro de
+// /tdah-helpsite/ no GitHub Pages.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((erro) => console.warn('Service worker falhou:', erro));
   });
 }
 

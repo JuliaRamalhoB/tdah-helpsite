@@ -1,0 +1,82 @@
+/* =========================================================
+   collection.css — tela Coleção, selo de sequência e confete.
+   ========================================================= */
+
+.colecao-topo {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 320px);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.colecao-topo > * { min-width: 0; }
+@media (max-width: 980px) { .colecao-topo { grid-template-columns: 1fr; } }
+
+.semana-resumo { display: grid; gap: 20px; }
+.semana-resumo-cabeca { display: flex; align-items: center; gap: 18px; }
+.semana-resumo-cabeca svg { width: 96px; height: 96px; flex: none; }
+.semana-resumo-cabeca h2 { font-size: 1.45rem; }
+.semana-resumo-cabeca p { margin: 6px 0 0; }
+
+.numeros-semana { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; }
+.numeros-semana > div { padding: 14px; border-radius: var(--raio-m); background: var(--acento-suave); text-align: center; }
+.numeros-semana dt { font-size: .85rem; color: var(--tinta); }
+.numeros-semana dd { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; font-size: 2rem; }
+
+.sequencia-card { display: grid; align-content: center; text-align: center; gap: 4px; }
+.sequencia-card p { margin: 0; }
+.sequencia-numero { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.3rem; }
+.sequencia-numero span { font-size: 3.6rem; line-height: 1; color: var(--acento-tinta); display: block; }
+.descanso { margin-top: 12px !important; padding: 10px 12px; border-radius: var(--raio-m); background: #fff4d1; font-size: .9rem; }
+.descanso.usado { background: var(--papel); color: var(--tinta-suave); }
+
+.album { display: grid; gap: 22px; }
+.album-cabeca { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+.album-cabeca h2 { font-size: 1.4rem; }
+.album-cabeca h2 .suave { font-size: 1rem; font-weight: 500; margin-left: 6px; }
+.estrelas-total { margin: 0; font-family: var(--fonte-titulo); font-size: 1.1rem; }
+.estrelas-total .suave { font-family: var(--fonte-texto); font-size: .85rem; }
+
+.stickers {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px;
+}
+.stickers li {
+  display: grid; justify-items: center; gap: 4px;
+  padding: 16px 10px 14px;
+  border-radius: var(--raio-m);
+  background: var(--papel);
+  text-align: center;
+}
+.stickers li strong { font-family: var(--fonte-titulo); font-weight: 600; }
+.stickers li .suave { font-size: .8rem; line-height: 1.3; }
+.stickers li.ganho { background: var(--branco); box-shadow: 0 0 0 2px var(--linha); }
+.stickers li.ganho:nth-child(odd) .sticker { transform: rotate(-6deg); }
+.stickers li.ganho:nth-child(even) .sticker { transform: rotate(5deg); }
+
+.sticker { width: 76px; height: 76px; overflow: visible; filter: drop-shadow(0 4px 4px rgb(58 44 64 / .18)); transition: transform var(--medio) var(--mola); }
+/* O contorno branco grosso por baixo dá o efeito de autocolante recortado. */
+.sticker-contorno * { stroke: #fff !important; stroke-width: 9 !important; stroke-linejoin: round; fill: #fff; }
+.stickers li.ganho:hover .sticker { transform: rotate(0) scale(1.1); }
+/* Bloqueado: silhueta cinzenta, para dar curiosidade sem "castigar". */
+.sticker--bloqueado { filter: grayscale(1) opacity(.35); }
+.sticker--bloqueado .sticker-contorno { display: none; }
+
+.mini-barra { width: 80%; height: 8px; border-radius: 999px; background: var(--linha); overflow: hidden; margin-top: 4px; }
+.mini-barra > span { display: block; height: 100%; background: var(--acento-tinta); border-radius: inherit; }
+
+/* Selo da sequência no topo da tela Hoje. */
+.selo-sequencia { margin-top: 8px; text-decoration: none; font-size: .9rem; padding: 4px 12px; }
+
+/* Botão que é um <label> com input escondido (restaurar backup). */
+label.botao:focus-within { outline: 3px solid var(--acento-tinta); outline-offset: 3px; }
+
+/* ---------- Confete ---------- */
+.confete { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+.confete i {
+  position: absolute; top: -12px;
+  width: 9px; height: 14px; border-radius: 3px;
+  animation: cair 1.5s cubic-bezier(.25, .6, .4, 1) forwards;
+}
+@keyframes cair {
+  to { transform: translate(var(--deriva), 105vh) rotate(var(--giro)); opacity: .9; }
+}

@@ -75,6 +75,15 @@ export function substituir(novo) {
   avisar('nuvem');
 }
 
+// Restaurar um backup: troca TUDO e conta como alteração nova (origem
+// 'local'), para que a sincronização envie o backup para a nuvem.
+export function restaurar(dados) {
+  estado = completar(dados);
+  estado.atualizadoEm = Date.now();
+  gravar();
+  avisar('local');
+}
+
 function gravar() {
   if (!usuarioId) return;
   try {
