@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v6';
+const VERSAO = 'estudinho-v7';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -69,7 +69,11 @@ const ARQUIVOS = [
 const EXTERNOS_GUARDAVEIS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', (evento) => {
-  evento.waitUntil(caches.open(VERSAO).then((cache) => cache.addAll(ARQUIVOS)));
+  // cache: 'reload' = buscar ao servidor, ignorando a cache normal do
+  // navegador (o GitHub Pages manda guardar os ficheiros 10 minutos, e
+  // sem isto a versão nova podia guardar cópias velhas).
+  evento.waitUntil(caches.open(VERSAO).then((cache) =>
+    cache.addAll(ARQUIVOS.map((a) => new Request(a, { cache: 'reload' })))));
   self.skipWaiting(); // a versão nova assume logo, sem esperar fechar abas
 });
 
@@ -98,7 +102,10 @@ self.addEventListener('fetch', (evento) => {
 async function redePrimeiro(pedido) {
   const cache = await caches.open(VERSAO);
   try {
-    const resposta = await fetch(pedido);
+    // cache: 'no-cache' = pergunta sempre ao servidor se há versão nova
+    // (se não houver, ele responde "igual" num instante). Assim uma
+    // atualização aparece logo, sem esperar os 10 min do GitHub.
+    const resposta = await fetch(pedido.url, { cache: 'no-cache' });
     if (resposta.ok) cache.put(pedido, resposta.clone());
     return resposta;
   } catch {
