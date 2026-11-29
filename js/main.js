@@ -24,6 +24,7 @@ import { idsGanhos, STICKERS } from './rewards.js';
 import { baixarBackup, lerBackup, aplicarBackup } from './backup.js';
 import { SUGESTOES_PAUSA, sortear } from './messages.js';
 import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
+import { fecharRelogioFlutuante } from './floating.js';
 import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
 import { mascoteSVG } from './mascot.js';
 import { esc, icone, toast, confete } from './ui.js';
@@ -255,6 +256,7 @@ async function iniciarComUsuario(id) {
 
 function fecharSessao() {
   pararRelogio();
+  fecharRelogioFlutuante(); // ao sair da conta, o widget também fecha
   pararTitulo?.();
   pararSync();
   desmontarTela?.();

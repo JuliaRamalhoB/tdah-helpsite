@@ -56,6 +56,7 @@ const ICONES = {
   foco: `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>`,
   sair: `<path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 16l-4-4 4-4M6 12h9.5"/>`,
   fechar: `<path d="M6 6l12 12M18 6L6 18"/>`,
+  janela: `<rect x="3" y="4.5" width="18" height="15" rx="3"/><rect x="11.5" y="11.5" width="7" height="5.5" rx="1.5" fill="currentColor"/>`,
   mais: `<path d="M12 5v14M5 12h14"/>`,
   editar: `<path d="M4.5 19.5l1-4L15.8 5.2a1.8 1.8 0 0 1 2.6 0l.4.4a1.8 1.8 0 0 1 0 2.6L8.5 18.5z"/>`,
   lixo: `<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12.2h9.4l.8-12.2"/>`,

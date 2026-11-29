@@ -17,6 +17,8 @@ import { formatCountdown, formatDuracao, formatDataLonga, segundosParaHora, toMi
 import { PARABENS, DIA_COMPLETO, SUGESTOES_PAUSA, sortear, escolherFixo } from './messages.js';
 import { calcularSequencia } from './rewards.js';
 import { objetivosDoDia, progressoDe } from './goals.js';
+import { contagem, somar, desfazer, podeDesfazer } from './counter.js';
+import { flutuanteSuportado, abrirRelogioFlutuante } from './floating.js';
 
 const RAIO = 96;
 const CIRCUNFERENCIA = 2 * Math.PI * RAIO;
@@ -52,6 +54,7 @@ export function montarHoje(el) {
           </div>
           <div class="grupo-botoes hoje-acoes">
             <button type="button" class="botao botao--fantasma" data-fechar-dia>${icone('estrela')} Fechar o dia</button>
+            ${cronograma.length && flutuanteSuportado() ? `<button type="button" class="botao botao--fantasma" data-flutuante title="Um relógio pequenino que fica por cima das outras abas">${icone('janela')} Relógio flutuante</button>` : ''}
             ${cronograma.length ? `<button type="button" class="botao botao--secundario" data-foco>${icone('foco')} <span>Modo foco</span></button>` : ''}
           </div>
         </header>
@@ -74,6 +77,7 @@ export function montarHoje(el) {
               </div>
               <dl class="relogio-detalhes" data-detalhes></dl>
               <div class="agora-bloco" data-agora></div>
+              <div class="foco-questoes" data-foco-questoes></div>
             </article>
             <div class="coluna-blocos">
               <div class="card progresso-card" data-progresso></div>
@@ -252,6 +256,14 @@ export function montarHoje(el) {
       agoraEl.dataset.html = agoraHTML;
     }
 
+    // Contador de questões do modo foco (o CSS só o mostra no modo foco).
+    const fq = el.querySelector('[data-foco-questoes]');
+    const fqHTML = contadorFocoHTML(r);
+    if (fq.dataset.html !== fqHTML) {
+      fq.innerHTML = fqHTML;
+      fq.dataset.html = fqHTML;
+    }
+
     // Humor do mascote: feliz logo após um check; a dormir nas pausas, nos
     // intervalos sem bloco ('livre') e no dia sem blocos. Só fica "em foco"
     // quando há mesmo um bloco de estudo a decorrer.
@@ -266,6 +278,26 @@ export function montarHoje(el) {
       mascoteEl.innerHTML = mascoteSVG(perfil?.mascote, humor, { classe });
       mascoteEl.dataset.chave = chaveMascote;
     }
+  }
+
+  // ---------- Contador de questões dentro do modo foco ----------
+  // Conta para a matéria do bloco de estudo atual (fora de um bloco: "Geral").
+  // Os números são os MESMOS da tela Questões (usa o counter.js).
+  function materiaDoFoco(r) {
+    return r.fase === 'estudo' ? (r.atual.materia || 'Geral') : 'Geral';
+  }
+
+  function contadorFocoHTML(r) {
+    const materia = materiaDoFoco(r);
+    const { acertos, erros } = contagem(r.dia, materia);
+    return `
+      <p class="foco-questoes-titulo"><span>Questões de <strong>${esc(materia)}</strong> hoje</span>
+        <span class="num">${acertos} certas · ${erros} erradas</span></p>
+      <div class="foco-questoes-botoes">
+        <button type="button" class="botao" data-foco-somar="acertos">+1 acertei</button>
+        <button type="button" class="botao grande--erro" data-foco-somar="erros">+1 errei</button>
+        <button type="button" class="botao botao--fantasma" data-foco-desfazer ${podeDesfazer() ? '' : 'disabled'}>↶ Desfazer</button>
+      </div>`;
   }
 
   function aoAtualizarTique(r) {
@@ -310,6 +342,25 @@ export function montarHoje(el) {
           toast(sortear(PARABENS));
         }
       }
+      return;
+    }
+    const somarBotao = e.target.closest('[data-foco-somar]');
+    if (somarBotao && ultimoTique) {
+      const campo = somarBotao.dataset.focoSomar;
+      somar(ultimoTique.dia, materiaDoFoco(ultimoTique), campo);
+      // O contador foi redesenhado: devolve o foco ao mesmo botão.
+      const novo = el.querySelector(`[data-foco-somar="${campo}"]`);
+      novo?.focus();
+      if (getEstado().config.animacoes) novo?.classList.add('pulo');
+      return;
+    }
+    if (e.target.closest('[data-foco-desfazer]')) {
+      if (desfazer()) toast('Desfeito ↶');
+      el.querySelector('[data-foco-desfazer]')?.focus();
+      return;
+    }
+    if (e.target.closest('[data-flutuante]')) {
+      abrirRelogioFlutuante().catch(() => toast('Não consegui abrir o relógio flutuante 😕'));
       return;
     }
     if (e.target.closest('[data-foco]')) alternarFoco();

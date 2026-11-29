@@ -1,0 +1,62 @@
+/* =========================================================
+   floating.css — duas coisas pequenas:
+   1) o relógio flutuante (a janelinha por cima das outras abas);
+   2) o contador de questões dentro do modo foco.
+   ========================================================= */
+
+/* ---------- 1) Relógio flutuante ---------- */
+/* A janela é minúscula (≈260×150): sem margens, sem barras de scroll. */
+.flutuante-body {
+  min-height: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.flutuante {
+  display: flex; align-items: center; gap: 10px;
+  width: calc(100vw - 20px);
+  height: calc(100vh - 20px);
+  padding: 10px 14px;
+  border-radius: var(--raio-m);
+  background: var(--branco);
+  box-shadow: 0 0 0 2px var(--linha);
+}
+/* Na pausa, o mesmo amarelinho do relógio grande. */
+.flutuante[data-fase="pausa"] { background: #fff4d1; }
+[data-modo="escuro"] .flutuante[data-fase="pausa"] { background: #3d3424; }
+
+.flutuante-mascote { flex: none; width: 30%; max-width: 90px; }
+.flutuante-mascote svg { width: 100%; height: auto; display: block; }
+.flutuante-texto { min-width: 0; flex: 1; }
+.flutuante-tempo {
+  margin: 0;
+  font-family: var(--fonte-titulo); font-weight: 600;
+  /* Cresce se esticares a janela. */
+  font-size: clamp(1.8rem, 16vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.flutuante-rotulo,
+.flutuante-materia {
+  margin: 2px 0 0;
+  font-size: .85rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.flutuante-rotulo { color: var(--tinta-suave); font-family: var(--fonte-titulo); }
+.flutuante-materia { font-weight: 700; }
+
+/* ---------- 2) Contador de questões no modo foco ---------- */
+/* Fora do modo foco não aparece (a tela Questões já faz isso). */
+.foco-questoes { display: none; }
+.modo-foco .foco-questoes {
+  display: grid; gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: var(--raio-m);
+  border: 2px dashed var(--linha);
+}
+.foco-questoes-titulo { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.foco-questoes-titulo .num { font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.foco-questoes-botoes { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }

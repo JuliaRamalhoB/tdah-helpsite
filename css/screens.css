@@ -232,7 +232,7 @@
 .modo-foco .tela { max-width: none; min-height: 100vh; display: grid; align-content: center; }
 .modo-foco .hoje-topo { justify-content: center; margin-bottom: 24px; }
 .modo-foco .hoje-grid { grid-template-columns: 1fr; justify-items: center; }
-.modo-foco .relogio-card { position: static; width: min(100%, 520px); }
+.modo-foco .relogio-card { position: relative; top: auto; width: min(100%, 520px); }
 .modo-foco .anel-wrap { width: min(100%, 360px); }
 .modo-foco .agora-bloco {
   display: flex; align-items: center; gap: 16px;

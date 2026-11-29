@@ -16,7 +16,7 @@ abre sem internet.
 
 | Tela | O que tem |
 |---|---|
-| **Hoje** | Blocos do dia com checkbox grande, progresso, relógio até a pausa, modo foco, sugestões de pausa, resumo dos objetivos |
+| **Hoje** | Blocos do dia com checkbox grande, progresso, relógio até a pausa, modo foco (com contador de questões), relógio flutuante, sugestões de pausa, resumo dos objetivos |
 | **Objetivos** | Metas pessoais por dia, fora do cronograma: tarefa (feito/não feito), número (+1 até a meta) ou questões (conta sozinho pelo contador); evolução dos últimos 7 dias |
 | **Questões** | "+1 acertei" / "+1 errei", desfazer, correção manual, gráfico da semana |
 | **Humor** | "Como foi o dia?" (2 perguntas, 5 carinhas) → mood pixels por mês e por ano |
@@ -26,6 +26,12 @@ abre sem internet.
 No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
 (gatinho, panda, cogumelo, nuvem, robô ou dino), **modo noturno**,
 som/animações, hora do "fechar o dia", **backup** e sair da conta.
+
+### Relógio flutuante
+Na tela Hoje, **Relógio flutuante** abre uma janelinha que fica por cima de
+todas as abas e programas (como um widget), com o tempo até a pausa.
+- Funciona no **Chrome e Edge** (versão 116+). Noutros navegadores o botão não aparece.
+- Fecha se fechares a aba do Estudinho (podes deixá-la noutra aba, só não a fechas).
 
 ---
 
@@ -162,6 +168,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/schedule.js`, `js/csv.js` | Importar, validar e exportar o cronograma |
 | `js/timer.js` | Cálculo do relógio e "tique-taque" global |
 | `js/today.js` | Tela Hoje |
+| `js/floating.js` | Relógio flutuante (Picture-in-Picture) |
 | `js/editor.js` | Tela Cronograma |
 | `js/counter.js` | Dados do contador de questões e resumos |
 | `js/questions.js` | Tela Questões |
