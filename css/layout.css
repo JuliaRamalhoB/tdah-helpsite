@@ -1,0 +1,137 @@
+/* =========================================================
+   layout.css — a "moldura" do site: fundo, barra lateral, área principal.
+   Pensado primeiro para computador (barra lateral à esquerda). Em ecrãs
+   estreitos a barra vira uma navegação inferior, só por segurança.
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  background-color: var(--papel);
+  /* Pontinhos de bullet journal: um gradiente radial pequeno que se repete. */
+  background-image: radial-gradient(var(--pontos) 1.3px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Anel de foco bem visível para quem navega com teclado. */
+:focus-visible {
+  outline: 3px solid var(--acento-tinta);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.carregando {
+  display: grid; place-items: center;
+  min-height: 100vh; margin: 0;
+  font-family: var(--fonte-titulo);
+  color: var(--tinta-suave);
+}
+
+/* ---------- Moldura principal ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky; top: 0;
+  height: 100vh;
+  display: flex; flex-direction: column; gap: 28px;
+  padding: 28px 20px;
+  background: var(--papel-2);
+  border-right: 2px dashed var(--linha);
+}
+
+.marca {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+}
+.marca svg { width: 52px; height: 52px; flex: none; }
+
+.nav { display: flex; flex-direction: column; gap: 6px; }
+
+.nav a {
+  display: flex; align-items: center; gap: 12px;
+  min-height: var(--toque);
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: var(--tinta);
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 1.08rem;
+  text-decoration: none;
+  transition: background var(--rapido), transform var(--rapido) var(--mola);
+}
+.nav a svg { width: 24px; height: 24px; flex: none; }
+.nav a:hover { background: var(--acento-suave); transform: translateX(3px); }
+.nav a[aria-current="page"] {
+  background: var(--branco);
+  box-shadow: var(--sombra-sticker);
+}
+.nav a[aria-current="page"] svg { color: var(--acento-tinta); }
+
+.sidebar-pe { margin-top: auto; display: grid; gap: 10px; }
+
+.estado-sync {
+  font-size: .85rem;
+  color: var(--tinta-suave);
+  display: flex; align-items: center; gap: 6px;
+  padding-left: 6px;
+}
+.estado-sync::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: #8fcfae;
+}
+.estado-sync[data-estado="sincronizando"]::before { background: var(--manteiga); }
+.estado-sync[data-estado="offline"]::before { background: #c9bcc9; }
+
+.tela {
+  padding: 40px clamp(20px, 4vw, 56px) 64px;
+  max-width: 1180px;
+  width: 100%;
+  outline: none;
+}
+
+/* ---------- Ecrãs estreitos: navegação em baixo ---------- */
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; inset: auto 0 0 0; top: auto;
+    height: auto; z-index: 20;
+    flex-direction: row; padding: 8px;
+    border-right: 0; border-top: 2px dashed var(--linha);
+  }
+  .marca, .sidebar-pe { display: none; }
+  .nav { flex-direction: row; width: 100%; justify-content: space-around; }
+  .nav a { flex-direction: column; gap: 2px; font-size: .78rem; padding: 6px 10px; border-radius: 18px; }
+  .nav a:hover { transform: none; }
+  .tela { padding: 24px 16px 110px; }
+}

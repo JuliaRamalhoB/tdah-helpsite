@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="morango">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudinho</title>
+  <meta name="description" content="Um cantinho fofo para estudar com foco, um bloco de cada vez.">
+  <!-- Caminhos SEM "/" no início: assim funcionam tanto em localhost como em
+       juliaramalhoB.github.io/tdah-helpsite/ (que está numa subpasta). -->
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+  <!-- Fontes arredondadas: Fredoka para títulos e números, Nunito para texto. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <!-- Tudo é desenhado pelo JavaScript (js/main.js) dentro desta div. -->
+  <div id="app">
+    <p class="carregando">Carregando…</p>
+  </div>
+
+  <!-- Mensagens curtinhas ("toasts"). aria-live faz o leitor de tela anunciar. -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- type="module" permite usar import/export entre ficheiros sem build step. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

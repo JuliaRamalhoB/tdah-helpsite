@@ -1,0 +1,277 @@
+// =========================================================
+// main.js — o ponto de partida. Decide o que mostrar:
+//   1) sem sessão            → tela de login (auth.js)
+//   2) com sessão, sem perfil → criar perfil (profile.js)
+//   3) tudo pronto           → o site, com menu e telas
+// Também cuida do "roteamento": #hoje, #cronograma... na barra de endereço.
+// Uso o "#" porque o GitHub Pages só serve ficheiros: com # o navegador
+// nunca pede ao servidor uma página que não existe.
+// =========================================================
+
+import { nuvemAtiva, getCliente } from './supabase.js';
+import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
+import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
+import { montarEntrada, sair } from './auth.js';
+import { montarFormPerfil, aplicarTema, aplicarAnimacoes } from './profile.js';
+import { montarHoje } from './today.js';
+import { montarCronograma } from './editor.js';
+import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
+import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
+import { mascoteSVG } from './mascot.js';
+import { esc, icone, toast } from './ui.js';
+import { formatCountdown } from './time.js';
+
+const app = document.getElementById('app');
+
+// Telas ainda por fazer mostram um cartão "em breve".
+function telaEmBreve(titulo, fase) {
+  return (el) => {
+    el.innerHTML = `
+      <div class="card vazio em-breve">
+        ${mascoteSVG(getEstado().perfil?.mascote, 'dormindo')}
+        <h2>${titulo}</h2>
+        <p>Esta parte chega na ${fase}. Por enquanto, o mascote está guardando o lugar.</p>
+      </div>`;
+    return () => {};
+  };
+}
+
+const ROTAS = {
+  hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
+  questoes: { titulo: 'Questões', icone: 'questoes', montar: telaEmBreve('Contador de questões', 'Fase 2') },
+  humor: { titulo: 'Humor', icone: 'humor', montar: telaEmBreve('Mood pixels', 'Fase 3') },
+  cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
+};
+
+let desmontarTela = null;
+let shellMontado = false;
+// undefined = "ainda não sei"; null = "sem sessão". A diferença importa:
+// o primeiro aviso do Supabase pode ser "sem sessão" e tem de mostrar o login.
+let usuarioAtual;
+let pararTitulo = null;
+
+// ---------- Moldura (menu + área da tela) ----------
+function montarShell() {
+  const { perfil } = getEstado();
+  app.innerHTML = `
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="marca" href="#hoje">${mascoteSVG(perfil.mascote, 'feliz')}<span>Estudinho</span></a>
+        <nav class="nav" aria-label="Principal">
+          ${Object.entries(ROTAS).map(([id, r]) => `<a href="#${id}" data-rota="${id}">${icone(r.icone)}<span>${r.titulo}</span></a>`).join('')}
+        </nav>
+        <div class="sidebar-pe">
+          <button type="button" class="botao botao--secundario" data-abrir-perfil>${icone('perfil')} ${esc(perfil.nome)}</button>
+          <span class="estado-sync" data-sync data-estado="ok">${nuvemAtiva ? 'sincronizado' : 'modo local'}</span>
+        </div>
+      </aside>
+      <main id="tela" class="tela" tabindex="-1"></main>
+    </div>
+    <dialog class="dialogo" data-dialogo-perfil aria-label="Perfil e preferências"></dialog>`;
+  shellMontado = true;
+  app.querySelector('[data-abrir-perfil]').addEventListener('click', abrirDialogoPerfil);
+  rotear();
+}
+
+function rotear() {
+  if (!shellMontado) return;
+  const id = location.hash.slice(1);
+  const rota = ROTAS[id] ? id : 'hoje';
+  if (!ROTAS[id]) history.replaceState(null, '', '#hoje');
+
+  desmontarTela?.();
+  const tela = document.getElementById('tela');
+  desmontarTela = ROTAS[rota].montar(tela);
+  app.querySelectorAll('[data-rota]').forEach((a) => {
+    if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  // Leva o foco para a tela nova (ajuda quem usa leitor de tela/teclado).
+  tela.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', rotear);
+
+// ---------- Diálogo de perfil e preferências ----------
+function abrirDialogoPerfil() {
+  const dialogo = app.querySelector('[data-dialogo-perfil]');
+  const { perfil, config } = getEstado();
+  dialogo.innerHTML = `
+    <div class="dialogo-corpo">
+      <button type="button" class="botao botao--fantasma botao--icone dialogo-fechar" data-fechar aria-label="Fechar">${icone('fechar')}</button>
+      <h2 style="margin-bottom:20px">Seu perfil</h2>
+      <div data-form-perfil></div>
+
+      <h2 style="margin:32px 0 8px">Preferências</h2>
+      <label class="interruptor"><span>Som suave nos avisos de pausa</span><input type="checkbox" data-config="som" ${config.som ? 'checked' : ''}></label>
+      <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
+      <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
+      <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
+
+      ${nuvemAtiva ? `<div class="grupo-botoes" style="margin-top:20px">
+        <button type="button" class="botao botao--secundario" data-sair>${icone('sair')} Sair da conta</button></div>` : ''}
+    </div>`;
+
+  montarFormPerfil(dialogo.querySelector('[data-form-perfil]'), {
+    perfil,
+    textoBotao: 'Salvar perfil',
+    aoSalvar: (novo) => {
+      atualizar((e) => { e.perfil = novo; });
+      aplicarTema(novo.tema);
+      dialogo.close();
+      montarShell(); // redesenha o menu com o nome/mascote novos
+      toast('Perfil salvo 💛');
+    },
+  });
+
+  dialogo.onclick = async (e) => {
+    if (e.target.closest('[data-fechar]')) dialogo.close();
+    if (e.target.closest('[data-sair]')) { dialogo.close(); await sair(); }
+  };
+  dialogo.onchange = (e) => {
+    const chave = e.target.dataset.config;
+    if (!chave) return;
+    atualizar((estado) => { estado.config[chave] = e.target.checked; });
+    if (chave === 'animacoes') aplicarAnimacoes(e.target.checked);
+    if (chave === 'som' && e.target.checked) tocarSino(true); // amostra do som
+  };
+  // Ao fechar sem salvar, volta ao tema guardado (a pré-visualização pode tê-lo mudado).
+  dialogo.onclose = () => aplicarTema(getEstado().perfil?.tema);
+  dialogo.showModal();
+}
+
+// ---------- Primeiro perfil ----------
+function montarOnboarding() {
+  shellMontado = false;
+  app.innerHTML = `
+    <main class="entrada">
+      <section class="card entrada-card entrada-card--largo">
+        <span class="fita">boas-vindas!</span>
+        <h1 style="margin-bottom:4px">Vamos deixar tudo com a sua cara</h1>
+        <p class="subtitulo">Dá para mudar depois, a qualquer momento.</p>
+        <div data-form-perfil></div>
+      </section>
+    </main>`;
+  montarFormPerfil(app.querySelector('[data-form-perfil]'), {
+    perfil: null,
+    textoBotao: 'Começar a estudar',
+    aoSalvar: (perfil) => {
+      atualizar((e) => { e.perfil = perfil; });
+      aplicarTema(perfil.tema);
+      abrirSite();
+    },
+  });
+}
+
+// ---------- Avisos de pausa e título da aba ----------
+// Fica ligado em qualquer tela (não só no "Hoje"), por isso mora aqui.
+function ligarAvisos() {
+  let faseAnterior = null;
+  pararTitulo?.();
+  pararTitulo = aoTique((r) => {
+    const fase = r.fase;
+    if (faseAnterior && faseAnterior !== fase) {
+      const config = getEstado().config;
+      if (faseAnterior === 'estudo' && fase === 'pausa') {
+        avisarTransicao(true, config);
+        toast('Hora da pausa! Levanta, bebe água 💧', 5000);
+      } else if (faseAnterior === 'pausa' && fase === 'estudo') {
+        avisarTransicao(false, config);
+        toast(`Bora voltar? Agora: ${r.atual.materia} ✨`, 5000);
+      }
+    }
+    faseAnterior = fase;
+
+    // O tempo no título da aba ajuda a ver quanto falta mesmo noutra aba.
+    if (fase === 'estudo' || fase === 'pausa' || fase === 'livre') {
+      document.title = `${formatCountdown(r.alvoS - r.agoraS)} ${r.rotulo} · Estudinho`;
+    } else {
+      document.title = 'Estudinho';
+    }
+  });
+}
+
+function abrirSite() {
+  aplicarTema(getEstado().perfil?.tema);
+  aplicarAnimacoes(getEstado().config.animacoes);
+  montarShell();
+  iniciarRelogio();
+  ligarAvisos();
+}
+
+// ---------- Arranque ----------
+async function iniciarComUsuario(id) {
+  carregar(id);
+  aplicarTema(getEstado().perfil?.tema);
+  if (nuvemAtiva) {
+    app.innerHTML = '<p class="carregando">Buscando seus dados…</p>';
+    await iniciarSync(id);
+  }
+  if (getEstado().perfil) abrirSite();
+  else montarOnboarding();
+}
+
+function fecharSessao() {
+  pararRelogio();
+  pararTitulo?.();
+  pararSync();
+  desmontarTela?.();
+  desmontarTela = null;
+  shellMontado = false;
+  document.title = 'Estudinho';
+  aplicarTema('morango');
+  montarEntrada(app);
+}
+
+// Se os dados mudarem vindos da NUVEM (outro computador), o menu e o tema
+// podem ter mudado; redesenho a moldura.
+aoMudar((estado, origem) => {
+  if (origem !== 'nuvem') return;
+  if (!estado.perfil) return;
+  aplicarTema(estado.perfil.tema);
+  if (shellMontado) montarShell();
+});
+
+aoMudarEstadoSync((estado) => {
+  const el = app.querySelector('[data-sync]');
+  if (!el) return;
+  el.dataset.estado = estado;
+  el.textContent = { ok: 'sincronizado', sincronizando: 'sincronizando…', offline: 'sem internet (guardado aqui)' }[estado];
+});
+
+async function arrancar() {
+  prepararAudio();
+
+  if (!nuvemAtiva) {
+    // Sem Supabase configurado: uma "pessoa local" fixa, dados só neste navegador.
+    await iniciarComUsuario('local');
+    return;
+  }
+
+  let sb;
+  try {
+    sb = await getCliente();
+  } catch {
+    app.innerHTML = `<main class="entrada"><div class="card entrada-card vazio">
+      ${mascoteSVG('nuvem', 'dormindo')}
+      <h2>Sem conexão</h2>
+      <p>Não consegui carregar o login. Confere a internet e recarrega a página.</p>
+      <button class="botao" onclick="location.reload()">Tentar de novo</button></div></main>`;
+    return;
+  }
+
+  // O Supabase avisa sempre que a sessão muda (entrou, saiu, renovou).
+  // O setTimeout evita chamar outras funções do Supabase DENTRO deste aviso,
+  // algo que a documentação deles pede para não fazer (pode travar).
+  sb.auth.onAuthStateChange((_evento, sessao) => {
+    setTimeout(() => {
+      const id = sessao?.user?.id ?? null;
+      if (id === usuarioAtual) return; // ex.: só renovou o token
+      usuarioAtual = id;
+      if (id) iniciarComUsuario(id);
+      else fecharSessao();
+    }, 0);
+  });
+}
+
+arrancar();

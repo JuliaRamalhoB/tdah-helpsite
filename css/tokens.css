@@ -1,0 +1,83 @@
+/* =========================================================
+   tokens.css — as "peças de lego" do visual
+   Cores, fontes, raios e sombras ficam todos aqui em variáveis CSS.
+   Porquê? Para trocar o tema basta mudar o atributo data-theme no <html>
+   e todas as telas mudam juntas, sem mexer em mais nenhum ficheiro.
+   ========================================================= */
+
+:root {
+  /* Texto: roxo-ameixa bem escuro em vez de preto. Fica mais suave, mas
+     continua com contraste altíssimo (~12:1) sobre o fundo creme. */
+  --tinta: #3a2c40;
+  /* Texto secundário: ~6:1 sobre o creme, passa no WCAG AA. */
+  --tinta-suave: #66566b;
+
+  --papel: #fff8f0;      /* fundo da página (papel de caderno) */
+  --papel-2: #fbeee4;    /* fundo da barra lateral */
+  --branco: #ffffff;
+  --linha: #eddcd1;      /* contornos finos */
+  --pontos: #e9d5c8;     /* pontinhos do fundo estilo bullet journal */
+  --manteiga: #ffe9a8;   /* amarelo de destaque, igual em todos os temas */
+  --manteiga-tinta: #7a5600;
+
+  --raio-g: 28px;
+  --raio-m: 18px;
+  --raio-p: 12px;
+
+  /* Sombra de "sticker": um contorno branco grosso + linha fina + sombra
+     macia. Faz os cartões parecerem autocolantes recortados. */
+  --sombra-sticker:
+    0 0 0 4px var(--branco),
+    0 0 0 5.5px var(--linha),
+    0 12px 28px -10px rgb(58 44 64 / 0.22);
+
+  --fonte-titulo: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --fonte-texto: 'Nunito', system-ui, sans-serif;
+
+  --rapido: 160ms;
+  --medio: 300ms;
+  /* Curva "mola": passa um bocadinho do alvo e volta, dá um ar fofo. */
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* Tamanho mínimo de toque/clique recomendado (pediste 44px; uso 48). */
+  --toque: 48px;
+}
+
+/* ---------- Temas ----------
+   --acento:        cor principal (fundo de botões, anel do relógio)
+   --acento-suave:  versão bem clarinha (fundos, trilho do anel)
+   --acento-tinta:  versão ESCURA da cor, a única usada para texto colorido,
+                    para garantir contraste AA sobre fundos claros.
+   --mascote:       cor do corpo do mascote                                    */
+[data-theme="morango"] {
+  --acento: #ffb3c8; --acento-suave: #ffe4ec; --acento-tinta: #9c2f5e; --mascote: #ffe1ea;
+}
+[data-theme="menta"] {
+  --acento: #9fe2c6; --acento-suave: #dcf6ea; --acento-tinta: #1d6b52; --mascote: #e2f8ee;
+}
+[data-theme="lavanda"] {
+  --acento: #cdb9ff; --acento-suave: #ede5ff; --acento-tinta: #5a3ea3; --mascote: #efe8ff;
+}
+[data-theme="pessego"] {
+  --acento: #ffc6a0; --acento-suave: #ffeadb; --acento-tinta: #934414; --mascote: #ffecdf;
+}
+[data-theme="ceu"] {
+  --acento: #a9d6ff; --acento-suave: #e1f0ff; --acento-tinta: #1b5b8f; --mascote: #e6f3ff;
+}
+
+/* Quem pede "menos movimento" no sistema operativo não vê animações.
+   Isto é importante para TDAH e para quem tem enjoo com movimento. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --rapido: 0ms; --medio: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* A pessoa também pode desligar animações nas definições do site. */
+.sem-animacoes *, .sem-animacoes *::before, .sem-animacoes *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
