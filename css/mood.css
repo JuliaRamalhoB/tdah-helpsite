@@ -1,0 +1,157 @@
+/* =========================================================
+   mood.css — cartão "como foi o dia?" e a tela de mood pixels.
+   A fonte pixel (Pixelify Sans) só é usada aqui, como pediste.
+   ========================================================= */
+
+/* ---------- Rampas de cor (5 tons, do claro ao escuro) ----------
+   Uma só cor por grade, do clarinho ao forte (é uma escala de 1 a 5, por
+   isso não faz sentido usar cores diferentes tipo arco-íris).
+   - Produtividade: a cor do tema
+   - Gostei do dia: amarelo-mel (assim percebe-se logo qual grade está aberta)
+   color-mix mistura duas cores numa percentagem: dá os 5 tons sozinho. */
+.escala-produtividade { --base-claro: var(--acento-suave); --base-forte: var(--acento-tinta); }
+.escala-gostei        { --base-claro: #fff1c9;              --base-forte: #a0620c; }
+
+.nivel-1 { --cor: color-mix(in srgb, var(--base-forte) 12%, var(--base-claro)); }
+.nivel-2 { --cor: color-mix(in srgb, var(--base-forte) 32%, var(--base-claro)); }
+.nivel-3 { --cor: color-mix(in srgb, var(--base-forte) 52%, var(--base-claro)); }
+.nivel-4 { --cor: color-mix(in srgb, var(--base-forte) 74%, var(--base-claro)); }
+.nivel-5 { --cor: var(--base-forte); }
+
+/* ---------- Carinhas ----------
+   Ficam sempre clarinhas (no máximo 55% da cor forte), para os olhos e a
+   boca escuros continuarem visíveis. */
+.carinha { width: 44px; height: 44px; display: block; }
+.carinha .carinha-fundo { stroke: #3a2c40; stroke-width: 2; }
+.carinha.nivel-1 .carinha-fundo { fill: color-mix(in srgb, var(--base-forte) 6%, white); }
+.carinha.nivel-2 .carinha-fundo { fill: color-mix(in srgb, var(--base-forte) 16%, white); }
+.carinha.nivel-3 .carinha-fundo { fill: color-mix(in srgb, var(--base-forte) 28%, white); }
+.carinha.nivel-4 .carinha-fundo { fill: color-mix(in srgb, var(--base-forte) 40%, white); }
+.carinha.nivel-5 .carinha-fundo { fill: color-mix(in srgb, var(--base-forte) 55%, white); }
+
+/* ---------- Cartão "Como foi o dia?" ---------- */
+.dialogo-humor { width: min(94vw, 640px); }
+.humor-form { display: grid; gap: 22px; }
+.humor-cabeca { display: flex; align-items: center; gap: 16px; }
+.humor-mascote { width: 76px; height: 76px; flex: none; }
+.humor-cabeca h2 { font-size: 1.6rem; }
+
+.escala { border: 0; padding: 0; margin: 0; min-width: 0; }
+.escala legend { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.1rem; margin-bottom: 10px; padding: 0; }
+.escala-opcoes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.escala-opcao { position: relative; }
+.escala-opcao input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.escala-opcao span {
+  display: grid; justify-items: center; gap: 6px;
+  min-height: 100px;
+  padding: 12px 4px 10px;
+  border-radius: var(--raio-m);
+  background: var(--branco);
+  box-shadow: 0 0 0 2px var(--linha);
+  text-align: center;
+  transition: transform var(--rapido) var(--mola), box-shadow var(--rapido);
+}
+.escala-opcao small { font-weight: 700; font-size: .8rem; line-height: 1.2; }
+.escala-opcao:hover span { transform: translateY(-2px); }
+.escala-opcao input:checked + span { box-shadow: 0 0 0 3px var(--tinta); background: var(--acento-suave); transform: translateY(-3px) rotate(-2deg); }
+.escala-opcao input:focus-visible + span { outline: 3px solid var(--acento-tinta); outline-offset: 3px; }
+.humor-botoes { justify-content: flex-end; }
+
+/* ---------- Preferências: linha com a hora ---------- */
+.linha-config { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--toque); }
+.hora-fechar { min-height: 44px; padding: 6px 10px; border: 2px solid var(--linha); border-radius: var(--raio-p); background: var(--branco); }
+
+/* ---------- Tela de pixels ---------- */
+.pixels-topo {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.pixels-topo h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.hoje-acoes { align-items: center; }
+
+.pixels-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 40px; align-items: start;
+}
+@media (max-width: 980px) { .pixels-grid { grid-template-columns: 1fr; } }
+
+.pixels-card { display: grid; gap: 18px; }
+.pixels-controles { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.alternador { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--acento-suave); }
+.alternador button {
+  min-height: 40px; padding: 6px 16px;
+  border: 0; border-radius: 999px; background: transparent;
+  font-family: var(--fonte-titulo); font-weight: 500; cursor: pointer;
+}
+.alternador button[aria-selected="true"] { background: var(--branco); font-weight: 600; box-shadow: 0 2px 0 var(--linha); }
+
+.pixels-nav { display: flex; align-items: center; justify-content: space-between; }
+.pixels-nav h2 { font-family: 'Pixelify Sans', var(--fonte-titulo); font-weight: 600; font-size: 1.5rem; letter-spacing: .02em; }
+.pixels-nav .botao--icone { font-size: 1.6rem; font-family: var(--fonte-titulo); }
+
+/* Um pixel: quadradinho com cantos levemente arredondados. */
+.pixel {
+  border: 0; padding: 0;
+  border-radius: 6px;
+  background: var(--cor, var(--papel));
+  cursor: pointer;
+  /* Números em Fredoka: na fonte pixel o 5 parecia S e o 2 parecia Z. */
+  font-family: var(--fonte-titulo);
+  color: var(--tinta);
+  transition: transform var(--rapido) var(--mola);
+}
+.pixel.sem-registro { background: var(--papel); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.pixel.futuro { background: transparent; box-shadow: inset 0 0 0 1.5px var(--linha); opacity: .5; cursor: default; }
+/* Tons 4 e 5 são escuros: o número passa a branco para continuar legível. */
+.pixel.nivel-4, .pixel.nivel-5 { color: var(--branco); }
+.pixel:not(:disabled):hover { transform: scale(1.12); }
+.pixel.hoje { box-shadow: inset 0 0 0 2.5px var(--tinta); }
+.pixel.selecionado { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.pixel-espaco { display: block; }
+
+/* Vista mês: calendário grande, com o número do dia e o nível escritos. */
+.grade-mes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 520px; width: 100%; margin: 0 auto; }
+.grade-mes .pixel {
+  position: relative; aspect-ratio: 1;
+  min-height: 48px; border-radius: 12px;
+  display: grid; place-items: center;
+}
+.pixel-dia { font-size: 1.05rem; font-weight: 600; }
+.pixel-nivel {
+  position: absolute; right: 5px; bottom: 3px;
+  font-size: .72rem; font-weight: 500; opacity: .85;
+}
+.grade-cab { text-align: center; font-family: var(--fonte-titulo); font-weight: 600; font-size: .85rem; color: var(--tinta-suave); }
+
+/* Vista ano: 31 linhas × 12 meses, quadradinhos pequenos. */
+.grade-ano {
+  display: grid;
+  grid-template-columns: 26px repeat(12, minmax(14px, 1fr));
+  gap: 3px;
+  max-width: 400px; margin: 0 auto; width: 100%;
+}
+.grade-ano .pixel { aspect-ratio: 1; border-radius: 4px; }
+.grade-ano .grade-cab { font-family: 'Pixelify Sans', var(--fonte-titulo); }
+.grade-linha { font-size: .7rem; color: var(--tinta-suave); text-align: right; padding-right: 4px; align-self: center; }
+
+.pixels-legenda { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .88rem; }
+.pixels-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.pixel-amostra { width: 16px; height: 16px; border-radius: 4px; background: var(--cor); display: inline-block; }
+.pixel-amostra.sem-registro { background: var(--papel); box-shadow: inset 0 0 0 1.5px var(--linha); }
+.pixels-conta { margin: 0; font-size: .92rem; }
+
+/* ---------- Resumo do dia ---------- */
+.detalhe-dia { display: grid; gap: 16px; position: sticky; top: 32px; }
+.detalhe-dia h2 { font-size: 1.25rem; padding-top: 4px; }
+.detalhe-dia h2::first-letter { text-transform: uppercase; }
+.detalhe-dia p { margin: 0; }
+.detalhe-humor { display: flex; align-items: center; gap: 12px; }
+.detalhe-humor > div { display: grid; }
+.detalhe-humor span { font-size: .82rem; }
+.detalhe-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.detalhe-numeros > div { padding: 10px; border-radius: var(--raio-m); background: var(--papel); text-align: center; }
+.detalhe-numeros dt { font-size: .82rem; color: var(--tinta-suave); }
+.detalhe-numeros dd { margin: 0; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.4rem; }
+.detalhe-numeros small { font-size: .8rem; color: var(--tinta-suave); font-weight: 500; }

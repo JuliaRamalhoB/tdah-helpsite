@@ -18,10 +18,12 @@ export function estadoInicial() {
     versao: 1,
     atualizadoEm: 0,          // Date.now() da última alteração (para a sincronização)
     perfil: null,             // { nome, tema, mascote, materias: [] }
-    config: { som: false, vibrar: true, animacoes: true },
+    // horaFechar: a partir desta hora, o site pergunta "como foi o dia?"
+    config: { som: false, vibrar: true, animacoes: true, horaFechar: '21:00' },
     cronograma: [],           // lista de blocos (ver schedule.js)
     progresso: {},            // { '2026-11-29': { feitos: { [chaveBloco]: true } } }
     questoes: {},             // { '2026-11-29': { 'Matemática': { acertos, erros } } }
+    humor: {},                // { '2026-11-29': { produtividade: 1-5, gostei: 1-5 } }
   };
 }
 

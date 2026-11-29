@@ -225,7 +225,8 @@
 
 /* ----- Modo foco: só fica o relógio e o bloco atual ----- */
 .modo-foco .sidebar,
-.modo-foco .hoje-topo > div,
+.modo-foco .hoje-topo > div:first-child,
+.modo-foco [data-fechar-dia],
 .modo-foco .coluna-blocos { display: none; }
 .modo-foco .shell { grid-template-columns: 1fr; }
 .modo-foco .tela { max-width: none; min-height: 100vh; display: grid; align-content: center; }

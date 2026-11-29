@@ -11,6 +11,7 @@ import { getEstado, atualizar, aoMudar } from './storage.js';
 import { aoTique } from './timer.js';
 import { chaveBloco } from './schedule.js';
 import { mascoteSVG } from './mascot.js';
+import { abrirCartaoHumor } from './mood.js';
 import { esc, icone, toast, soltarEstrelinhas } from './ui.js';
 import { formatCountdown, formatDuracao, formatDataLonga, segundosParaHora, toMinutes } from './time.js';
 
@@ -51,7 +52,10 @@ export function montarHoje(el) {
             <p class="eyebrow">${esc(formatDataLonga(hoje))}</p>
             <h1>Oi, <span class="nome">${esc(perfil?.nome ?? '')}</span>!</h1>
           </div>
-          ${cronograma.length ? `<button type="button" class="botao botao--secundario" data-foco>${icone('foco')} <span>Modo foco</span></button>` : ''}
+          <div class="grupo-botoes hoje-acoes">
+            <button type="button" class="botao botao--fantasma" data-fechar-dia>${icone('estrela')} Fechar o dia</button>
+            ${cronograma.length ? `<button type="button" class="botao botao--secundario" data-foco>${icone('foco')} <span>Modo foco</span></button>` : ''}
+          </div>
         </header>
         ${cronograma.length ? `
           <div class="hoje-grid">
@@ -273,6 +277,7 @@ export function montarHoje(el) {
       return;
     }
     if (e.target.closest('[data-foco]')) alternarFoco();
+    if (e.target.closest('[data-fechar-dia]')) abrirCartaoHumor();
   }
 
   function alternarFoco(forcar) {

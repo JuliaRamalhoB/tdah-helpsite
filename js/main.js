@@ -16,6 +16,8 @@ import { montarFormPerfil, aplicarTema, aplicarAnimacoes } from './profile.js';
 import { montarHoje } from './today.js';
 import { montarCronograma } from './editor.js';
 import { montarQuestoes } from './questions.js';
+import { montarPixels } from './pixels.js';
+import { verificarFimDoDia } from './mood.js';
 import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
 import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
 import { mascoteSVG } from './mascot.js';
@@ -40,7 +42,7 @@ function telaEmBreve(titulo, fase) {
 const ROTAS = {
   hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
   questoes: { titulo: 'Questões', icone: 'questoes', montar: montarQuestoes },
-  humor: { titulo: 'Humor', icone: 'humor', montar: telaEmBreve('Mood pixels', 'Fase 3') },
+  humor: { titulo: 'Humor', icone: 'humor', montar: montarPixels },
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
 };
 
@@ -108,6 +110,9 @@ function abrirDialogoPerfil() {
       <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
       <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
       <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
+      <label class="linha-config"><span>Perguntar "como foi o dia?" a partir das</span>
+        <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
+      <p class="suave" style="font-size:.88rem">Também pergunta quando o último bloco do dia termina.</p>
 
       ${nuvemAtiva ? `<div class="grupo-botoes" style="margin-top:20px">
         <button type="button" class="botao botao--secundario" data-sair>${icone('sair')} Sair da conta</button></div>` : ''}
@@ -130,6 +135,10 @@ function abrirDialogoPerfil() {
     if (e.target.closest('[data-sair]')) { dialogo.close(); await sair(); }
   };
   dialogo.onchange = (e) => {
+    if ('horaFechar' in e.target.dataset) {
+      if (e.target.value) atualizar((estado) => { estado.config.horaFechar = e.target.value; });
+      return;
+    }
     const chave = e.target.dataset.config;
     if (!chave) return;
     atualizar((estado) => { estado.config[chave] = e.target.checked; });
@@ -182,6 +191,9 @@ function ligarAvisos() {
       }
     }
     faseAnterior = fase;
+
+    // Fim do dia: pergunta "como foi o dia?" (só uma vez, e só se faltar).
+    if (shellMontado) verificarFimDoDia(r);
 
     // O tempo no título da aba ajuda a ver quanto falta mesmo noutra aba.
     if (fase === 'estudo' || fase === 'pausa' || fase === 'livre') {

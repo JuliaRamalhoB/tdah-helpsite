@@ -70,6 +70,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/counter.js` | Dados do contador de questões e resumos |
 | `js/questions.js` | Tela Questões |
 | `js/chart.js` | Gráfico de barras da semana (SVG, sem bibliotecas) |
+| `js/mood.js` | Dados do humor, carinhas e cartão "como foi o dia?" |
+| `js/pixels.js` | Tela Humor (mood pixels: mês e ano) |
 | `js/alerts.js` | Som e vibração nas pausas |
 | `js/mascot.js` | Mascotes em SVG |
 | `js/ui.js`, `js/time.js` | Ajudantes |
