@@ -252,11 +252,13 @@ export function montarHoje(el) {
       agoraEl.dataset.html = agoraHTML;
     }
 
-    // Humor do mascote: feliz logo após um check, a dormir nas pausas.
+    // Humor do mascote: feliz logo após um check; a dormir nas pausas, nos
+    // intervalos sem bloco ('livre') e no dia sem blocos. Só fica "em foco"
+    // quando há mesmo um bloco de estudo a decorrer.
     const { perfil } = getEstado();
     let humor = 'foco';
     if (Date.now() < felizAte || r.fase === 'fim') humor = 'feliz';
-    else if (r.fase === 'pausa' || r.fase === 'vazio') humor = 'dormindo';
+    else if (r.fase === 'pausa' || r.fase === 'livre' || r.fase === 'vazio') humor = 'dormindo';
     const mascoteEl = el.querySelector('[data-mascote]');
     const chaveMascote = `${perfil?.mascote}-${humor}`;
     if (mascoteEl.dataset.chave !== chaveMascote) {
