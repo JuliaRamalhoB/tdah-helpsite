@@ -14,7 +14,7 @@
   place-items: center;
 }
 .flutuante {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
   width: calc(100vw - 20px);
   height: calc(100vh - 20px);
   padding: 10px 14px;
@@ -26,6 +26,7 @@
 .flutuante[data-fase="pausa"] { background: #fff4d1; }
 [data-modo="escuro"] .flutuante[data-fase="pausa"] { background: #3d3424; }
 
+.flutuante-topo { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .flutuante-mascote { flex: none; width: 30%; max-width: 90px; }
 .flutuante-mascote svg { width: 100%; height: auto; display: block; }
 .flutuante-texto { min-width: 0; flex: 1; }
@@ -45,6 +46,21 @@
 }
 .flutuante-rotulo { color: var(--tinta-suave); font-family: var(--fonte-titulo); }
 .flutuante-materia { font-weight: 700; }
+
+/* Botões de questões: escondidos na janelinha pequena; aparecem quando
+   ela é esticada. Dentro da janela flutuante, "min-height" mede a altura
+   DELA (não a do ecrã), por isso basta uma media query. */
+.flutuante-questoes { display: none; }
+@media (min-height: 220px) and (min-width: 240px) {
+  .flutuante-questoes { display: grid; gap: 6px; }
+  /* Com mais espaço, o relógio deixa de ocupar a altura toda. */
+  .flutuante-tempo { font-size: clamp(1.8rem, 12vw, 3.2rem); }
+}
+.flutuante-placar { margin: 0; font-size: .85rem; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flutuante-placar strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.flutuante-botoes { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+.flutuante-botoes .botao { min-height: 40px; padding: 6px 10px; font-size: .95rem; white-space: nowrap; }
+.flutuante-botoes .botao--fantasma { width: 40px; padding: 0; }
 
 /* ---------- 2) Contador de questões no modo foco ---------- */
 /* Fora do modo foco não aparece (a tela Questões já faz isso). */

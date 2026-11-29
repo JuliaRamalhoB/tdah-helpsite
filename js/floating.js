@@ -10,16 +10,22 @@
 //  - fecha se fechares a aba do Estudinho (pode ficar noutra aba, só não
 //    pode ser fechada);
 //  - Firefox e Safari ainda não têm esta API → o botão nem aparece.
+//
+// Se esticares a janelinha (≥ 220px de altura), aparecem também os botões
+// "+1 acertei / +1 errei" — quem decide isso é o CSS (floating.css), com
+// uma media query que mede o tamanho da PRÓPRIA janelinha.
 // =========================================================
 
 import { getEstado } from './storage.js';
 import { blocosDoDia } from './schedule.js';
 import { calcularRelogio } from './timer.js';
-import { nowSeconds, formatCountdown } from './time.js';
+import { nowSeconds, formatCountdown, dateKey } from './time.js';
 import { mascoteSVG } from './mascot.js';
 import { esc } from './ui.js';
+import { contagem, somar, desfazer, podeDesfazer } from './counter.js';
 
 let janela = null; // a janela flutuante aberta (ou null)
+let materiaAgora = 'Geral'; // para onde vão os "+1" (atualizada a cada segundo)
 
 export function flutuanteSuportado() {
   return 'documentPictureInPicture' in window;
@@ -53,13 +59,37 @@ export async function abrirRelogioFlutuante() {
   doc.body.className = 'flutuante-body';
   doc.body.innerHTML = `
     <div class="flutuante" data-fase="">
-      <div class="flutuante-mascote" data-mascote></div>
-      <div class="flutuante-texto">
-        <p class="flutuante-tempo" data-tempo>--:--</p>
-        <p class="flutuante-rotulo" data-rotulo></p>
-        <p class="flutuante-materia" data-materia></p>
+      <div class="flutuante-topo">
+        <div class="flutuante-mascote" data-mascote></div>
+        <div class="flutuante-texto">
+          <p class="flutuante-tempo" data-tempo>--:--</p>
+          <p class="flutuante-rotulo" data-rotulo></p>
+          <p class="flutuante-materia" data-materia></p>
+        </div>
+      </div>
+      <div class="flutuante-questoes">
+        <p class="flutuante-placar" data-placar></p>
+        <div class="flutuante-botoes">
+          <button type="button" class="botao" data-somar="acertos">+1 acertei</button>
+          <button type="button" class="botao grande--erro" data-somar="erros">+1 errei</button>
+          <button type="button" class="botao botao--fantasma" data-desfazer title="Desfazer o último +1" aria-label="Desfazer">↶</button>
+        </div>
       </div>
     </div>`;
+
+  // Cliques nos botões de questões (os mesmos dados da tela Questões).
+  doc.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const dia = dateKey(new Date());
+    if (b.dataset.somar) somar(dia, materiaAgora, b.dataset.somar);
+    else if ('desfazer' in b.dataset) desfazer();
+    else return;
+    desenhar(doc); // atualiza já, sem esperar pelo próximo segundo
+    b.classList.remove('pulo');
+    void b.offsetWidth; // "reinicia" a animação se clicares várias vezes
+    b.classList.add('pulo');
+  });
 
   // O relógio corre DENTRO da janela flutuante, com o setTimeout dela.
   // Porquê? A aba do site fica escondida quando mudas de aba, e o Chrome
@@ -107,6 +137,13 @@ function desenhar(doc) {
   doc.querySelector('[data-tempo]').textContent = tempo;
   doc.querySelector('[data-rotulo]').textContent = rotulo;
   doc.querySelector('[data-materia]').innerHTML = esc(materia);
+
+  // Questões: contam para a matéria do bloco de estudo (fora dele, "Geral").
+  materiaAgora = r.fase === 'estudo' ? (r.atual.materia || 'Geral') : 'Geral';
+  const { acertos, erros } = contagem(dateKey(agora), materiaAgora);
+  doc.querySelector('[data-placar]').innerHTML =
+    `${esc(materiaAgora)}: <strong>${acertos}</strong> certas · <strong>${erros}</strong> erradas`;
+  doc.querySelector('[data-desfazer]').disabled = !podeDesfazer();
 
   // Mesmo humor do mascote da tela Hoje (sem a parte "feliz após check").
   const humor = r.fase === 'estudo' ? 'foco' : r.fase === 'fim' ? 'feliz' : 'dormindo';

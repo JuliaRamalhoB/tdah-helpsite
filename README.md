@@ -30,6 +30,8 @@ som/animações, hora do "fechar o dia", **backup** e sair da conta.
 ### Relógio flutuante
 Na tela Hoje, **Relógio flutuante** abre uma janelinha que fica por cima de
 todas as abas e programas (como um widget), com o tempo até a pausa.
+Se esticares a janelinha para baixo, aparecem também os botões
+**+1 acertei / +1 errei** (pequenina, só mostra o relógio).
 - Funciona no **Chrome e Edge** (versão 116+). Noutros navegadores o botão não aparece.
 - Fecha se fechares a aba do Estudinho (podes deixá-la noutra aba, só não a fechas).
 
