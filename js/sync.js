@@ -11,7 +11,9 @@
 import { getCliente } from './supabase.js';
 import { getEstado, substituir, aoMudar } from './storage.js';
 
-const TABELA = 'estados';
+// Nome com prefixo porque o projeto Supabase é partilhado com outro site:
+// assim fica claro de quem é a tabela e não há risco de colisão de nomes.
+const TABELA = 'estudinho_estados';
 const ESPERA_ENVIO_MS = 1500; // junta várias alterações seguidas num só envio
 
 let usuarioId = null;

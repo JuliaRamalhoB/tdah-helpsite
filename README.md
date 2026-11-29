@@ -19,17 +19,23 @@ Depois abre http://localhost:8000 no navegador.
 
 ## Contas e sincronização (Supabase)
 
-Sem configuração, o site funciona em **modo local**: sem login, dados só
-neste navegador. Para ter contas (cada pessoa com o seu perfil e dados):
+O Estudinho usa o mesmo projeto Supabase do site de aulas particulares
+(o plano grátis só permite 2 projetos). Não há conflito: usa só a tabela
+`estudinho_estados` e guarda a sessão numa chave própria do navegador.
 
-1. Cria um projeto grátis em https://supabase.com.
-2. No projeto: **SQL Editor → New query**, cola o conteúdo de
+Configuração (uma vez só):
+
+1. No projeto: **SQL Editor → New query**, cola o conteúdo de
    [`supabase/schema.sql`](supabase/schema.sql) e carrega em **Run**.
-3. Em **Authentication → URL Configuration**:
-   - *Site URL*: `https://juliaramalhoB.github.io/tdah-helpsite/`
-   - *Redirect URLs*: adiciona também `http://localhost:8000/`
-4. Em **Project Settings → API** copia o *Project URL* e a chave
-   *anon public* para [`js/config.js`](js/config.js).
+2. Em **Authentication → URL Configuration**, NÃO mudes o *Site URL* (é do
+   outro site). Só adiciona em *Redirect URLs*:
+   - `https://juliaramalhoB.github.io/tdah-helpsite/`
+   - `http://localhost:8000/`
+3. Em **Authentication → Sign In / Providers**, confirma que
+   *Allow new users to sign up* está ligado.
+
+Se [`js/config.js`](js/config.js) ficar vazio, o site funciona em **modo
+local**: sem login, dados só neste navegador.
 
 A chave *anon* é pública por natureza e pode ir para o GitHub; quem protege
 os dados são as regras RLS do `schema.sql`. **Nunca** uses a `service_role`.

@@ -20,7 +20,15 @@ export function getCliente() {
   // criem dois clientes ao mesmo tempo.
   clientePromessa ??= import(URL_BIBLIOTECA).then(({ createClient }) =>
     createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        // Todos os sites em juliaramalhoB.github.io partilham o MESMO
+        // localStorage. Como este projeto Supabase também serve outro site,
+        // uma chave própria impede que a sessão do Estudinho "vaze" para lá
+        // (e vice-versa): entrar/sair aqui não mexe no outro site.
+        storageKey: 'estudinho-sessao',
+      },
     }));
   return clientePromessa;
 }

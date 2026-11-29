@@ -18,6 +18,7 @@ function traduzirErro(erro) {
   if (m.includes('password should be at least')) return 'A senha precisa ter pelo menos 6 caracteres.';
   if (m.includes('email not confirmed')) return 'Falta confirmar o email: abre a mensagem que o Supabase te enviou.';
   if (m.includes('unable to validate email') || m.includes('invalid email')) return 'Esse email não parece válido.';
+  if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'Criar conta está desligado neste site. Pede a quem cuida do site para criar a sua conta.';
   if (m.includes('rate limit')) return 'Muitas tentativas seguidas. Espera um minutinho e tenta de novo.';
   if (m.includes('fetch')) return 'Não consegui falar com o servidor. Estás com internet?';
   return 'Não deu certo agora. Tenta de novo daqui a pouco.';

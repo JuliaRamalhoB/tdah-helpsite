@@ -32,7 +32,10 @@
 .entrada-abas button[aria-selected="true"] { background: var(--branco); font-weight: 600; box-shadow: 0 2px 0 var(--linha); }
 
 .form-pilha { display: grid; gap: 16px; }
-.form-pilha .botao { width: 100%; margin-top: 4px; }
+/* Só o botão principal (filho direto do formulário) ocupa a largura toda.
+   Antes era ".form-pilha .botao" e apanhava também o "Adicionar" das
+   matérias, que esmagava o campo de texto até ficar sem espaço. */
+.form-pilha > .botao { width: 100%; margin-top: 4px; }
 
 .aviso-local {
   margin: 0 0 20px;
