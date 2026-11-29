@@ -24,6 +24,7 @@ export function estadoInicial() {
     progresso: {},            // { '2026-11-29': { feitos: { [chaveBloco]: true } } }
     questoes: {},             // { '2026-11-29': { 'Matemática': { acertos, erros } } }
     humor: {},                // { '2026-11-29': { produtividade: 1-5, gostei: 1-5 } }
+    objetivos: {},            // { '2026-11-29': [ { id, titulo, tipo, meta, valor, materia } ] }
   };
 }
 

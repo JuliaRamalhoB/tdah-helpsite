@@ -19,6 +19,7 @@ import { montarQuestoes } from './questions.js';
 import { montarPixels } from './pixels.js';
 import { verificarFimDoDia } from './mood.js';
 import { montarColecao } from './collection.js';
+import { montarObjetivos } from './goals-screen.js';
 import { idsGanhos, STICKERS } from './rewards.js';
 import { baixarBackup, lerBackup, aplicarBackup } from './backup.js';
 import { SUGESTOES_PAUSA, sortear } from './messages.js';
@@ -32,6 +33,7 @@ const app = document.getElementById('app');
 
 const ROTAS = {
   hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
+  objetivos: { titulo: 'Objetivos', icone: 'foco', montar: montarObjetivos },
   questoes: { titulo: 'Questões', icone: 'questoes', montar: montarQuestoes },
   humor: { titulo: 'Humor', icone: 'humor', montar: montarPixels },
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },

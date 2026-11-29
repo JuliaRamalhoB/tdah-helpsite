@@ -16,7 +16,8 @@ abre sem internet.
 
 | Tela | O que tem |
 |---|---|
-| **Hoje** | Blocos do dia com checkbox grande, progresso, relógio até a pausa, modo foco, sugestões de pausa |
+| **Hoje** | Blocos do dia com checkbox grande, progresso, relógio até a pausa, modo foco, sugestões de pausa, resumo dos objetivos |
+| **Objetivos** | Metas pessoais por dia, fora do cronograma: tarefa (feito/não feito), número (+1 até a meta) ou questões (conta sozinho pelo contador); evolução dos últimos 7 dias |
 | **Questões** | "+1 acertei" / "+1 errei", desfazer, correção manual, gráfico da semana |
 | **Humor** | "Como foi o dia?" (2 perguntas, 5 carinhas) → mood pixels por mês e por ano |
 | **Cronograma** | Importar CSV/JSON, baixar modelo, editor de blocos, exportar CSV |
@@ -140,8 +141,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 - **Estrelas:** 1 por bloco concluído.
 - **Sequência gentil:** dias seguidos com qualquer atividade. Cada semana
   tem 1 dia de descanso grátis; hoje ainda vazio não quebra nada.
-- **Stickers:** 13 para desbloquear (blocos, dias com pixel, sequência,
-  questões). São calculados a partir dos dados, não guardados à parte.
+- **Stickers:** 15 para desbloquear (blocos, dias com pixel, sequência,
+  questões, objetivos cumpridos). São calculados a partir dos dados, não guardados à parte.
 
 ---
 
@@ -166,6 +167,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/chart.js` | Gráfico de barras da semana (SVG, sem bibliotecas) |
 | `js/mood.js` | Dados do humor, carinhas e cartão "como foi o dia?" |
 | `js/pixels.js` | Tela Humor (mood pixels: mês e ano) |
+| `js/goals.js` | Dados dos objetivos do dia |
+| `js/goals-screen.js` | Tela Objetivos |
 | `js/rewards.js` | Estrelas, sequência, stickers |
 | `js/collection.js` | Tela Coleção |
 | `js/messages.js` | Frases motivacionais e sugestões de pausa |

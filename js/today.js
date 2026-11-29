@@ -16,6 +16,7 @@ import { esc, icone, toast, soltarEstrelinhas, confete } from './ui.js';
 import { formatCountdown, formatDuracao, formatDataLonga, segundosParaHora, toMinutes } from './time.js';
 import { PARABENS, DIA_COMPLETO, SUGESTOES_PAUSA, sortear, escolherFixo } from './messages.js';
 import { calcularSequencia } from './rewards.js';
+import { objetivosDoDia, progressoDe } from './goals.js';
 
 const RAIO = 96;
 const CIRCUNFERENCIA = 2 * Math.PI * RAIO;
@@ -76,6 +77,7 @@ export function montarHoje(el) {
             </article>
             <div class="coluna-blocos">
               <div class="card progresso-card" data-progresso></div>
+              <div class="card objetivos-hoje" data-objetivos-hoje></div>
               <ol class="blocos" data-lista aria-label="Blocos de hoje"></ol>
             </div>
           </div>` : `
@@ -109,6 +111,8 @@ export function montarHoje(el) {
       </div>` : `
       <div class="progresso-topo"><h2>Hoje está livre</h2></div>
       <p class="suave" style="margin:0">Nenhum bloco de estudo hoje. Descansar também faz parte! 💛</p>`;
+
+    desenharObjetivos(r.dia);
 
     if (!r.blocos.length) {
       lista.innerHTML = '';
@@ -145,6 +149,31 @@ export function montarHoje(el) {
           ${botaoCheck(b, feito)}
         </li>`;
     }).join('');
+  }
+
+  // Resumo dos objetivos pessoais do dia (a tela completa é "Objetivos").
+  function desenharObjetivos(dia) {
+    const caixa = el.querySelector('[data-objetivos-hoje]');
+    if (!caixa) return;
+    const lista = objetivosDoDia(dia);
+    const feitos = lista.filter((o) => progressoDe(o, dia).completo).length;
+    caixa.innerHTML = lista.length ? `
+      <div class="progresso-topo">
+        <h2>Objetivos de hoje</h2>
+        <a class="link-suave" href="#objetivos">${feitos} de ${lista.length} cumpridos →</a>
+      </div>
+      <ul class="mini-objetivos">
+        ${lista.map((o) => {
+          const p = progressoDe(o, dia);
+          return `<li class="${p.completo ? 'ok' : ''}"><span>${p.completo ? '⭐' : '○'} ${esc(o.titulo)}</span>
+            ${o.tipo === 'tarefa' ? '' : `<span class="num">${p.valor}/${p.meta}</span>`}</li>`;
+        }).join('')}
+      </ul>` : `
+      <div class="progresso-topo">
+        <h2>Objetivos de hoje</h2>
+        <a class="link-suave" href="#objetivos">+ definir</a>
+      </div>
+      <p class="suave" style="margin:0">Quer uma meta extra hoje? Ex.: 20 questões, rever os erros.</p>`;
   }
 
   function botaoCheck(b, feito) {

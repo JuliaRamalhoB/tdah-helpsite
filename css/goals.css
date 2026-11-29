@@ -1,0 +1,124 @@
+/* =========================================================
+   goals.css — tela Objetivos e o resumo na tela Hoje.
+   ========================================================= */
+
+.objetivos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 980px) { .objetivos-grid { grid-template-columns: 1fr; } }
+
+.objetivos-dia { display: grid; gap: 20px; }
+
+.dia-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dia-nav .botao--icone { font-size: 1.6rem; font-family: var(--fonte-titulo); }
+.dia-nav-titulo { display: grid; text-align: center; }
+.dia-nav-titulo h2 { font-size: 1.5rem; }
+.dia-nav-titulo h2::first-letter { text-transform: uppercase; }
+.voltar-hoje { justify-self: center; min-height: 40px; }
+
+.lista-objetivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.objetivo {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 20px;
+  border-radius: var(--raio-m);
+  background: var(--papel);
+  border: 2px solid transparent;
+  transition: background var(--medio), transform var(--medio) var(--mola);
+}
+.objetivo--tarefa { grid-template-columns: auto 1fr auto; }
+.objetivo--completo { background: var(--acento-suave); }
+.objetivo--completo .objetivo-titulo { color: var(--tinta); }
+
+.objetivo-corpo { display: grid; gap: 8px; min-width: 0; }
+.objetivo-titulo {
+  margin: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.15rem;
+}
+.objetivo-meta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+.objetivo-meta strong { font-family: var(--fonte-titulo); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.objetivo-corpo small { font-size: .82rem; }
+
+.objetivo-botoes { display: flex; gap: 8px; }
+.objetivo-botoes .botao { min-width: 64px; font-size: 1.15rem; }
+.objetivo-botoes .botao--icone { min-width: var(--toque); }
+.objetivo-acoes { display: flex; gap: 2px; }
+
+.objetivos-vazio { text-align: center; padding: 12px 0; }
+.objetivos-vazio p { margin: 0 0 4px; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.1rem; }
+.objetivos-vazio p.suave { font-family: var(--fonte-texto); font-size: .95rem; }
+
+/* ---------- Formulário ---------- */
+.objetivo-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  padding: 20px; border-radius: var(--raio-m); background: var(--acento-suave);
+}
+.objetivo-form .largo { grid-column: 1 / -1; }
+.objetivo-form .grupo-botoes { justify-content: flex-end; }
+.objetivo-form [hidden] { display: none; }
+.objetivo-editando { list-style: none; }
+
+.sugestoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sugestoes .suave { font-size: .9rem; }
+.chip-sugestao {
+  min-height: 40px; padding: 6px 14px;
+  border: 2px dashed color-mix(in srgb, var(--acento) 70%, var(--tinta) 15%);
+  border-radius: 999px; background: var(--branco);
+  font-weight: 700; font-size: .9rem; cursor: pointer;
+}
+.chip-sugestao:hover { border-style: solid; }
+
+.tipos { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; min-width: 0; }
+.tipos legend { font-family: var(--fonte-titulo); font-weight: 500; font-size: .95rem; padding: 0; margin-bottom: 6px; }
+.tipo-opcao { position: relative; }
+.tipo-opcao input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tipo-opcao span {
+  display: grid; gap: 2px; height: 100%;
+  padding: 10px 12px; border-radius: var(--raio-p);
+  background: var(--branco); box-shadow: 0 0 0 2px var(--linha);
+}
+.tipo-opcao small { font-size: .8rem; color: var(--tinta-suave); line-height: 1.3; }
+.tipo-opcao input:checked + span { box-shadow: 0 0 0 3px var(--tinta); }
+.tipo-opcao input:focus-visible + span { outline: 3px solid var(--acento-tinta); outline-offset: 3px; }
+@media (max-width: 640px) { .tipos, .objetivo-form { grid-template-columns: 1fr; } }
+
+/* ---------- Evolução ---------- */
+.evolucao { display: grid; gap: 14px; position: sticky; top: 32px; }
+.evolucao h2 { font-size: 1.25rem; }
+.evolucao-total { margin: 0; }
+.evolucao-total strong { font-family: var(--fonte-titulo); font-size: 1.8rem; color: var(--acento-tinta); }
+.evolucao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.evolucao-dia {
+  width: 100%; min-height: 44px;
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px;
+  padding: 8px 12px; border: 0; border-radius: var(--raio-p);
+  background: var(--papel); cursor: pointer; text-align: left;
+}
+.evolucao-dia:hover { background: var(--acento-suave); }
+.evolucao-dia.ativo { box-shadow: inset 0 0 0 2px var(--tinta); }
+.evolucao-nome { font-weight: 700; font-size: .92rem; }
+.evolucao-nome::first-letter { text-transform: uppercase; }
+.evolucao-num { font-family: var(--fonte-titulo); font-weight: 600; font-variant-numeric: tabular-nums; }
+.evolucao-pontos { display: flex; gap: 3px; }
+.evolucao-pontos i, .legenda-pontos i {
+  width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+  background: var(--branco); box-shadow: inset 0 0 0 1.5px var(--linha);
+}
+.evolucao-pontos i.ok, .legenda-pontos i.ok { background: var(--acento-tinta); box-shadow: none; }
+.legenda-pontos { margin: 0; font-size: .82rem; }
+
+/* ---------- Resumo na tela Hoje ---------- */
+.objetivos-hoje { padding: 22px 26px; }
+.link-suave { color: var(--acento-tinta); font-family: var(--fonte-titulo); font-weight: 600; text-decoration: none; }
+.link-suave:hover { text-decoration: underline; }
+.mini-objetivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mini-objetivos li { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.mini-objetivos li.ok span:first-child { text-decoration: line-through; text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
+.mini-objetivos .num { font-family: var(--fonte-titulo); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }

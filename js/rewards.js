@@ -10,6 +10,7 @@
 import { getEstado } from './storage.js';
 import { dateKey } from './time.js';
 import { datasDaSemana, totaisDoDia } from './counter.js';
+import { totalCumpridos } from './goals.js';
 
 // ---------- Contas básicas ----------
 function blocosFeitosNoDia(estado, dia) {
@@ -37,7 +38,8 @@ function totalQuestoes(estado) {
 function diaAtivo(estado, dia) {
   return blocosFeitosNoDia(estado, dia) > 0
     || Boolean(estado.humor?.[dia])
-    || Object.keys(estado.questoes?.[dia] ?? {}).length > 0;
+    || Object.keys(estado.questoes?.[dia] ?? {}).length > 0
+    || (estado.objetivos?.[dia] ?? []).some((o) => (o.valor ?? 0) > 0);
 }
 
 function segundaDe(d) {
@@ -109,6 +111,8 @@ export const STICKERS = [
   { id: 'seq-14', nome: '14 dias seguidos', tipo: 'sequencia', meta: 14, desenho: 'cogumelo' },
   { id: 'q-50', nome: '50 questões', tipo: 'questoes', meta: 50, desenho: 'lapis' },
   { id: 'q-200', nome: '200 questões', tipo: 'questoes', meta: 200, desenho: 'livro' },
+  { id: 'obj-1', nome: 'Na mosca!', tipo: 'objetivos', meta: 1, desenho: 'alvo' },
+  { id: 'obj-10', nome: 'Dez metas', tipo: 'objetivos', meta: 10, desenho: 'medalha' },
 ];
 
 const ROTULO_TIPO = {
@@ -116,6 +120,7 @@ const ROTULO_TIPO = {
   dias: (m) => `Fechar ${m} ${m === 1 ? 'dia' : 'dias'} com pixel`,
   sequencia: (m) => `${m} dias seguidos`,
   questoes: (m) => `Fazer ${m} questões`,
+  objetivos: (m) => `Cumprir ${m} ${m === 1 ? 'objetivo' : 'objetivos'}`,
 };
 
 export function progressoStickers(estado = getEstado()) {
@@ -124,6 +129,7 @@ export function progressoStickers(estado = getEstado()) {
     dias: totalDiasFechados(estado),
     sequencia: calcularSequencia(estado).dias,
     questoes: totalQuestoes(estado),
+    objetivos: totalCumpridos(estado),
   };
   return STICKERS.map((s) => ({
     ...s,
@@ -153,6 +159,8 @@ const DESENHOS = {
   foguete: `<path d="M32 8c10 8 12 22 8 34H24c-4-12-2-26 8-34z" fill="#e1f0ff"/><circle cx="32" cy="26" r="5" fill="#a9d6ff"/><path d="M24 42l-8 8 10-2zM40 42l8 8-10-2z" fill="#ff9db8"/><path d="M28 46h8l-4 10z" fill="#ffd966"/>`,
   cogumelo: `<path d="M10 34c0-14 10-22 22-22s22 8 22 22z" fill="#ff9db8"/><rect x="22" y="32" width="20" height="20" rx="8" fill="#fff6e8"/><circle cx="24" cy="22" r="4" fill="#fff"/><circle cx="40" cy="24" r="3" fill="#fff"/>`,
   lapis: `<path d="M14 50l4-12 26-26 8 8-26 26z" fill="#ffd966"/><path d="M14 50l4-12 8 8z" fill="#ffe4c4"/><path d="M44 12l8 8 4-4-8-8z" fill="#ff9db8"/>`,
+  alvo: `<circle cx="32" cy="32" r="22" fill="#ff9db8"/><circle cx="32" cy="32" r="14" fill="#fff"/><circle cx="32" cy="32" r="6" fill="#ff9db8"/><path d="M32 32L52 12M46 10l6 2 2 6" fill="none" stroke-width="3" stroke-linecap="round"/>`,
+  medalha: `<path d="M22 8l10 18 10-18z" fill="#a9d6ff"/><circle cx="32" cy="40" r="16" fill="#ffd966"/><path d="M32 31l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#fff6e8"/>`,
   livro: `<path d="M10 16c8-4 16-4 22 2v34c-6-6-14-6-22-2z" fill="#a9d6ff"/><path d="M54 16c-8-4-16-4-22 2v34c6-6 14-6 22-2z" fill="#cdb9ff"/>`,
 };
 
