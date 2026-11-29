@@ -1,0 +1,99 @@
+/* =========================================================
+   dark.css — modo noturno (Preferências → Modo noturno).
+   Liga-se com <html data-modo="escuro">.
+
+   Truque principal: o resto do CSS usa VARIÁVEIS (--papel, --tinta...).
+   Aqui só troco os valores delas, e quase tudo muda sozinho.
+   Depois corrijo à mão os poucos sítios que têm cores fixas.
+   ========================================================= */
+
+[data-modo="escuro"] {
+  color-scheme: dark;             /* calendário/relógio nativos ficam escuros */
+  --tinta: #f2edf5;               /* texto claro */
+  --tinta-suave: #bdb5c4;         /* ~8:1 sobre o cinza dos cartões */
+  --papel: #222428;               /* fundo da página: cinza bem escuro */
+  --papel-2: #1b1d20;             /* barra lateral */
+  --branco: #2e3137;              /* "branco" = superfície dos cartões */
+  --linha: #454952;
+  --pontos: #3b3f47;              /* pontinhos do fundo, cinza escuro */
+  --manteiga-tinta: #6b4a00;
+  --sombra-sticker:
+    0 0 0 4px var(--branco),
+    0 0 0 5.5px var(--linha),
+    0 14px 30px -10px rgb(0 0 0 / .55);
+
+  /* As cores do tema continuam pastel, mas:
+     - "acento-tinta" (texto colorido) passa a ser o próprio pastel, que no
+       escuro tem bom contraste;
+     - "acento-suave" (fundos clarinhos) passa a ser um cinza com um toque
+       da cor do tema. */
+  --acento-tinta: var(--acento);
+  --acento-suave: color-mix(in srgb, var(--acento) 20%, #2e3137);
+}
+
+/* Texto escuro FIXO para tudo o que fica por cima de cores pastel
+   (botões, abas escolhidas, fitas, avisos amarelos...). */
+[data-modo="escuro"] {
+  --tinta-fixa: #2a2030;
+}
+[data-modo="escuro"] .botao:not(.botao--secundario):not(.botao--fantasma),
+[data-modo="escuro"] .abas button[aria-selected="true"],
+[data-modo="escuro"] .materias-escolha button[aria-checked="true"],
+[data-modo="escuro"] .fita,
+[data-modo="escuro"] .amostra span,
+[data-modo="escuro"] .aviso-local,
+[data-modo="escuro"] .erro-campo,
+[data-modo="escuro"] .check[aria-checked="true"] {
+  color: var(--tinta-fixa);
+}
+[data-modo="escuro"] .materias-escolha button[aria-checked="true"] .selo { background: var(--tinta-fixa); color: var(--acento); }
+
+/* Fundos amarelinhos fixos → âmbar escuro. */
+[data-modo="escuro"] .bloco--pausa.bloco--agora,
+[data-modo="escuro"] .resultado-import .problemas,
+[data-modo="escuro"] .descanso { background: #3d3424; color: var(--tinta); }
+[data-modo="escuro"] .bloco--pausa.bloco--agora { box-shadow: 0 0 0 2px #6b5a2c; }
+[data-modo="escuro"] .relogio-card[data-fase="pausa"] .anel-fundo { fill: #3d3424; }
+[data-modo="escuro"] .relogio-card[data-fase="pausa"] .anel-trilho { stroke: #5c4d2a; }
+[data-modo="escuro"] .bloco--pausa .bloco-corpo svg { color: #e0b85a; }
+
+/* Lista de blocos e editor */
+[data-modo="escuro"] .bloco { background: rgb(46 49 55 / .7); }
+[data-modo="escuro"] .bloco--futuro { background: transparent; }
+[data-modo="escuro"] .bloco--agora { background: var(--branco); }
+[data-modo="escuro"] .bloco--feito { background: var(--acento-suave); }
+[data-modo="escuro"] .bloco--pausa { background: transparent; }
+
+/* Relógio e barras: trilhos escuros, para o pastel do progresso destacar. */
+[data-modo="escuro"] .anel-trilho { stroke: color-mix(in srgb, var(--acento) 22%, #2e3137); }
+[data-modo="escuro"] .progresso-barra { box-shadow: none; background: color-mix(in srgb, var(--acento) 16%, #2e3137); }
+
+/* Gráfico de questões: cores validadas para o fundo escuro (contraste ≥ 3:1
+   e daltonismo), com o mesmo script da skill de dataviz. */
+[data-modo="escuro"][data-theme="morango"] { --g-acerto: #e0709c; --g-erro: #c49428; }
+[data-modo="escuro"][data-theme="menta"]   { --g-acerto: #3fb486; --g-erro: #9a80dc; }
+[data-modo="escuro"][data-theme="lavanda"] { --g-acerto: #9478e6; --g-erro: #c49428; }
+[data-modo="escuro"][data-theme="pessego"] { --g-acerto: #de8448; --g-erro: #7d8ae6; }
+[data-modo="escuro"][data-theme="ceu"]     { --g-acerto: #4f9ee0; --g-erro: #c49428; }
+
+/* Mood pixels: a escala vai do cinza (1) ao pastel claro (5). */
+[data-modo="escuro"] .escala-produtividade { --base-claro: #34373e; --base-forte: var(--acento); }
+[data-modo="escuro"] .escala-gostei        { --base-claro: #3a3628; --base-forte: #f2c46b; }
+[data-modo="escuro"] .pixel.nivel-4,
+[data-modo="escuro"] .pixel.nivel-5 { color: var(--tinta-fixa); }
+[data-modo="escuro"] .carinha.nivel-1 .carinha-fundo,
+[data-modo="escuro"] .carinha.nivel-2 .carinha-fundo,
+[data-modo="escuro"] .carinha.nivel-3 .carinha-fundo,
+[data-modo="escuro"] .carinha.nivel-4 .carinha-fundo,
+[data-modo="escuro"] .carinha.nivel-5 .carinha-fundo { stroke: #1b1d20; }
+
+/* O toast (fundo = --tinta) fica claro com texto escuro: continua a destacar. */
+[data-modo="escuro"] .toast { color: #222428; }
+
+/* Diálogos: fundo um pouco mais claro que a página, para "flutuarem". */
+[data-modo="escuro"] dialog.dialogo { background: #26292e; }
+[data-modo="escuro"] dialog.dialogo::backdrop { background: rgb(0 0 0 / .55); }
+
+/* Botão "errei" (amarelo) e grade de objetivos já usam texto fixo acima. */
+[data-modo="escuro"] .stickers li.ganho { background: var(--branco); }
+[data-modo="escuro"] .sticker--bloqueado { filter: grayscale(1) opacity(.3) brightness(1.6); }

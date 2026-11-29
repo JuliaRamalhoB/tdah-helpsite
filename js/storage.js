@@ -19,7 +19,7 @@ export function estadoInicial() {
     atualizadoEm: 0,          // Date.now() da última alteração (para a sincronização)
     perfil: null,             // { nome, tema, mascote, materias: [] }
     // horaFechar: a partir desta hora, o site pergunta "como foi o dia?"
-    config: { som: false, vibrar: true, animacoes: true, horaFechar: '21:00' },
+    config: { som: false, vibrar: true, animacoes: true, horaFechar: '21:00', modoEscuro: false },
     cronograma: [],           // lista de blocos (ver schedule.js)
     progresso: {},            // { '2026-11-29': { feitos: { [chaveBloco]: true } } }
     questoes: {},             // { '2026-11-29': { 'Matemática': { acertos, erros } } }

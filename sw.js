@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v2';
+const VERSAO = 'estudinho-v3';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -34,6 +34,7 @@ const ARQUIVOS = [
   'css/mood.css',
   'css/collection.css',
   'css/goals.css',
+  'css/dark.css',
   'js/alerts.js',
   'js/auth.js',
   'js/backup.js',

@@ -23,7 +23,8 @@ abre sem internet.
 | **Cronograma** | Importar CSV/JSON, baixar modelo, editor de blocos, exportar CSV |
 | **Coleção** | Resumo da semana, sequência gentil de dias, estrelas e álbum de stickers |
 
-No botão com o nome (canto inferior esquerdo): perfil, cores, mascote,
+No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
+(gatinho, panda, cogumelo, nuvem, robô ou dino), **modo noturno**,
 som/animações, hora do "fechar o dia", **backup** e sair da conta.
 
 ---
@@ -176,5 +177,5 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/alerts.js` | Som e vibração nas pausas |
 | `js/mascot.js` | Mascotes em SVG |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |
-| `css/*.css` | `tokens` (cores/temas), `layout`, `components` e um por tela |
+| `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno) e um por tela |
 | `supabase/schema.sql` | Tabela e regras de segurança |

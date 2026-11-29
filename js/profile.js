@@ -18,6 +18,15 @@ export function aplicarTema(id) {
   document.documentElement.dataset.theme = TEMAS.some((t) => t.id === id) ? id : 'morango';
 }
 
+// Modo noturno. Também fica lembrado no navegador (fora da conta) para a
+// tela de login já abrir escura, sem "piscar" em claro.
+const CHAVE_MODO = 'estudinho:modo';
+export function aplicarModo(escuro) {
+  if (escuro) document.documentElement.dataset.modo = 'escuro';
+  else delete document.documentElement.dataset.modo;
+  try { localStorage.setItem(CHAVE_MODO, escuro ? 'escuro' : 'claro'); } catch { /* sem espaço: ignora */ }
+}
+
 export function aplicarAnimacoes(ligadas) {
   document.documentElement.classList.toggle('sem-animacoes', !ligadas);
 }

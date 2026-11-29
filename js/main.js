@@ -12,7 +12,7 @@ import { nuvemAtiva, getCliente } from './supabase.js';
 import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
 import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
 import { montarEntrada, sair } from './auth.js';
-import { montarFormPerfil, aplicarTema, aplicarAnimacoes } from './profile.js';
+import { montarFormPerfil, aplicarTema, aplicarAnimacoes, aplicarModo } from './profile.js';
 import { montarHoje } from './today.js';
 import { montarCronograma } from './editor.js';
 import { montarQuestoes } from './questions.js';
@@ -101,6 +101,7 @@ function abrirDialogoPerfil() {
       <div data-form-perfil></div>
 
       <h2 style="margin:32px 0 8px">Preferências</h2>
+      <label class="interruptor"><span>Modo noturno 🌙</span><input type="checkbox" data-config="modoEscuro" ${config.modoEscuro ? 'checked' : ''}></label>
       <label class="interruptor"><span>Som suave nos avisos de pausa</span><input type="checkbox" data-config="som" ${config.som ? 'checked' : ''}></label>
       <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
       <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
@@ -155,6 +156,7 @@ function abrirDialogoPerfil() {
       dialogo.close();
       aplicarTema(getEstado().perfil?.tema);
       aplicarAnimacoes(getEstado().config.animacoes);
+      aplicarModo(getEstado().config.modoEscuro);
       montarShell();
       toast('Backup restaurado ✨');
       return;
@@ -167,6 +169,7 @@ function abrirDialogoPerfil() {
     if (!chave) return;
     atualizar((estado) => { estado.config[chave] = e.target.checked; });
     if (chave === 'animacoes') aplicarAnimacoes(e.target.checked);
+    if (chave === 'modoEscuro') aplicarModo(e.target.checked);
     if (chave === 'som' && e.target.checked) tocarSino(true); // amostra do som
   };
   // Ao fechar sem salvar, volta ao tema guardado (a pré-visualização pode tê-lo mudado).
@@ -232,6 +235,7 @@ function abrirSite() {
   stickersConhecidos = idsGanhos();
   aplicarTema(getEstado().perfil?.tema);
   aplicarAnimacoes(getEstado().config.animacoes);
+  aplicarModo(getEstado().config.modoEscuro);
   montarShell();
   iniciarRelogio();
   ligarAvisos();
@@ -267,6 +271,7 @@ aoMudar((estado, origem) => {
   if (origem !== 'nuvem') return;
   if (!estado.perfil) return;
   aplicarTema(estado.perfil.tema);
+  aplicarModo(estado.config.modoEscuro);
   if (shellMontado) montarShell();
 });
 
