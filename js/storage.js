@@ -21,6 +21,7 @@ export function estadoInicial() {
     config: { som: false, vibrar: true, animacoes: true },
     cronograma: [],           // lista de blocos (ver schedule.js)
     progresso: {},            // { '2026-11-29': { feitos: { [chaveBloco]: true } } }
+    questoes: {},             // { '2026-11-29': { 'Matemática': { acertos, erros } } }
   };
 }
 

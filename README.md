@@ -67,6 +67,9 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/timer.js` | Cálculo do relógio e "tique-taque" global |
 | `js/today.js` | Tela Hoje |
 | `js/editor.js` | Tela Cronograma |
+| `js/counter.js` | Dados do contador de questões e resumos |
+| `js/questions.js` | Tela Questões |
+| `js/chart.js` | Gráfico de barras da semana (SVG, sem bibliotecas) |
 | `js/alerts.js` | Som e vibração nas pausas |
 | `js/mascot.js` | Mascotes em SVG |
 | `js/ui.js`, `js/time.js` | Ajudantes |

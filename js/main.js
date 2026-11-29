@@ -15,6 +15,7 @@ import { montarEntrada, sair } from './auth.js';
 import { montarFormPerfil, aplicarTema, aplicarAnimacoes } from './profile.js';
 import { montarHoje } from './today.js';
 import { montarCronograma } from './editor.js';
+import { montarQuestoes } from './questions.js';
 import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
 import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
 import { mascoteSVG } from './mascot.js';
@@ -38,7 +39,7 @@ function telaEmBreve(titulo, fase) {
 
 const ROTAS = {
   hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
-  questoes: { titulo: 'Questões', icone: 'questoes', montar: telaEmBreve('Contador de questões', 'Fase 2') },
+  questoes: { titulo: 'Questões', icone: 'questoes', montar: montarQuestoes },
   humor: { titulo: 'Humor', icone: 'humor', montar: telaEmBreve('Mood pixels', 'Fase 3') },
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
 };
