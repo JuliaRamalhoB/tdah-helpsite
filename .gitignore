@@ -11,3 +11,4 @@ supabase/.temp/
 # Imagens de referência e páginas de prévia (não vão para o site)
 /*.jpg
 /_previa*
+/*.png

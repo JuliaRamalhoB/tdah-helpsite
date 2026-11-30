@@ -109,6 +109,7 @@
   .objetivo:not(.objetivo--tarefa) > a.botao { grid-area: controles; justify-self: start; }
   .objetivo--tarefa { gap: 10px; padding: 12px; }
   .objetivo-form { grid-template-columns: 1fr; }
+  .quadro-cortica .objetivo:not(.objetivo--tarefa), .quadro-cortica .objetivo--tarefa { padding-top: 26px; } /* espaço do alfinete */
 
   /* ---------- Humor: calendário cabe no ecrã ---------- */
   .pixels-topo { margin-bottom: 20px; }

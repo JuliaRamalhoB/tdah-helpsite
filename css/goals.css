@@ -122,3 +122,125 @@
 .mini-objetivos li { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
 .mini-objetivos li.ok span:first-child { text-decoration: line-through; text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
 .mini-objetivos .num { font-family: var(--fonte-titulo); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   Quadro de cortiça (o quadro do dia nos Objetivos)
+   A cortiça é feita só com gradientes (sem imagens). Cada objetivo é
+   um papel preso com um alfinete, um bocadinho torto. Os papéis são
+   sempre claros, por isso dentro deles as cores do texto são fixas
+   (escuras), também no modo noturno.
+   ========================================================= */
+.quadro-cortica {
+  background-color: #b78b5c;
+  background-image:
+    radial-gradient(rgb(90 58 28 / .35) 1px, transparent 1.6px),
+    radial-gradient(rgb(255 236 205 / .25) 1px, transparent 1.6px),
+    radial-gradient(rgb(70 45 20 / .25) 1.4px, transparent 2px);
+  background-size: 7px 7px, 11px 11px, 17px 17px;
+  background-position: 0 0, 3px 5px, 8px 2px;
+  /* moldura de madeira */
+  box-shadow: inset 0 0 0 10px #7a4e2b, inset 0 0 0 12px #5e3a1f, 0 14px 30px -12px rgb(40 25 10 / .5);
+  padding: 34px 28px 28px;
+}
+[data-modo="escuro"] .quadro-cortica { background-color: #93704a; }
+
+/* Tudo o que é "papel" no quadro: cores fixas e legíveis. */
+.quadro-cortica .dia-nav,
+.quadro-cortica .objetivo,
+.quadro-cortica .objetivo-form,
+.quadro-cortica .objetivos-vazio,
+.quadro-cortica .voltar-hoje {
+  --tinta: #2a2520;
+  --tinta-suave: #6b5f52;
+  --branco: #fffdf8;
+  --papel: #f3ecdf;
+  --linha: #d9cdb8;
+  --acento-suave: color-mix(in srgb, var(--acento) 30%, #fffdf8);
+  --acento-tinta: color-mix(in srgb, var(--acento) 45%, #2a2520);
+  color: var(--tinta);
+}
+
+/* O título do dia num papel comprido, preso com fita. */
+.quadro-cortica .dia-nav {
+  padding: 10px 12px;
+  background: #fbf7ef;
+  border-radius: 3px;
+  transform: rotate(-.6deg);
+  box-shadow: 0 6px 12px -6px rgb(40 25 10 / .55);
+}
+.quadro-cortica .voltar-hoje { background: #fbf7ef; box-shadow: 0 4px 8px -4px rgb(40 25 10 / .5); }
+
+/* Cada objetivo = um papel com alfinete. */
+.quadro-cortica .lista-objetivos { gap: 18px; padding-top: 4px; }
+.quadro-cortica .objetivo {
+  position: relative;
+  padding-top: 24px;
+  border: 0;
+  border-radius: 3px;
+  background: #fbf7ef;
+  box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 10px 18px -8px rgb(40 25 10 / .55);
+}
+.quadro-cortica .objetivo:nth-child(odd) { transform: rotate(-.8deg); }
+.quadro-cortica .objetivo:nth-child(even) { transform: rotate(.7deg); }
+.quadro-cortica .objetivo::before {   /* o alfinete */
+  content: "";
+  position: absolute; top: 7px; left: 50%;
+  width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 15%, var(--acento) 42%, #2a2520 125%);
+  box-shadow: 1px 3px 3px rgb(0 0 0 / .35);
+}
+/* Cumprido = post-it amarelo + "carimbo". */
+.quadro-cortica .objetivo--completo { background: #fff3b8; }
+.quadro-cortica .objetivo .selo {
+  padding: 1px 8px;
+  border: 2px solid #2f7d4a;
+  border-radius: 4px;
+  background: transparent;
+  color: #2f7d4a;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-weight: 700; font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .06em;
+  transform: rotate(-4deg);
+  width: fit-content;            /* o carimbo só do tamanho da palavra */
+}
+.quadro-cortica .objetivo-meta { grid-template-columns: minmax(70px, 1fr) auto; }
+/* A barra no papel é sempre clara (no modo noturno o site escurece-a). */
+.quadro-cortica .objetivo .progresso-barra { background: color-mix(in srgb, var(--acento) 25%, #fffdf8); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acento) 40%, #fffdf8); }
+.quadro-cortica .objetivo-meta strong,
+.quadro-cortica .objetivo-corpo small { font-family: "Courier New", ui-monospace, monospace; }
+
+/* No papel, os botões (+1, Abrir contador) vão para uma linha própria. */
+.quadro-cortica .objetivo:not(.objetivo--tarefa) {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "corpo acoes" "controles controles";
+}
+.quadro-cortica .objetivo:not(.objetivo--tarefa) .objetivo-corpo { grid-area: corpo; }
+.quadro-cortica .objetivo:not(.objetivo--tarefa) .objetivo-acoes { grid-area: acoes; align-self: start; }
+.quadro-cortica .objetivo:not(.objetivo--tarefa) > .objetivo-botoes,
+.quadro-cortica .objetivo:not(.objetivo--tarefa) > a.botao { grid-area: controles; justify-self: start; }
+
+/* Formulário e "nenhum objetivo": também em papel. */
+.quadro-cortica .objetivo-form {
+  background: #fff3b8;
+  border-radius: 3px;
+  transform: rotate(.4deg);
+  box-shadow: 0 10px 18px -8px rgb(40 25 10 / .55);
+}
+.quadro-cortica .objetivos-vazio {
+  padding: 18px 16px;
+  background: #fbf7ef;
+  border-radius: 3px;
+  transform: rotate(-.5deg);
+  box-shadow: 0 10px 18px -8px rgb(40 25 10 / .55);
+}
+
+/* Sem animações = papéis direitos. */
+.sem-animacoes .quadro-cortica .objetivo,
+.sem-animacoes .quadro-cortica .dia-nav,
+.sem-animacoes .quadro-cortica .objetivo-form,
+.sem-animacoes .quadro-cortica .objetivos-vazio { transform: none; }
+
+@media (max-width: 760px) {
+  .quadro-cortica { padding: 30px 16px 20px; }
+}

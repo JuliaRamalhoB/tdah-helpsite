@@ -55,7 +55,7 @@ export function montarObjetivos(el) {
         <h1>Objetivos</h1>
       </header>
       <div class="objetivos-grid">
-        <article class="card objetivos-dia" data-dia></article>
+        <article class="card objetivos-dia quadro-cortica" data-dia></article>
         <aside class="card evolucao" data-evolucao></aside>
       </div>
     </section>`;
