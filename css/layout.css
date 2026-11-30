@@ -69,6 +69,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 28px 20px;
   background: var(--papel-2);
   border-right: 2px dashed var(--linha);
+  /* Se o menu não couber na altura do ecrã, rola (o botão do perfil, lá
+     em baixo, nunca pode ficar inacessível). */
+  overflow-y: auto;
 }
 
 .marca {
@@ -103,6 +106,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav a[aria-current="page"] svg { color: var(--acento-tinta); }
 
 .sidebar-pe { margin-top: auto; display: grid; gap: 10px; }
+
+/* Ecrãs mais baixos (portáteis): menu mais compacto, para tudo caber. */
+@media (min-width: 761px) and (max-height: 860px) {
+  .sidebar { gap: 18px; padding: 20px 16px; }
+  .marca svg { width: 42px; height: 42px; }
+  .marca { font-size: 1.4rem; }
+  .nav { gap: 2px; }
+  .nav a { min-height: 42px; padding: 7px 14px; font-size: 1rem; }
+}
 
 .estado-sync {
   font-size: .85rem;

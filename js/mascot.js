@@ -113,17 +113,15 @@ const CORPOS = {
       <rect x="12" y="54" width="12" height="22" rx="4" fill="${C}"/><rect x="96" y="54" width="12" height="22" rx="4" fill="${C}"/>
       <rect x="22" y="32" width="76" height="70" rx="14" fill="${C}"/>`,
   },
-  // Guaxinim: orelhas pontudas, tufos nas bochechas, a "máscara" escura
-  // à volta dos olhos marcada por uma faixa clara por cima e manchas claras
-  // nas bochechas, e um nariz pequenino com a cor do tema.
+  // Guaxinim: orelhas pontudas, tufos nas bochechas, a "máscara" à volta
+  // dos olhos (um tom intermédio) e risquinhos de bigode.
   guaxinim: {
-    cara: { ex: 60, ey: 64, bx: 60, by: 90 },
+    cara: { ex: 60, ey: 62, bx: 60, by: 90 },
     corpo: `<path d="M25 46L29 14L52 31ZM95 46L91 14L68 31Z" fill="${C}" stroke="${C}" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M33 37L34 24L44 31ZM87 37L86 24L76 31Z" fill="${O}" opacity=".85"/>
       <path d="M20 66C20 42 38 30 60 30C82 30 100 42 100 66L113 74L101 78L108 86L96 87C90 100 76 106 60 106C44 106 30 100 24 87L12 86L19 78L7 74L20 66Z" fill="${C}" stroke="${C}" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M30 51Q60 33 90 51" fill="none" stroke="${O}" stroke-width="4.5" stroke-linecap="round"/>
-      <ellipse cx="31" cy="81" rx="7" ry="4.5" fill="${O}"/><ellipse cx="89" cy="81" rx="7" ry="4.5" fill="${O}"/>
-      <ellipse cx="60" cy="79" rx="5" ry="3.6" fill="var(--acento)" stroke="${O}" stroke-width="1.6"/>`,
+      <path d="M27 61C28 50 44 48 60 56C76 48 92 50 93 61C94 72 81 77 72 72L60 65L48 72C39 77 26 72 27 61Z" fill="${O}" opacity=".24"/>
+      <ellipse cx="60" cy="79" rx="5" ry="3.6" fill="var(--acento)" stroke="${O}" stroke-width="1.6"/>
+      <path d="M46 80L34 78M46 85L35 87M74 80L86 78M74 85L85 87" stroke="${O}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
   },
   nuvem: {
     cara: { ex: 60, ey: 56, bx: 60, by: 74 },
