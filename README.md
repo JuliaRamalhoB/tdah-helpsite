@@ -262,6 +262,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/messages.js` | Frases motivacionais e sugestões de pausa |
 | `js/backup.js` | Baixar e restaurar backup |
 | `js/alerts.js` | Som e vibração nas pausas |
+| `js/corner-stickers.js` | Stickers decorativos dos cantos (livro, lápis, caneca, despertador, lâmpada) |
 | `js/mascot.js` | Mascotes em SVG (silhueta + olhos + boca) |
 | `js/face-picker.js` | Escolher olhos + boca (post e reações) |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |

@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v13';
+const VERSAO = 'estudinho-v14';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -44,6 +44,7 @@ const ARQUIVOS = [
   'js/chart.js',
   'js/collection.js',
   'js/config.js',
+  'js/corner-stickers.js',
   'js/counter.js',
   'js/csv.js',
   'js/editor.js',

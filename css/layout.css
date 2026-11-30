@@ -129,7 +129,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .estado-sync[data-estado="sincronizando"]::before { background: var(--manteiga); }
 .estado-sync[data-estado="offline"]::before { background: #c9bcc9; }
 
+/* ---------- Sticker decorativo no canto de cada tela ----------
+   Fica fixo no canto inferior direito, POR TRÁS dos cartões (z-index 0
+   contra 1 da tela): só se vê nos espaços vazios, nunca tapa conteúdo. */
+.sticker-canto {
+  position: fixed; right: 26px; bottom: 18px; z-index: 0;
+  width: clamp(120px, 11vw, 165px);
+  pointer-events: none;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 8px 10px rgb(20 20 20 / .18));
+}
+.sticker-canto svg { display: block; width: 100%; height: auto; }
+/* Borda de autocolante: o desenho repetido por baixo, todo em branco e grosso. */
+.sticker-canto .st-borda * { fill: #fffaf2 !important; stroke: #fffaf2 !important; stroke-width: 16px !important; }
+.sticker-canto:empty { display: none; }
+@media (max-width: 1050px) { .sticker-canto { display: none; } }
+.modo-foco .sticker-canto { display: none; }
+
 .tela {
+  position: relative; z-index: 1;
   padding: 40px clamp(20px, 4vw, 56px) 64px;
   max-width: 1180px;
   width: 100%;
