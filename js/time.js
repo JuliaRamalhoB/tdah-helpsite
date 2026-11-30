@@ -14,6 +14,8 @@ export const NOMES_DIAS = {
   sex: 'Sexta', sab: 'Sábado', dom: 'Domingo',
 };
 
+import { locale } from './i18n.js';
+
 export function pad2(n) {
   return String(n).padStart(2, '0');
 }
@@ -82,7 +84,7 @@ export function formatDuracao(segundos) {
 
 // Data → "domingo, 29 de novembro" (o Intl já sabe português do Brasil)
 export function formatDataLonga(d = new Date()) {
-  return new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+  return new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
 }
 
 // "2026-12-01" → "01/12/2026"

@@ -4,6 +4,7 @@
 // Os dados vivem em goals.js; aqui é só o ecrã.
 // =========================================================
 
+import { locale, t } from './i18n.js';
 import { aoMudar, getEstado } from './storage.js';
 import {
   TIPOS, SUGESTOES, objetivosDoDia, progressoDe, resumoDoDia, validarObjetivo,
@@ -29,7 +30,7 @@ function rotuloCurto(chave, hoje) {
   if (chave === hoje) return 'Hoje';
   if (chave === diaMais(hoje, -1)) return 'Ontem';
   const [a, m, d] = chave.split('-').map(Number);
-  const semana = new Date(a, m - 1, d).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+  const semana = new Date(a, m - 1, d).toLocaleDateString(locale(), { weekday: 'short' }).replace('.', '');
   return `${semana}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 }
 
@@ -38,7 +39,7 @@ function rotuloDia(chave, hoje) {
   if (chave === diaMais(hoje, -1)) return 'Ontem';
   if (chave === diaMais(hoje, 1)) return 'Amanhã';
   const [a, m, d] = chave.split('-').map(Number);
-  return new Date(a, m - 1, d).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' }).replace('.', '');
+  return new Date(a, m - 1, d).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).replace('.', '');
 }
 
 export function montarObjetivos(el) {
@@ -244,7 +245,7 @@ export function montarObjetivos(el) {
     }
     if (d.editar) { editando = d.editar; desenharDia(); return; }
     if (d.apagar) {
-      if (confirm('Apagar este objetivo?')) apagarObjetivo(dia, d.apagar);
+      if (confirm(t('Apagar este objetivo?'))) apagarObjetivo(dia, d.apagar);
       return;
     }
     if ('copiar' in d) {

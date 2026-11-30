@@ -6,6 +6,7 @@
 // Os dados vêm do social.js; aqui é só o ecrã.
 // =========================================================
 
+import { t } from './i18n.js';
 import { carregarAmigos, pedirAmizade, responderPedido, removerAmigo, formatMinutos } from './social.js';
 import { montarCartaoConvite, limparCodigo } from './invites.js';
 import { mascoteSVG } from './mascot.js';
@@ -145,7 +146,7 @@ export function montarAmigos(el) {
     if (b.dataset.aceitar) agir(() => responderPedido(b.dataset.aceitar, true), 'Agora são amigos! 🎉');
     else if (b.dataset.recusar) agir(() => responderPedido(b.dataset.recusar, false));
     else if (b.dataset.remover) {
-      if (!confirm(`Desfazer a amizade com ${b.dataset.nome}? Vocês deixam de se ver por aqui.`)) return;
+      if (!confirm(t(`Desfazer a amizade com ${b.dataset.nome}? Vocês deixam de se ver por aqui.`))) return;
       agir(() => removerAmigo(b.dataset.remover), 'Amizade desfeita.');
     }
   });

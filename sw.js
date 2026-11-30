@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v18';
+const VERSAO = 'estudinho-v19';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -54,6 +54,8 @@ const ARQUIVOS = [
   'js/friends-screen.js',
   'js/invites.js',
   'js/goals.js',
+  'js/i18n.js',
+  'js/i18n-en.js',
   'js/goals-screen.js',
   'js/main.js',
   'js/mascot.js',

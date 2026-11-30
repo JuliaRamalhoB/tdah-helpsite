@@ -155,6 +155,20 @@ linha em `estudinho_status` ~1x por minuto; sem notícias há 3 minutos =
 offline. As tabelas não podem ser lidas pelo site: a lista vem da função
 `estudinho_meus_amigos()`, que só devolve amigos aceites.
 
+### Português / English
+O site tem duas línguas. Escolhe-se na tela de entrar (em baixo) ou em
+Perfil → Preferências → *Idioma · Language*. A escolha fica guardada
+neste navegador; quem tem o navegador em inglês já abre em inglês.
+
+Como funciona: o site é escrito em português e o `js/i18n.js` traduz o
+que aparece no ecrã usando o dicionário `js/i18n-en.js`. **Ao criar um
+texto novo no site, acrescenta a tradução em `js/i18n-en.js`** (frase
+exata em `EXATO`, ou um padrão em `PADROES` se tiver números). Posts e
+respostas nunca são traduzidos (`translate="no"`).
+
+O cronograma em CSV aceita também inglês: cabeçalho
+`day,start,end,type,subject,goal`, dias `mon…sun` e tipos `study`/`break`.
+
 ### Modo sem social
 Perfil → Preferências → **Modo sem social**: some com as abas Amigos e
 Mural e com o "amigos estudando agora", e os amigos deixam de ver quando
@@ -268,6 +282,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/backup.js` | Baixar e restaurar backup |
 | `js/alerts.js` | Som e vibração nas pausas |
 | `js/corner-stickers.js` | Stickers decorativos no topo de cada tela (livro, lápis, caneca, despertador, lâmpada) e onde fica cada um |
+| `js/i18n.js`, `js/i18n-en.js` | Idiomas: tradutor automático e dicionário de inglês |
 | `js/mascot.js` | Mascotes em SVG (silhueta + olhos + boca) |
 | `js/face-picker.js` | Escolher olhos + boca (post e reações) |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |

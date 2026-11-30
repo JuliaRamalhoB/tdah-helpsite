@@ -8,6 +8,7 @@
 // nunca pede ao servidor uma página que não existe.
 // =========================================================
 
+import { ligarTraducao, t, idioma, IDIOMAS, definirIdioma } from './i18n.js';
 import { nuvemAtiva, getCliente } from './supabase.js';
 import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
 import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
@@ -36,6 +37,9 @@ import { esc, icone, toast, confete } from './ui.js';
 import { formatCountdown } from './time.js';
 
 const app = document.getElementById('app');
+
+// Idioma: com o inglês escolhido, traduz tudo o que aparece no ecrã (ver i18n.js).
+ligarTraducao();
 
 const ROTAS = {
   hoje: { titulo: 'Hoje', icone: 'hoje', montar: montarHoje },
@@ -164,6 +168,8 @@ function abrirDialogoPerfil() {
       ${nuvemAtiva ? `<label class="interruptor"><span>Mostrar aos amigos quando estou estudando</span><input type="checkbox" data-config="compartilharEstudo" ${config.compartilharEstudo !== false ? 'checked' : ''} ${config.semSocial ? 'disabled' : ''}></label>
       <label class="interruptor"><span>Modo sem social 🔕<small class="suave dica-interruptor">Esconde Amigos e Mural, e os amigos deixam de ver quando você estuda.</small></span><input type="checkbox" data-config="semSocial" ${config.semSocial ? 'checked' : ''}></label>` : ''}
       <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
+      <label class="linha-config" translate="no"><span>Idioma · Language</span>
+        <select data-idioma class="hora-fechar">${IDIOMAS.map((i) => `<option value="${i.id}" ${i.id === idioma() ? 'selected' : ''}>${i.nome}</option>`).join('')}</select></label>
       <label class="linha-config"><span>Perguntar "como foi o dia?" a partir das</span>
         <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
       <p class="suave" style="font-size:.88rem">Também pergunta quando o último bloco do dia termina.</p>
@@ -215,7 +221,7 @@ function abrirDialogoPerfil() {
       const r = await lerBackup(arquivo);
       const msg = dialogo.querySelector('[data-msg-backup]');
       if (!r.ok) { msg.textContent = r.mensagem; return; }
-      if (!confirm(`${r.mensagem}. Restaurar substitui TODOS os dados atuais por estes. Continuar?`)) return;
+      if (!confirm(t(`${r.mensagem}. Restaurar substitui TODOS os dados atuais por estes. Continuar?`))) return;
       aplicarBackup(r.dados);
       stickersConhecidos = idsGanhos();
       dialogo.close();
@@ -226,6 +232,7 @@ function abrirDialogoPerfil() {
       toast('Backup restaurado ✨');
       return;
     }
+    if ('idioma' in e.target.dataset) { definirIdioma(e.target.value); return; } // recarrega a página
     if ('horaFechar' in e.target.dataset) {
       if (e.target.value) atualizar((estado) => { estado.config.horaFechar = e.target.value; });
       return;

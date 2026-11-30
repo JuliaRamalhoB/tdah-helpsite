@@ -5,6 +5,7 @@
 //   - editor simples: adicionar, editar e apagar blocos
 // =========================================================
 
+import { t } from './i18n.js';
 import { getEstado, atualizar } from './storage.js';
 import {
   importarCronograma, validarBloco, encontrarSobreposicoes, exportarCSV, modeloCSV,
@@ -237,7 +238,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
     }
 
     const temAntigo = getEstado().cronograma.length > 0;
-    if (temAntigo && !confirm('Isto troca o cronograma atual pelo do arquivo. O que você já marcou fica guardado. Continuar?')) return;
+    if (temAntigo && !confirm(t('Isto troca o cronograma atual pelo do arquivo. O que você já marcou fica guardado. Continuar?'))) return;
 
     atualizar((estado) => { estado.cronograma = blocos; });
     resultado.innerHTML = `<p class="ok">Pronto! ${blocos.length} blocos importados. 🎉</p>`;
@@ -280,7 +281,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
       return;
     }
     if (alvo.dataset.apagar) {
-      if (!confirm('Apagar este bloco?')) return;
+      if (!confirm(t('Apagar este bloco?'))) return;
       atualizar((estado) => { estado.cronograma = estado.cronograma.filter((b) => b.id !== alvo.dataset.apagar); });
       fecharForm();
       desenhar();

@@ -3,6 +3,7 @@
 // gráfico da semana. Os dados vivem em counter.js; aqui é só o ecrã.
 // =========================================================
 
+import { locale } from './i18n.js';
 import { getEstado, aoMudar } from './storage.js';
 import { aoTique } from './timer.js';
 import {
@@ -150,7 +151,7 @@ export function montarQuestoes(el) {
     const datas = datasDaSemana(semana);
     const r = resumoSemana(datas);
     const pct = percentual(r.acertos, r.erros);
-    const fmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' });
+    const fmt = new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' });
     const intervalo = `${fmt.format(datas[0])} – ${fmt.format(datas[6])}`.replace(/\./g, '');
     const titulo = semana === 0 ? 'Esta semana' : semana === -1 ? 'Semana passada' : `Há ${-semana} semanas`;
 

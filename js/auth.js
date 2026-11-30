@@ -12,6 +12,7 @@
 //  - recuperar: manda um email com link para escolher uma senha nova.
 // =========================================================
 
+import { IDIOMAS, idioma, definirIdioma } from './i18n.js';
 import { getCliente } from './supabase.js';
 import { mascoteSVG } from './mascot.js';
 import { esc } from './ui.js';
@@ -78,6 +79,9 @@ export function montarEntrada(root) {
           <button type="button" class="link-botao" data-ir="recuperar" data-so="entrar">Esqueci a senha</button>
           <button type="button" class="link-botao" data-ir="entrar" data-so="recuperar">← Voltar para entrar</button>
         </div>
+        <div class="entrada-idioma" translate="no">
+          ${IDIOMAS.map((i) => `<button type="button" class="link-botao" data-trocar-idioma="${i.id}" aria-pressed="${i.id === idioma()}">${i.nome}</button>`).join('<span aria-hidden="true">·</span>')}
+        </div>
       </section>
     </main>`;
 
@@ -99,6 +103,7 @@ export function montarEntrada(root) {
   }
 
   root.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => mudarModo(b.dataset.modo)));
+  root.querySelectorAll('[data-trocar-idioma]').forEach((b) => b.addEventListener('click', () => definirIdioma(b.dataset.trocarIdioma)));
   root.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
     mudarModo(b.dataset.ir);
     email.focus();

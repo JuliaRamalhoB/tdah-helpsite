@@ -13,6 +13,7 @@
 // (ver feed.js). Enquanto está aberto, mostra quanto tempo falta.
 // =========================================================
 
+import { t } from './i18n.js';
 import {
   acessoDeHoje, usarAbertura, resumoDeHoje, produtividadeDeHoje,
   publicar, carregarMural, apagarPublicacao, reagir, tirarReacao, haQuanto,
@@ -187,7 +188,7 @@ export function montarMural(el) {
             <span class="post-quando">· ${esc(haQuanto(p.criado_em))}</span>
             ${p.minha ? `<button type="button" class="post-apagar" data-apagar="${esc(p.id)}">Apagar</button>` : ''}
           </header>
-          <p class="post-texto">${esc(p.texto)}</p>
+          <p class="post-texto" translate="no">${esc(p.texto)}</p>
           ${resumo ? `<p class="post-resumo">${esc(resumo)}</p>` : ''}
 
           ${reacoes.length || !p.minha ? `
@@ -202,7 +203,7 @@ export function montarMural(el) {
               ${respostas.map((r) => `
                 <li class="resposta">
                   <span class="reacao reacao--pequena">${cara(r.mascote, r.olhos, r.boca)}</span>
-                  <p><strong>${esc(r.nome)}</strong> ${esc(r.texto)}</p>
+                  <p translate="no"><strong>${esc(r.nome)}</strong> ${esc(r.texto)}</p>
                 </li>`).join('')}
             </ul>` : ''}
 
@@ -358,7 +359,7 @@ export function montarMural(el) {
     }
 
     const apagar = e.target.closest('[data-apagar]');
-    if (apagar && confirm('Apagar esta publicação?')) {
+    if (apagar && confirm(t('Apagar esta publicação?'))) {
       try {
         await apagarPublicacao(apagar.dataset.apagar);
         posts = posts.filter((p) => p.id !== apagar.dataset.apagar);

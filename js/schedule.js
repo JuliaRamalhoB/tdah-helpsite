@@ -26,13 +26,16 @@ export function normalizarDia(valor) {
   const v = simplificar(valor);
   if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return parseDateKey(v) ? v : null;
   const tres = v.slice(0, 3);
-  return ORDEM_DIAS.includes(tres) ? tres : null;
+  if (ORDEM_DIAS.includes(tres)) return tres;
+  // Também em inglês: mon, tue... (ou Monday, Tuesday...).
+  const INGLES = { mon: 'seg', tue: 'ter', wed: 'qua', thu: 'qui', fri: 'sex', sat: 'sab', sun: 'dom' };
+  return INGLES[tres] ?? null;
 }
 
 export function normalizarTipo(valor) {
   const t = simplificar(valor);
-  if (['estudo', 'estudar'].includes(t)) return 'estudo';
-  if (['pausa', 'intervalo', 'descanso'].includes(t)) return 'pausa';
+  if (['estudo', 'estudar', 'study'].includes(t)) return 'estudo';
+  if (['pausa', 'intervalo', 'descanso', 'break', 'pause', 'rest'].includes(t)) return 'pausa';
   return null;
 }
 
@@ -172,8 +175,10 @@ export function importarCronograma(nomeArquivo, texto) {
     // A 1.ª linha pode ser o cabeçalho (dia,inicio,...). Se for, uso-a para
     // saber a ordem das colunas — assim até funciona com colunas trocadas.
     let ordem = COLUNAS;
-    if (linhas.length && simplificar(linhas[0].campos[0]) === 'dia') {
-      ordem = linhas.shift().campos.map(simplificar);
+    // Cabeçalho também em inglês (day,start,end,type,subject,goal).
+    const DO_INGLES = { day: 'dia', start: 'inicio', end: 'fim', type: 'tipo', subject: 'materia', goal: 'objetivo' };
+    if (linhas.length && ['dia', 'day'].includes(simplificar(linhas[0].campos[0]))) {
+      ordem = linhas.shift().campos.map((c) => DO_INGLES[simplificar(c)] ?? simplificar(c));
     }
     entradas = linhas.map(({ linha, campos }) => {
       const cru = {};

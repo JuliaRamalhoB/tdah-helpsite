@@ -7,6 +7,7 @@
 // Tocar num pixel mostra o resumo desse dia ao lado, e dá para editar.
 // =========================================================
 
+import { locale } from './i18n.js';
 import { getEstado, aoMudar } from './storage.js';
 import { ESCALAS, humorDoDia, carinha, abrirCartaoHumor } from './mood.js';
 import { totaisDoDia, percentual } from './counter.js';
@@ -71,7 +72,7 @@ export function montarPixels(el) {
 
   function textoDoPixel(dia, d) {
     const n = nivelDe(dia);
-    const data = d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+    const data = d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
     if (dia > hojeChave) return `${data}: ainda não chegou`;
     return n ? `${data}: ${n} de 5, ${ESCALAS[escala].rotulos[n - 1]}` : `${data}: sem registro`;
   }
@@ -165,7 +166,7 @@ export function montarPixels(el) {
 
     $('[data-detalhe]').innerHTML = `
       <span class="fita fita--manteiga">${dia === hojeChave ? 'hoje' : 'dia'}</span>
-      <h2>${esc(data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</h2>
+      <h2>${esc(data.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }))}</h2>
       ${h ? linhaHumor('produtividade') + linhaHumor('gostei') : '<p class="suave">Este dia ainda não tem pixel.</p>'}
       <dl class="detalhe-numeros">
         <div><dt>Blocos feitos</dt><dd>${feitos}${estudos ? ` <small>de ${estudos}</small>` : ''}</dd></div>

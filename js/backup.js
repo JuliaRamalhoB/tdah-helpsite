@@ -2,6 +2,7 @@
 // backup.js — baixar e restaurar uma cópia COMPLETA dos dados (JSON).
 // =========================================================
 
+import { locale } from './i18n.js';
 import { getEstado, restaurar } from './storage.js';
 import { baixarArquivo } from './ui.js';
 import { dateKey } from './time.js';
@@ -34,7 +35,7 @@ export async function lerBackup(arquivo) {
   if (!Array.isArray(d.cronograma ?? []) || typeof (d.progresso ?? {}) !== 'object') {
     return { ok: false, mensagem: 'O backup está incompleto ou foi alterado à mão.' };
   }
-  const quando = json.exportadoEm ? new Date(json.exportadoEm).toLocaleString('pt-BR') : 'data desconhecida';
+  const quando = json.exportadoEm ? new Date(json.exportadoEm).toLocaleString(locale()) : 'data desconhecida';
   return { ok: true, mensagem: `Backup de ${quando}`, dados: d };
 }
 

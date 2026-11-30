@@ -12,6 +12,7 @@
 // Publicar é SEMPRE possível: só ver o mural é que é limitado.
 // =========================================================
 
+import { locale } from './i18n.js';
 import { getCliente } from './supabase.js';
 import { getEstado, atualizar } from './storage.js';
 import { blocosDoDia, chaveBloco } from './schedule.js';
@@ -182,5 +183,5 @@ export function haQuanto(iso, agora = new Date()) {
   const ontem = new Date(agora);
   ontem.setDate(ontem.getDate() - 1);
   if (dateKey(quando) === dateKey(ontem)) return 'ontem';
-  return quando.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  return quando.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' });
 }

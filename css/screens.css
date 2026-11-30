@@ -33,6 +33,9 @@
 
 /* "Esqueci a senha" e afins: parecem links, mas são botões (fazem algo aqui). */
 .entrada-rodape { display: flex; justify-content: center; margin-top: 18px; }
+.entrada-idioma { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; color: var(--tinta-suave); font-size: .9rem; }
+.entrada-idioma .link-botao { text-decoration: none; color: var(--tinta-suave); }
+.entrada-idioma .link-botao[aria-pressed="true"] { color: var(--acento-tinta); text-decoration: underline; }
 .link-botao {
   border: 0; background: none; padding: 6px 4px; cursor: pointer;
   font-family: var(--fonte-titulo); font-weight: 500;

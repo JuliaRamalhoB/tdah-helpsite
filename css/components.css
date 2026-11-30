@@ -257,7 +257,7 @@ dialog.dialogo::backdrop { background: rgb(58 44 64 / .35); }
   border-radius: 22px;
   border: 3px solid var(--branco);
   box-shadow: 0 0 0 2px var(--linha);
-  font-size: .72rem; font-weight: 800;
+  font-size: .66rem; font-weight: 800; text-align: center; line-height: 1.1; padding: 0 2px; overflow-wrap: anywhere;
   transition: transform var(--rapido) var(--mola);
 }
 .amostra input:checked + span { box-shadow: 0 0 0 3px var(--tinta); transform: rotate(-5deg) scale(1.06); }
