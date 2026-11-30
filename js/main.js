@@ -11,7 +11,8 @@
 import { nuvemAtiva, getCliente } from './supabase.js';
 import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
 import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
-import { montarEntrada, sair } from './auth.js';
+import { montarEntrada, montarNovaSenha, sair } from './auth.js';
+import { montarCartaoConvite, limparURL } from './invites.js';
 import { montarFormPerfil, aplicarTema, aplicarAnimacoes, aplicarModo } from './profile.js';
 import { montarHoje } from './today.js';
 import { montarCronograma } from './editor.js';
@@ -46,6 +47,10 @@ let shellMontado = false;
 // undefined = "ainda não sei"; null = "sem sessão". A diferença importa:
 // o primeiro aviso do Supabase pode ser "sem sessão" e tem de mostrar o login.
 let usuarioAtual;
+// Veio do link "esqueci a senha" do email? Leio JÁ, antes de o Supabase
+// arrumar a barra de endereço. Nesse caso, em vez de abrir o site, pede a
+// senha nova primeiro.
+let recuperandoSenha = /type=recovery/.test(location.hash + location.search);
 let pararTitulo = null;
 let stickersConhecidos = null; // para avisar quando aparece um sticker novo
 
@@ -111,6 +116,9 @@ function abrirDialogoPerfil() {
         <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
       <p class="suave" style="font-size:.88rem">Também pergunta quando o último bloco do dia termina.</p>
 
+      ${nuvemAtiva ? `<h2 style="margin:32px 0 8px">Convidar amigos</h2>
+      <div data-convite></div>` : ''}
+
       <h2 style="margin:32px 0 8px">Seus dados</h2>
       <p class="aviso-local">${nuvemAtiva
         ? 'Seus dados ficam guardados neste navegador e na sua conta (nuvem). Mesmo assim, vale baixar um backup de vez em quando.'
@@ -125,6 +133,9 @@ function abrirDialogoPerfil() {
       ${nuvemAtiva ? `<div class="grupo-botoes" style="margin-top:20px">
         <button type="button" class="botao botao--secundario" data-sair>${icone('sair')} Sair da conta</button></div>` : ''}
     </div>`;
+
+  const caixaConvite = dialogo.querySelector('[data-convite]');
+  if (caixaConvite) montarCartaoConvite(caixaConvite);
 
   montarFormPerfil(dialogo.querySelector('[data-form-perfil]'), {
     perfil,
@@ -244,6 +255,7 @@ function abrirSite() {
 
 // ---------- Arranque ----------
 async function iniciarComUsuario(id) {
+  limparURL(); // um ?convite=... já não serve para quem tem sessão
   carregar(id);
   aplicarTema(getEstado().perfil?.tema);
   if (nuvemAtiva) {
@@ -325,9 +337,22 @@ async function arrancar() {
   // O Supabase avisa sempre que a sessão muda (entrou, saiu, renovou).
   // O setTimeout evita chamar outras funções do Supabase DENTRO deste aviso,
   // algo que a documentação deles pede para não fazer (pode travar).
-  sb.auth.onAuthStateChange((_evento, sessao) => {
+  sb.auth.onAuthStateChange((evento, sessao) => {
     setTimeout(() => {
       const id = sessao?.user?.id ?? null;
+      if (evento === 'PASSWORD_RECOVERY') recuperandoSenha = true;
+      if (id && recuperandoSenha) {
+        // Entrou pelo link do email: escolhe a senha nova antes de tudo.
+        recuperandoSenha = false;
+        if (shellMontado) { desmontarTela?.(); desmontarTela = null; shellMontado = false; pararRelogio(); }
+        usuarioAtual = id;
+        history.replaceState(null, '', location.pathname + '#hoje');
+        montarNovaSenha(app, () => {
+          toast('Senha nova salva 💛');
+          iniciarComUsuario(id);
+        });
+        return;
+      }
       if (id === usuarioAtual) return; // ex.: só renovou o token
       usuarioAtual = id;
       if (id) iniciarComUsuario(id);

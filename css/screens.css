@@ -31,6 +31,26 @@
 }
 .entrada-abas button[aria-selected="true"] { background: var(--branco); font-weight: 600; box-shadow: 0 2px 0 var(--linha); }
 
+/* "Esqueci a senha" e afins: parecem links, mas são botões (fazem algo aqui). */
+.entrada-rodape { display: flex; justify-content: center; margin-top: 18px; }
+.link-botao {
+  border: 0; background: none; padding: 6px 4px; cursor: pointer;
+  font-family: var(--fonte-titulo); font-weight: 500;
+  color: var(--acento-tinta); text-decoration: underline; text-underline-offset: 3px;
+}
+.entrada-titulo-recuperar { margin: 0 0 18px; text-align: center; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.15rem; }
+
+/* "Convidar amigos" no perfil */
+.convite-linha { display: flex; gap: 10px; }
+.convite-linha input {
+  flex: 1; min-width: 0; min-height: var(--toque);
+  padding: 10px 14px;
+  border: 2px solid var(--linha); border-radius: var(--raio-p);
+  background: var(--branco); font-size: .9rem;
+}
+.convite-info { font-size: .88rem; margin: 8px 0 0; }
+.convite-codigo { font-family: var(--fonte-titulo); letter-spacing: .08em; color: var(--tinta); }
+
 .form-pilha { display: grid; gap: 16px; }
 /* Só o botão principal (filho direto do formulário) ocupa a largura toda.
    Antes era ".form-pilha .botao" e apanhava também o "Adicionar" das

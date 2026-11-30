@@ -110,10 +110,41 @@ Configuração (uma vez só):
    outro site). Só adiciona em *Redirect URLs*:
    - `https://juliaramalhoB.github.io/tdah-helpsite/`
    - `http://localhost:8000/`
-3. As contas são criadas à mão em **Authentication → Users → Add user**
-   (com *Auto Confirm User*). A criação de contas pelo site está desligada
-   de propósito, para ninguém de fora criar contas no projeto das aulas.
-   Para trocar uma senha esquecida: no mesmo ecrã, menu ⋮ do utilizador.
+3. Contas novas: por **convite** (ver abaixo). Também dá para criar à mão
+   em **Authentication → Users → Add user** (com *Auto Confirm User*).
+   A criação pública de contas do Supabase continua **desligada** de
+   propósito, para ninguém de fora criar contas no projeto das aulas.
+
+### Contas por convite
+Cada pessoa tem um link de convite em **Perfil → Convidar amigos**
+(`.../tdah-helpsite/?convite=ABCD2345`). Quem abre o link cria a conta com
+esse código. Cada código serve para 20 contas.
+
+Quem cria a conta é uma função que corre no servidor do Supabase
+(`supabase/functions/estudinho-cadastro`), porque precisa da chave secreta,
+que nunca pode ir para o site. Configurar uma vez:
+
+1. **SQL Editor → New query**: cola [`supabase/convites.sql`](supabase/convites.sql) → **Run**.
+2. Publicar a função, de UMA destas formas:
+   - **Pelo painel:** *Edge Functions → Deploy a new function → Via Editor*,
+     nome `estudinho-cadastro`, cola o conteúdo de
+     `supabase/functions/estudinho-cadastro/index.ts` → **Deploy**.
+   - **Pelo terminal** (nesta pasta): `supabase login` e depois
+     `supabase functions deploy estudinho-cadastro --project-ref thnpicjrzqiivnifmhjp`
+3. Testar: Perfil → Convidar amigos → *Copiar link* → abre o link numa
+   janela anónima e cria uma conta de teste.
+
+Mudar o limite de um convite (SQL Editor):
+`update estudinho_convites set max_usos = 50 where codigo = 'ABCD2345';`
+Desligar um convite: `... set ativo = false ...`.
+
+### Esqueci a senha
+A tela de entrar tem **Esqueci a senha**: manda um email com um link para
+escolher uma senha nova. **Atenção:** o email grátis do Supabase só envia
+para os emails da equipa do projeto (e pouquíssimos por hora). Para chegar
+a qualquer pessoa, liga um serviço de email (ex.: Resend, plano grátis) em
+**Authentication → Emails → SMTP Settings**. Enquanto isso não estiver
+feito, troca senhas à mão: Authentication → Users → menu ⋮ do utilizador.
 
 A chave *anon* em `js/config.js` é pública por natureza; quem protege os
 dados são as regras RLS do `schema.sql`. **Nunca** uses a `service_role`.
@@ -165,7 +196,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/storage.js` | Dados de cada pessoa no `localStorage` |
 | `js/sync.js` | Copia os dados para o Supabase |
 | `js/supabase.js`, `js/config.js` | Ligação ao Supabase |
-| `js/auth.js` | Tela de entrar |
+| `js/auth.js` | Tela de entrar, criar conta e senha nova |
+| `js/invites.js` | Convites: criar conta com código, "Convidar amigos" |
 | `js/profile.js` | Perfil: nome, tema, mascote, matérias |
 | `js/schedule.js`, `js/csv.js` | Importar, validar e exportar o cronograma |
 | `js/timer.js` | Cálculo do relógio e "tique-taque" global |
@@ -188,3 +220,5 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |
 | `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno) e um por tela |
 | `supabase/schema.sql` | Tabela e regras de segurança |
+| `supabase/convites.sql` | Tabelas e funções dos convites |
+| `supabase/functions/estudinho-cadastro/` | Função do servidor que cria contas com convite |
