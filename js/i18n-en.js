@@ -315,6 +315,7 @@ export const EXATO = {
   // ---------- Avisos (toasts) ----------
   'Esse dia ainda não chegou': 'That day hasn’t come yet',
   'Sticker novo': 'New sticker',
+  Mais: 'More', 'Mais telas': 'More screens', Perfil: 'Profile',
 };
 
 // Traduz se souber; senão devolve igual.

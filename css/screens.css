@@ -54,7 +54,7 @@
 .convite-info { font-size: .88rem; margin: 8px 0 0; }
 .convite-codigo { font-family: var(--fonte-titulo); letter-spacing: .08em; color: var(--tinta); }
 
-.form-pilha { display: grid; gap: 16px; }
+.form-pilha { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); } /* minmax(0,...): nada passa da largura */
 /* Só o botão principal (filho direto do formulário) ocupa a largura toda.
    Antes era ".form-pilha .botao" e apanhava também o "Adicionar" das
    matérias, que esmagava o campo de texto até ficar sem espaço. */
@@ -69,7 +69,7 @@
   font-size: .92rem;
 }
 
-.perfil-secao { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.perfil-secao { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .perfil-secao legend, .perfil-secao > .rotulo {
   font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.05rem; padding: 0; margin-bottom: 4px;
 }

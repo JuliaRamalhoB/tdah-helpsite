@@ -100,6 +100,8 @@ function montarShell() {
         <nav class="nav" aria-label="Principal">
           ${menuHTML()}
         </nav>
+        <!-- Só no celular: as abas que não cabem no menu de baixo + o perfil. -->
+        <button type="button" class="nav-mais" data-abrir-mais aria-haspopup="dialog">${icone('menu')}<span>Mais</span></button>
         <div class="sidebar-pe">
           <button type="button" class="botao botao--secundario" data-abrir-perfil>${icone('perfil')} ${esc(perfil.nome)}</button>
           <span class="estado-sync" data-sync data-estado="ok">${nuvemAtiva ? 'sincronizado' : 'modo local'}</span>
@@ -107,9 +109,11 @@ function montarShell() {
       </aside>
       <main id="tela" class="tela" tabindex="-1"></main>
     </div>
-    <dialog class="dialogo" data-dialogo-perfil aria-label="Perfil e preferências"></dialog>`;
+    <dialog class="dialogo" data-dialogo-perfil aria-label="Perfil e preferências"></dialog>
+    <dialog class="folha-mais" data-folha-mais aria-label="Mais"></dialog>`;
   shellMontado = true;
   app.querySelector('[data-abrir-perfil]').addEventListener('click', abrirDialogoPerfil);
+  app.querySelector('[data-abrir-mais]').addEventListener('click', abrirFolhaMais);
   rotear();
 }
 
@@ -129,6 +133,33 @@ function colocarSticker(tela, rota) {
   alvo.append(el);
 }
 
+// ---------- Celular: menu de baixo com 4 abas + "Mais" ----------
+const ABAS_NO_CELULAR = 4;
+
+function abrirFolhaMais() {
+  const folha = app.querySelector('[data-folha-mais]');
+  const { perfil } = getEstado();
+  const atual = location.hash.slice(1);
+  const resto = Object.entries(rotasVisiveis()).slice(ABAS_NO_CELULAR);
+  folha.innerHTML = `
+    <div class="folha-corpo" tabindex="-1">
+      <span class="folha-pega" aria-hidden="true"></span>
+      <nav class="folha-abas" aria-label="Mais telas">
+        ${resto.map(([id, r]) => `<a href="#${id}" ${id === atual ? 'aria-current="page"' : ''}>${icone(r.icone)}<span>${r.titulo}</span></a>`).join('')}
+      </nav>
+      <button type="button" class="botao botao--secundario folha-perfil" data-folha-perfil>${mascoteSVG(perfil.mascote, 'feliz')} ${esc(perfil.nome)} · Perfil</button>
+      <span class="estado-sync" data-estado="${app.querySelector('[data-sync]')?.dataset.estado ?? 'ok'}">${app.querySelector('[data-sync]')?.textContent ?? ''}</span>
+    </div>`;
+  folha.onclick = (e) => {
+    // Tocar fora (no fundo escuro) ou num link fecha a folha.
+    if (e.target === folha || e.target.closest('a')) folha.close();
+    if (e.target.closest('[data-folha-perfil]')) { folha.close(); abrirDialogoPerfil(); }
+  };
+  folha.showModal();
+  // Sem anel de foco no 1.º botão ao abrir (só aparece se usar o teclado).
+  folha.querySelector('.folha-corpo').focus();
+}
+
 function rotear() {
   if (!shellMontado) return;
   const id = location.hash.slice(1);
@@ -144,6 +175,10 @@ function rotear() {
     if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  // No celular, as abas a partir da 5.ª ficam dentro do "Mais": se a tela
+  // aberta é uma delas, o botão "Mais" fica marcado.
+  const posicao = Object.keys(rotasVisiveis()).indexOf(rota);
+  app.querySelector('[data-abrir-mais]')?.classList.toggle('ativo', posicao >= ABAS_NO_CELULAR);
   // Leva o foco para a tela nova (ajuda quem usa leitor de tela/teclado).
   tela.focus({ preventScroll: true });
   window.scrollTo(0, 0);

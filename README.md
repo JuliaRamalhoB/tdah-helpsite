@@ -77,6 +77,17 @@ Porque é que funciona numa subpasta (`/tdah-helpsite/`)?
 
 ---
 
+## No celular (iPhone/Safari e Android)
+
+O site adapta-se a ecrãs pequenos: menu em baixo com Hoje, Objetivos,
+Questões, Humor e **Mais** (Cronograma, Coleção, Amigos, Mural e o
+perfil). Para ficar como app:
+- **iPhone (Safari):** botão Partilhar → *Adicionar ao ecrã principal*.
+- **Android (Chrome):** menu ⋮ → *Instalar app* / *Adicionar ao ecrã inicial*.
+
+O relógio flutuante só existe no computador (Chrome/Edge). No iPhone
+não há vibração (o Safari não deixa); o som funciona.
+
 ## Instalar como app e usar offline
 
 - No Chrome/Edge, com o site aberto, aparece um ícone de **instalar** na barra
@@ -286,7 +297,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/mascot.js` | Mascotes em SVG (silhueta + olhos + boca) |
 | `js/face-picker.js` | Escolher olhos + boca (post e reações) |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |
-| `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno) e um por tela |
+| `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno), `mobile` (celular) e um por tela |
 | `supabase/schema.sql` | Tabela e regras de segurança |
 | `supabase/convites.sql` | Tabelas e funções dos convites |
 | `supabase/amigos.sql` | Amizades, perfil público e "estudando agora" |
