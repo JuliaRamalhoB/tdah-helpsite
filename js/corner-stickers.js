@@ -123,10 +123,10 @@ const POR_TELA = {
   objetivos: { desenho: 'lampada', x: '33%', rot: 5 },
   questoes: { desenho: 'lapis', x: '14%', rot: -4 },
   humor: { desenho: 'caneca', x: '230px', rot: 6 },        // ao lado do botão "Fechar o dia"
-  cronograma: { desenho: 'livro', x: '28%', rot: -7 },
+  cronograma: { desenho: 'livro', x: '10%', rot: -7 },
   colecao: { desenho: 'livro', x: '46%', rot: 6 },
   amigos: { desenho: 'caneca', x: '2%', rot: -5 },
-  mural: { desenho: 'lapis', x: 'fora', rot: 6 },
+  mural: { desenho: 'lapis', x: '34%', rot: 6 },          // entre o título e o "Aberto/Fechado"
 };
 
 export function posicaoSticker(tela) {
