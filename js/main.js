@@ -31,7 +31,7 @@ import { iniciarRelogio, pararRelogio, aoTique } from './timer.js';
 import { fecharRelogioFlutuante } from './floating.js';
 import { prepararAudio, avisarTransicao, tocarSino } from './alerts.js';
 import { mascoteSVG } from './mascot.js';
-import { stickerCantoSVG } from './corner-stickers.js';
+import { stickerCantoSVG, posicaoSticker } from './corner-stickers.js';
 import { esc, icone, toast, confete } from './ui.js';
 import { formatCountdown } from './time.js';
 
@@ -80,11 +80,26 @@ function montarShell() {
       </aside>
       <main id="tela" class="tela" tabindex="-1"></main>
     </div>
-    <div class="sticker-canto" data-sticker-canto aria-hidden="true"></div>
     <dialog class="dialogo" data-dialogo-perfil aria-label="Perfil e preferências"></dialog>`;
   shellMontado = true;
   app.querySelector('[data-abrir-perfil]').addEventListener('click', abrirDialogoPerfil);
   rotear();
+}
+
+// Sticker decorativo: entra no cabeçalho da tela (o 1.º <header>), num
+// sítio que muda de aba para aba (ver corner-stickers.js).
+function colocarSticker(tela, rota) {
+  const pos = posicaoSticker(rota);
+  const alvo = tela.querySelector(pos?.ancora ?? 'header');
+  if (!pos || !alvo) return;
+  const el = document.createElement('div');
+  el.className = `sticker-topo${pos.x === 'fora' ? ' sticker-topo--fora' : ''}${pos.ancora ? ' sticker-topo--canto' : ''}`;
+  el.setAttribute('aria-hidden', 'true');
+  el.style.setProperty('--x', pos.x);
+  el.style.setProperty('--rot', `${pos.rot}deg`);
+  el.innerHTML = stickerCantoSVG(rota);
+  if (!pos.ancora) alvo.classList.add('tem-sticker');
+  alvo.append(el);
 }
 
 function rotear() {
@@ -96,8 +111,7 @@ function rotear() {
   desmontarTela?.();
   const tela = document.getElementById('tela');
   desmontarTela = ROTAS[rota].montar(tela);
-  const sticker = app.querySelector('[data-sticker-canto]');
-  if (sticker) sticker.innerHTML = stickerCantoSVG(rota);
+  colocarSticker(tela, rota);
   app.querySelectorAll('[data-rota]').forEach((a) => {
     if (a.dataset.rota === rota) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

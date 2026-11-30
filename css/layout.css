@@ -129,25 +129,32 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .estado-sync[data-estado="sincronizando"]::before { background: var(--manteiga); }
 .estado-sync[data-estado="offline"]::before { background: #c9bcc9; }
 
-/* ---------- Sticker decorativo no canto de cada tela ----------
-   Fica fixo no canto inferior direito, POR TRÁS dos cartões (z-index 0
-   contra 1 da tela): só se vê nos espaços vazios, nunca tapa conteúdo. */
-.sticker-canto {
-  position: fixed; right: 26px; bottom: 18px; z-index: 0;
-  width: clamp(120px, 11vw, 165px);
+/* ---------- Sticker decorativo no topo de cada tela ----------
+   Fica no cabeçalho, "em pé" em cima do primeiro quadro (os pés passam
+   um bocadinho para o espaço entre o título e o quadro). Está à FRENTE de
+   tudo, por isso aparece sempre ao abrir a tela. Cada aba escolhe a
+   distância à direita (--x) e a inclinação (--rot). */
+header.tem-sticker { position: relative; min-height: 104px; }
+.sticker-topo {
+  position: absolute; z-index: 2;
+  right: var(--x, 0); bottom: -26px;
+  width: 118px;
   pointer-events: none;
-  transform: rotate(7deg);
-  filter: drop-shadow(0 8px 10px rgb(20 20 20 / .18));
+  transform: rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 6px 8px rgb(20 20 20 / .16));
 }
-.sticker-canto svg { display: block; width: 100%; height: auto; }
-/* Borda de autocolante: o desenho repetido por baixo, todo em branco e grosso. */
-.sticker-canto .st-borda * { fill: #fffaf2 !important; stroke: #fffaf2 !important; stroke-width: 16px !important; }
-.sticker-canto:empty { display: none; }
-@media (max-width: 1050px) { .sticker-canto { display: none; } }
-.modo-foco .sticker-canto { display: none; }
+/* Mural: a coluna é estreita e centrada; o sticker fica do lado de fora. */
+.sticker-topo--fora { right: auto; left: calc(100% + 28px); bottom: -60px; }
+/* Pendurado no canto de cima de um quadro (ex.: o relógio do Hoje). */
+.sticker-topo--canto { right: -38px; top: -54px; bottom: auto; width: 100px; }
+.sticker-topo svg { display: block; width: 100%; height: auto; }
+.sticker-topo .st-borda * { fill: #fffaf2 !important; stroke: #fffaf2 !important; stroke-width: 16px !important; }
+/* Sem espaço ao lado do título (ecrãs mais estreitos), não aparece. */
+@media (max-width: 1100px) { .sticker-topo { display: none; } header.tem-sticker { min-height: 0; } }
+@media (max-width: 1340px) { .sticker-topo--fora { display: none; } }
+.modo-foco .sticker-topo { display: none; }
 
 .tela {
-  position: relative; z-index: 1;
   padding: 40px clamp(20px, 4vw, 56px) 64px;
   max-width: 1180px;
   width: 100%;

@@ -6,8 +6,10 @@
 // creme, partes azuis com textura de pontinhos (meio-tom), olhar meio
 // fechado, ténis, e uma borda branca como um autocolante de verdade.
 //
-// São só decoração: aria-hidden, sem cliques, ficam POR TRÁS dos cartões
-// (só aparecem nos espaços vazios). Ver .sticker-canto em layout.css.
+// São só decoração (aria-hidden, sem cliques). Cada tela põe o seu sticker
+// num sítio diferente do CABEÇALHO, "em pé" em cima do primeiro quadro:
+// assim aparece sempre ao abrir a página e nunca fica por trás de nada.
+// Ver .sticker-topo em layout.css.
 // =========================================================
 
 const TINTA = '#141414';
@@ -110,20 +112,29 @@ const PERSONAGENS = {
     <path d="M73 88q7 5 14 0" fill="none" ${L} stroke-width="3.5"/>`,
 };
 
-// Que sticker aparece em cada tela.
+// Que sticker aparece em cada tela, e ONDE (dentro do cabeçalho):
+//   x:   distância a partir da direita do cabeçalho (ou 'fora': à direita
+//        da coluna, usado no Mural, que é uma coluna estreita centrada)
+//   rot: inclinação em graus
+//   ancora: (opcional) outro elemento em vez do cabeçalho; o sticker fica
+//        pendurado no canto de cima, à direita, desse elemento
 const POR_TELA = {
-  hoje: 'despertador',
-  objetivos: 'lampada',
-  questoes: 'lapis',
-  humor: 'caneca',
-  cronograma: 'livro',
-  colecao: 'lampada',
-  amigos: 'caneca',
-  mural: 'lapis',
+  hoje: { desenho: 'despertador', ancora: '.relogio-card', rot: 8 }, // canto do quadro do relógio
+  objetivos: { desenho: 'lampada', x: '33%', rot: 5 },
+  questoes: { desenho: 'lapis', x: '14%', rot: -4 },
+  humor: { desenho: 'caneca', x: '230px', rot: 6 },        // ao lado do botão "Fechar o dia"
+  cronograma: { desenho: 'livro', x: '28%', rot: -7 },
+  colecao: { desenho: 'livro', x: '46%', rot: 6 },
+  amigos: { desenho: 'caneca', x: '2%', rot: -5 },
+  mural: { desenho: 'lapis', x: 'fora', rot: 6 },
 };
 
+export function posicaoSticker(tela) {
+  return POR_TELA[tela] ?? null;
+}
+
 export function stickerCantoSVG(tela) {
-  const desenho = PERSONAGENS[POR_TELA[tela]];
+  const desenho = PERSONAGENS[POR_TELA[tela]?.desenho];
   if (!desenho) return '';
   const corpo = desenho();
   // A borda branca de autocolante é o mesmo desenho, por baixo, com um
