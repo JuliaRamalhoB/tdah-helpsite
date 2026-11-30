@@ -1,0 +1,71 @@
+/* =========================================================
+   friends.css — tela "Amigos" e a linha "amigos estudando agora"
+   da tela Hoje.
+   ========================================================= */
+
+.amigos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+@media (max-width: 980px) { .amigos-grid { grid-template-columns: 1fr; } }
+.amigos-coluna { display: grid; gap: 36px; }
+.amigos h2 { font-size: 1.3rem; }
+.amigos-subtitulo { margin: 24px 0 8px; font-size: 1rem; }
+
+.amigos-lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+
+.amigo {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--raio-m);
+  background: var(--papel);
+}
+.amigo-mascote { flex: none; width: 48px; height: 48px; }
+.amigo-mascote svg { width: 100%; height: 100%; display: block; }
+.amigo-texto { flex: 1; min-width: 0; display: grid; }
+.amigo-texto strong { font-family: var(--fonte-titulo); font-weight: 600; }
+.amigo-situacao {
+  font-size: .9rem; color: var(--tinta-suave);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Bolinha de estado ANTES do texto + a própria palavra: a cor nunca é a
+   única pista (quem não distingue cores lê "estudando"/"offline"). */
+.amigo-situacao::before {
+  content: ""; display: inline-block;
+  width: 9px; height: 9px; margin-right: 6px; border-radius: 50%;
+  background: var(--linha); vertical-align: 1px;
+}
+.amigo-situacao--estudando { color: var(--tinta); font-weight: 700; }
+.amigo-situacao--estudando::before { background: #3fb46a; box-shadow: 0 0 0 3px rgb(63 180 106 / .25); }
+.amigo-situacao--pausa::before { background: #e0a82e; }
+.amigo-situacao--online::before { background: #7fc8a0; }
+
+.amigo-minutos {
+  flex: none; display: grid; justify-items: end;
+  font-family: var(--fonte-titulo); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.amigo-minutos small { font-family: var(--fonte-texto); font-weight: 400; font-size: .75rem; color: var(--tinta-suave); }
+.amigo--estudando { background: var(--acento-suave); }
+.amigo-acoes { flex: none; gap: 6px; }
+.amigo-acoes .botao { min-height: 40px; padding: 6px 14px; }
+
+/* ----- Linha "2 amigos estudando agora" na tela Hoje ----- */
+.amigos-agora {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 8px; margin-left: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--branco);
+  box-shadow: 0 0 0 2px var(--linha);
+  color: var(--tinta);
+  font-size: .9rem; font-weight: 700;
+  text-decoration: none;
+}
+.amigos-agora::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: #3fb46a; box-shadow: 0 0 0 3px rgb(63 180 106 / .25);
+}
+.amigos-agora:hover { background: var(--acento-suave); }

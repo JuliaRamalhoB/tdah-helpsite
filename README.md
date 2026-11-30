@@ -22,6 +22,7 @@ abre sem internet.
 | **Humor** | "Como foi o dia?" (2 perguntas, 5 carinhas) → mood pixels por mês e por ano |
 | **Cronograma** | Importar CSV/JSON, baixar modelo, editor de blocos, exportar CSV |
 | **Coleção** | Resumo da semana, sequência gentil de dias, estrelas e álbum de stickers |
+| **Amigos** | Quem está estudando agora (matéria, até que horas), minutos estudados hoje, pedidos e "adicionar amigo" pelo código |
 
 No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
 (gatinho, panda, cogumelo, nuvem, robô ou dino), **modo noturno**,
@@ -138,6 +139,21 @@ Mudar o limite de um convite (SQL Editor):
 `update estudinho_convites set max_usos = 50 where codigo = 'ABCD2345';`
 Desligar um convite: `... set ativo = false ...`.
 
+### Amigos ("estudando agora")
+Quem entra pelo teu convite fica teu amigo automaticamente. Quem já tem
+conta pede amizade com o teu código (aba **Amigos → Adicionar amigo**) e
+tu aceitas. Os amigos veem: nome, mascote, se estás estudando agora (e a
+matéria) e os minutos dos blocos de estudo **concluídos** hoje. Dá para
+esconder isso em Perfil → *Mostrar aos amigos quando estou estudando*.
+
+Configurar uma vez: **SQL Editor → New query**, cola
+[`supabase/amigos.sql`](supabase/amigos.sql) → **Run** (depois do `convites.sql`).
+
+Como funciona por dentro: com o site aberto, cada pessoa atualiza a sua
+linha em `estudinho_status` ~1x por minuto; sem notícias há 3 minutos =
+offline. As tabelas não podem ser lidas pelo site: a lista vem da função
+`estudinho_meus_amigos()`, que só devolve amigos aceites.
+
 ### Esqueci a senha
 A tela de entrar tem **Esqueci a senha**: manda um email com um link para
 escolher uma senha nova. **Atenção:** o email grátis do Supabase só envia
@@ -198,6 +214,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/supabase.js`, `js/config.js` | Ligação ao Supabase |
 | `js/auth.js` | Tela de entrar, criar conta e senha nova |
 | `js/invites.js` | Convites: criar conta com código, "Convidar amigos" |
+| `js/social.js` | Amigos: publicar o meu estado, ler amigos, pedidos |
+| `js/friends-screen.js` | Tela Amigos |
 | `js/profile.js` | Perfil: nome, tema, mascote, matérias |
 | `js/schedule.js`, `js/csv.js` | Importar, validar e exportar o cronograma |
 | `js/timer.js` | Cálculo do relógio e "tique-taque" global |
@@ -221,4 +239,5 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno) e um por tela |
 | `supabase/schema.sql` | Tabela e regras de segurança |
 | `supabase/convites.sql` | Tabelas e funções dos convites |
+| `supabase/amigos.sql` | Amizades, perfil público e "estudando agora" |
 | `supabase/functions/estudinho-cadastro/` | Função do servidor que cria contas com convite |

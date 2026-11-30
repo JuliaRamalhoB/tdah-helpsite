@@ -19,6 +19,8 @@ import { calcularSequencia } from './rewards.js';
 import { objetivosDoDia, progressoDe } from './goals.js';
 import { contagem, somar, desfazer, podeDesfazer } from './counter.js';
 import { flutuanteSuportado, abrirRelogioFlutuante } from './floating.js';
+import { contarEstudandoAgora } from './social.js';
+import { nuvemAtiva } from './supabase.js';
 
 const RAIO = 96;
 const CIRCUNFERENCIA = 2 * Math.PI * RAIO;
@@ -51,6 +53,7 @@ export function montarHoje(el) {
             <p class="eyebrow">${esc(formatDataLonga(hoje))}</p>
             <h1>Oi, <span class="nome">${esc(perfil?.nome ?? '')}</span>!</h1>
             ${seloSequencia()}
+            <a class="amigos-agora" href="#amigos" data-amigos-agora hidden></a>
           </div>
           <div class="grupo-botoes hoje-acoes">
             <button type="button" class="botao botao--fantasma" data-fechar-dia>${icone('estrela')} Fechar o dia</button>
@@ -380,6 +383,26 @@ export function montarHoje(el) {
   el.addEventListener('click', aoClicar);
   document.addEventListener('keydown', aoTeclar);
 
+  // "🟢 2 amigos estudando agora" (só com contas na nuvem). Atualiza a
+  // cada minuto. Fica escondido se ninguém estiver estudando: zero não
+  // é notícia, e assim não distrai.
+  async function atualizarAmigosAgora() {
+    const link = el.querySelector('[data-amigos-agora]');
+    if (!link) return;
+    try {
+      const n = await contarEstudandoAgora();
+      link.hidden = n === 0;
+      link.textContent = n === 1 ? '1 amigo estudando agora' : `${n} amigos estudando agora`;
+    } catch {
+      link.hidden = true; // sem internet, ou ainda sem a tabela: só não mostra
+    }
+  }
+  let temporizadorAmigos = null;
+  if (nuvemAtiva) {
+    atualizarAmigosAgora();
+    temporizadorAmigos = setInterval(atualizarAmigosAgora, 60 * 1000);
+  }
+
   desenharEstrutura();
   const pararTique = aoTique(aoAtualizarTique);
   const pararEstado = aoMudar((_estado, origem) => {
@@ -395,6 +418,7 @@ export function montarHoje(el) {
     pararEstado();
     el.removeEventListener('click', aoClicar);
     document.removeEventListener('keydown', aoTeclar);
+    clearInterval(temporizadorAmigos);
     alternarFoco(false);
   };
 }

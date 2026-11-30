@@ -13,6 +13,8 @@ import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
 import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
 import { montarEntrada, montarNovaSenha, sair } from './auth.js';
 import { montarCartaoConvite, limparURL } from './invites.js';
+import { montarAmigos } from './friends-screen.js';
+import { ligarStatus, pararStatus, publicarPerfil } from './social.js';
 import { montarFormPerfil, aplicarTema, aplicarAnimacoes, aplicarModo } from './profile.js';
 import { montarHoje } from './today.js';
 import { montarCronograma } from './editor.js';
@@ -40,6 +42,8 @@ const ROTAS = {
   humor: { titulo: 'Humor', icone: 'humor', montar: montarPixels },
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
   colecao: { titulo: 'Coleção', icone: 'estrela', montar: montarColecao },
+  // Amigos precisa de contas na nuvem; no modo local nem aparece.
+  ...(nuvemAtiva ? { amigos: { titulo: 'Amigos', icone: 'amigos', montar: montarAmigos } } : {}),
 };
 
 let desmontarTela = null;
@@ -111,6 +115,7 @@ function abrirDialogoPerfil() {
       <label class="interruptor"><span>Som suave nos avisos de pausa</span><input type="checkbox" data-config="som" ${config.som ? 'checked' : ''}></label>
       <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
       <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
+      ${nuvemAtiva ? `<label class="interruptor"><span>Mostrar aos amigos quando estou estudando</span><input type="checkbox" data-config="compartilharEstudo" ${config.compartilharEstudo !== false ? 'checked' : ''}></label>` : ''}
       <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
       <label class="linha-config"><span>Perguntar "como foi o dia?" a partir das</span>
         <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
@@ -142,6 +147,7 @@ function abrirDialogoPerfil() {
     textoBotao: 'Salvar perfil',
     aoSalvar: (novo) => {
       atualizar((e) => { e.perfil = novo; });
+      publicarPerfil(novo); // nome/mascote que os amigos veem
       aplicarTema(novo.tema);
       dialogo.close();
       montarShell(); // redesenha o menu com o nome/mascote novos
@@ -251,6 +257,8 @@ function abrirSite() {
   montarShell();
   iniciarRelogio();
   ligarAvisos();
+  publicarPerfil();
+  ligarStatus(); // "estudando agora" para os amigos
 }
 
 // ---------- Arranque ----------
@@ -268,6 +276,7 @@ async function iniciarComUsuario(id) {
 
 function fecharSessao() {
   pararRelogio();
+  pararStatus();
   fecharRelogioFlutuante(); // ao sair da conta, o widget também fecha
   pararTitulo?.();
   pararSync();
