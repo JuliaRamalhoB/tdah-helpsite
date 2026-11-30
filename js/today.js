@@ -172,7 +172,7 @@ export function montarHoje(el) {
       <ul class="mini-objetivos">
         ${lista.map((o) => {
           const p = progressoDe(o, dia);
-          return `<li class="${p.completo ? 'ok' : ''}"><span>${p.completo ? '✓' : '○'} ${esc(o.titulo)}</span>
+          return `<li class="${p.completo ? 'ok' : ''}"><span>${p.completo ? '⭐' : '○'} ${esc(o.titulo)}</span>
             ${o.tipo === 'tarefa' ? '' : `<span class="num">${p.valor}/${p.meta}</span>`}</li>`;
         }).join('')}
       </ul>` : `
