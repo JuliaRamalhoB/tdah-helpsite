@@ -297,6 +297,9 @@ dialog.dialogo::backdrop { background: rgb(58 44 64 / .35); }
 }
 .interruptor input:checked { background: var(--acento-tinta); }
 .interruptor input:checked::after { transform: translateX(22px); }
+.interruptor input:disabled { opacity: .45; cursor: not-allowed; }
+/* Explicação curta por baixo do nome de uma opção. */
+.dica-interruptor { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.35; }
 
 /* ---------- Mascote ---------- */
 .mascote {

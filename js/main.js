@@ -51,6 +51,29 @@ const ROTAS = {
   } : {}),
 };
 
+// Telas "sociais": somem do menu no modo sem social (Perfil → Preferências).
+const TELAS_SOCIAIS = ['amigos', 'mural'];
+function rotasVisiveis() {
+  const semSocial = getEstado().config.semSocial;
+  return Object.fromEntries(Object.entries(ROTAS).filter(([id]) => !(semSocial && TELAS_SOCIAIS.includes(id))));
+}
+
+function menuHTML() {
+  return Object.entries(rotasVisiveis())
+    .map(([id, r]) => `<a href="#${id}" data-rota="${id}">${icone(r.icone)}<span>${r.titulo}</span></a>`).join('');
+}
+
+// Redesenha só o menu (ex.: ligou o modo sem social com o perfil aberto).
+// Se a tela atual deixou de existir, volta para o Hoje.
+function atualizarMenu() {
+  const nav = app.querySelector('.nav');
+  if (!nav) return;
+  nav.innerHTML = menuHTML();
+  const id = location.hash.slice(1);
+  if (!rotasVisiveis()[id]) location.hash = '#hoje';
+  else rotear();
+}
+
 let desmontarTela = null;
 let shellMontado = false;
 // undefined = "ainda não sei"; null = "sem sessão". A diferença importa:
@@ -71,7 +94,7 @@ function montarShell() {
       <aside class="sidebar">
         <a class="marca" href="#hoje">${mascoteSVG(perfil.mascote, 'feliz')}<span>Estudinho</span></a>
         <nav class="nav" aria-label="Principal">
-          ${Object.entries(ROTAS).map(([id, r]) => `<a href="#${id}" data-rota="${id}">${icone(r.icone)}<span>${r.titulo}</span></a>`).join('')}
+          ${menuHTML()}
         </nav>
         <div class="sidebar-pe">
           <button type="button" class="botao botao--secundario" data-abrir-perfil>${icone('perfil')} ${esc(perfil.nome)}</button>
@@ -105,8 +128,9 @@ function colocarSticker(tela, rota) {
 function rotear() {
   if (!shellMontado) return;
   const id = location.hash.slice(1);
-  const rota = ROTAS[id] ? id : 'hoje';
-  if (!ROTAS[id]) history.replaceState(null, '', '#hoje');
+  const rotas = rotasVisiveis();
+  const rota = rotas[id] ? id : 'hoje';
+  if (!rotas[id]) history.replaceState(null, '', '#hoje');
 
   desmontarTela?.();
   const tela = document.getElementById('tela');
@@ -137,7 +161,8 @@ function abrirDialogoPerfil() {
       <label class="interruptor"><span>Som suave nos avisos de pausa</span><input type="checkbox" data-config="som" ${config.som ? 'checked' : ''}></label>
       <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
       <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
-      ${nuvemAtiva ? `<label class="interruptor"><span>Mostrar aos amigos quando estou estudando</span><input type="checkbox" data-config="compartilharEstudo" ${config.compartilharEstudo !== false ? 'checked' : ''}></label>` : ''}
+      ${nuvemAtiva ? `<label class="interruptor"><span>Mostrar aos amigos quando estou estudando</span><input type="checkbox" data-config="compartilharEstudo" ${config.compartilharEstudo !== false ? 'checked' : ''} ${config.semSocial ? 'disabled' : ''}></label>
+      <label class="interruptor"><span>Modo sem social 🔕<small class="suave dica-interruptor">Esconde Amigos e Mural, e os amigos deixam de ver quando você estuda.</small></span><input type="checkbox" data-config="semSocial" ${config.semSocial ? 'checked' : ''}></label>` : ''}
       <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
       <label class="linha-config"><span>Perguntar "como foi o dia?" a partir das</span>
         <input type="time" data-hora-fechar value="${esc(config.horaFechar || '21:00')}" class="hora-fechar"></label>
@@ -211,6 +236,13 @@ function abrirDialogoPerfil() {
     if (chave === 'animacoes') aplicarAnimacoes(e.target.checked);
     if (chave === 'modoEscuro') aplicarModo(e.target.checked);
     if (chave === 'som' && e.target.checked) tocarSino(true); // amostra do som
+    if (chave === 'semSocial') {
+      atualizarMenu();
+      // "Mostrar aos amigos" não faz sentido com o modo sem social ligado.
+      const mostrar = dialogo.querySelector('[data-config="compartilharEstudo"]');
+      if (mostrar) mostrar.disabled = e.target.checked;
+      toast(e.target.checked ? 'Modo sem social ligado 🔕' : 'Amigos e Mural de volta 👋');
+    }
   };
   // Ao fechar sem salvar, volta ao tema guardado (a pré-visualização pode tê-lo mudado).
   dialogo.onclose = () => aplicarTema(getEstado().perfil?.tema);

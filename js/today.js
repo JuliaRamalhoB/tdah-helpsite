@@ -395,6 +395,7 @@ export function montarHoje(el) {
   async function atualizarAmigosAgora() {
     const link = el.querySelector('[data-amigos-agora]');
     if (!link) return;
+    if (getEstado().config.semSocial) { link.hidden = true; return; } // modo sem social
     try {
       const n = await contarEstudandoAgora();
       link.hidden = n === 0;

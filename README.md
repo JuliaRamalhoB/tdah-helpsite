@@ -155,6 +155,11 @@ linha em `estudinho_status` ~1x por minuto; sem notícias há 3 minutos =
 offline. As tabelas não podem ser lidas pelo site: a lista vem da função
 `estudinho_meus_amigos()`, que só devolve amigos aceites.
 
+### Modo sem social
+Perfil → Preferências → **Modo sem social**: some com as abas Amigos e
+Mural e com o "amigos estudando agora", e os amigos deixam de ver quando
+você estuda. Dá para desligar a qualquer momento.
+
 ### Mural
 Publicar é sempre livre (até 10 posts por 24 h). **Ver** o mural só abre
 2 vezes por dia, 10 minutos de cada vez:

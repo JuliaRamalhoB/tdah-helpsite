@@ -61,7 +61,9 @@ let ultimoEnvio = 0;
 let pausadoAte = 0; // se a tabela ainda não existir, não insistir a cada segundo
 
 function retrato(r) {
-  const compartilhar = getEstado().config.compartilharEstudo !== false;
+  const { config } = getEstado();
+  // No modo sem social, nada de mim aparece aos amigos.
+  const compartilhar = config.compartilharEstudo !== false && !config.semSocial;
   if (!compartilhar) {
     return { fase: 'oculto', materia: null, ate: null, dia: r.dia, minutos_hoje: 0 };
   }
