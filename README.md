@@ -1,4 +1,4 @@
-# Estudinho 🐱
+# NeurOn 🐱
 
 Um site fofo de estudo pensado para TDAH: um bloco de cada vez, relógio até
 à próxima pausa, contador de questões, diário de humor em pixels e
@@ -35,7 +35,7 @@ todas as abas e programas (como um widget), com o tempo até a pausa.
 Se esticares a janelinha para baixo, aparecem também os botões
 **+1 acertei / +1 errei** (pequenina, só mostra o relógio).
 - Funciona no **Chrome e Edge** (versão 116+). Noutros navegadores o botão não aparece.
-- Fecha se fechares a aba do Estudinho (podes deixá-la noutra aba, só não a fechas).
+- Fecha se fechares a aba do NeurOn (podes deixá-la noutra aba, só não a fechas).
 
 ---
 
@@ -91,7 +91,7 @@ não há vibração (o Safari não deixa); o som funciona.
 ## Instalar como app e usar offline
 
 - No Chrome/Edge, com o site aberto, aparece um ícone de **instalar** na barra
-  de endereço (ou menu ⋮ → *Instalar Estudinho*). Fica com ícone próprio e
+  de endereço (ou menu ⋮ → *Instalar NeurOn*). Fica com ícone próprio e
   abre numa janela só dele.
 - Depois de abrir o site **uma vez com internet**, ele passa a abrir mesmo
   sem internet. As alterações feitas offline ficam guardadas no navegador e
@@ -111,7 +111,7 @@ versão nova sem problemas:
 
 ## Contas e sincronização (Supabase)
 
-O Estudinho usa o mesmo projeto Supabase do site de aulas particulares
+O NeurOn usa o mesmo projeto Supabase do site de aulas particulares
 (o plano grátis só permite 2 projetos). Não há conflito: usa só a tabela
 `estudinho_estados` e guarda a sessão numa chave própria do navegador.
 

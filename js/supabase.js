@@ -25,7 +25,7 @@ export function getCliente() {
         autoRefreshToken: true,
         // Todos os sites em juliaramalhoB.github.io partilham o MESMO
         // localStorage. Como este projeto Supabase também serve outro site,
-        // uma chave própria impede que a sessão do Estudinho "vaze" para lá
+        // uma chave própria impede que a sessão do NeurOn "vaze" para lá
         // (e vice-versa): entrar/sair aqui não mexe no outro site.
         storageKey: 'estudinho-sessao',
       },

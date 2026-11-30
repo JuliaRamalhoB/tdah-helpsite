@@ -53,7 +53,7 @@ export const EXATO = {
   'Desfazer o último +1': 'Undo the last +1', 'Desfeito ↶': 'Undone ↶', 'certas ·': 'right ·', erradas: 'wrong',
   'Não consegui abrir o relógio flutuante 😕': 'Couldn’t open the floating clock 😕',
   'Blocos feitos hoje': 'Blocks done today', Geral: 'General',
-  'Estudinho · relógio': 'Estudinho · clock',
+  'NeurOn · relógio': 'NeurOn · clock',
 
   // ---------- Questões ----------
   Feitas: 'Done', Acertos: 'Right', Acerto: 'Score', Erros: 'Wrong',
@@ -240,7 +240,7 @@ export const EXATO = {
   'Baixar backup': 'Download backup', 'Restaurar backup': 'Restore backup', 'Sair da conta': 'Log out',
   'Backup restaurado ✨': 'Backup restored ✨', 'data desconhecida': 'unknown date',
   'Esse arquivo não é um backup válido (o JSON está estragado).': 'That file isn’t a valid backup (the JSON is broken).',
-  'Esse arquivo não parece um backup do Estudinho.': 'That file doesn’t look like an Estudinho backup.',
+  'Esse arquivo não parece um backup do NeurOn.': 'That file doesn’t look like a NeurOn backup.',
   'O backup está incompleto ou foi alterado à mão.': 'The backup is incomplete or was edited by hand.',
   'Manda este link para quem você quer chamar. A pessoa cria a conta com o seu código.': 'Send this link to whoever you want to invite. They create their account with your code.',
   'Copiar link': 'Copy link', 'Seu link de convite': 'Your invite link', 'Código:': 'Code:', 'convites esgotados': 'no invites left',
@@ -340,7 +340,7 @@ export const PADROES = [
   [/^Hora da pausa! (.+)$/, (x) => `Break time! ${tr(x)}`],
   [/^Bora voltar\? Agora: (.+) ✨$/, (m) => `Back to it? Now: ${m} ✨`],
   [/^Sticker novo: (.+)! Veja na Coleção 🎉$/, (l) => `New sticker: ${l.split(', ').map(tr).join(', ')}! See it in Collection 🎉`],
-  [/^(\d[\d:]*) (.+) · Estudinho$/, (h, r) => `${h} ${tr(r)} · Estudinho`],
+  [/^(\d[\d:]*) (.+) · NeurOn$/, (h, r) => `${h} ${tr(r)} · NeurOn`],
 
   // Questões
   [/^(\d+) feitas$/, (n) => `${n} done`],

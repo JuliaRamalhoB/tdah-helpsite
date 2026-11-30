@@ -16,7 +16,7 @@ export function baixarBackup() {
     exportadoEm: new Date().toISOString(),
     dados: getEstado(),
   };
-  baixarArquivo(`estudinho-backup-${dateKey()}.json`, JSON.stringify(conteudo, null, 2), 'application/json');
+  baixarArquivo(`neuron-backup-${dateKey()}.json`, JSON.stringify(conteudo, null, 2), 'application/json');
 }
 
 // Lê o ficheiro e devolve { ok, mensagem, dados }. NÃO restaura sozinho:
@@ -29,7 +29,7 @@ export async function lerBackup(arquivo) {
     return { ok: false, mensagem: 'Esse arquivo não é um backup válido (o JSON está estragado).' };
   }
   if (json?.app !== ASSINATURA || typeof json.dados !== 'object' || json.dados === null) {
-    return { ok: false, mensagem: 'Esse arquivo não parece um backup do Estudinho.' };
+    return { ok: false, mensagem: 'Esse arquivo não parece um backup do NeurOn.' };
   }
   const d = json.dados;
   if (!Array.isArray(d.cronograma ?? []) || typeof (d.progresso ?? {}) !== 'object') {

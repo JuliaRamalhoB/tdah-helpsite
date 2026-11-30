@@ -45,7 +45,7 @@ export function montarEntrada(root) {
         <div class="entrada-mascotes">
           ${mascoteSVG('gatinho', 'feliz')}${mascoteSVG('robo', 'foco')}${mascoteSVG('nuvem', 'dormindo')}
         </div>
-        <h1>Estudinho</h1>
+        <h1>NeurOn</h1>
         <p class="subtitulo">Um bloco de cada vez, no seu ritmo.</p>
 
         <div class="entrada-abas" role="tablist" aria-label="Entrar ou criar conta" data-abas>

@@ -13,7 +13,7 @@
 // sem login, e os dados ficam só neste navegador.
 //
 // Este projeto Supabase é PARTILHADO com o site de aulas particulares
-// (o plano grátis só permite 2 projetos). Não há conflito: o Estudinho usa
+// (o plano grátis só permite 2 projetos). Não há conflito: o NeurOn usa
 // só a tabela "estudinho_estados" e guarda a sessão numa chave própria.
 // =========================================================
 
