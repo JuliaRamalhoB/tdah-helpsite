@@ -26,7 +26,7 @@ abre sem internet.
 | **Amigos** | Quem está estudando agora (matéria, até que horas), minutos estudados hoje, pedidos e "adicionar amigo" pelo código |
 
 No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
-(gato, coelho, lontra, robô, dino ou fantasma), **modo noturno**,
+(gato, coelho, lontra, robô, guaxinim ou fantasma), **modo noturno**,
 som/animações, hora do "fechar o dia", **backup** e sair da conta.
 
 ### Relógio flutuante
@@ -171,6 +171,10 @@ escolha) e, se ligado, o resumo do dia — incluindo a produtividade que a
 pessoa marcou em "como foi o dia?" (quadro de Humor). Os amigos **reagem**
 com o próprio mascote (olhos + boca) e podem responder em texto; 1 reação
 por pessoa em cada post (dá para trocar ou tirar).
+
+Para **testar** o mural sem gastar as aberturas do dia: no computador,
+abre `http://localhost:8000/?mural-livre` (só funciona em localhost; fica
+ligado até fechares a aba).
 
 Configurar uma vez (SQL Editor → New query → Run, por esta ordem, depois
 do `amigos.sql`): [`supabase/publicacoes.sql`](supabase/publicacoes.sql) e

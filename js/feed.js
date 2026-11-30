@@ -56,8 +56,24 @@ export function calcularAcesso({ estudos, feitos, usadas, horaFechar, agora }) {
   return { aberturas, ativa: ativa ? { id: ativa.id, ateMs: ativa.ateMs } : null };
 }
 
+// MODO DE TESTE (só no computador, em localhost): abrir o site com
+// ?mural-livre deixa o mural sempre aberto, sem gastar aberturas.
+// Lido logo ao carregar, antes de o site limpar a barra de endereço.
+// Fica ligado até fechar a aba. No site publicado não tem efeito.
+const MURAL_LIVRE = typeof location !== 'undefined'
+  && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  && (new URLSearchParams(location.search).has('mural-livre') || sessionStorage.getItem('estudinho:mural-livre') === '1');
+if (MURAL_LIVRE) sessionStorage.setItem('estudinho:mural-livre', '1');
+
 // O mesmo, a partir do estado guardado (para as telas usarem).
 export function acessoDeHoje(agora = new Date()) {
+  if (MURAL_LIVRE) {
+    const ateMs = agora.getTime() + DURACAO_ABERTURA_MS;
+    return {
+      aberturas: [{ id: 'teste', titulo: 'Modo de teste', liberada: true, usada: true, ativa: true, ateMs, dica: '' }],
+      ativa: { id: 'teste', ateMs },
+    };
+  }
   const { cronograma, progresso, mural, config } = getEstado();
   const dia = dateKey(agora);
   return calcularAcesso({
