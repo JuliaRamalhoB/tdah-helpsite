@@ -32,6 +32,7 @@ export function humorDoDia(dia) {
 }
 
 export function guardarHumor(dia, produtividade, gostei) {
+  if (dia > dateKey()) return; // nunca guardar dias futuros
   atualizar((estado) => {
     estado.humor ??= {};
     estado.humor[dia] = { produtividade, gostei };
@@ -80,6 +81,8 @@ export function cartaoAberto() {
 // Abre o cartão para um dia. "auto" = foi o site que abriu sozinho (fim do
 // dia); nesse caso, "Agora não" lembra-se e não insiste outra vez hoje.
 export function abrirCartaoHumor(dia = dateKey(), { auto = false, aoGuardar } = {}) {
+  // Um dia que ainda não chegou não pode ser preenchido.
+  if (dia > dateKey()) { toast('Esse dia ainda não chegou 🙂'); return; }
   const d = garantirDialogo();
   if (d.open) return;
   const atual = humorDoDia(dia);

@@ -128,8 +128,8 @@ export function montarPixels(el) {
       `<button type="button" role="tab" aria-selected="${k === vista}" data-vista="${k}">${t}</button>`).join('');
 
     $('[data-titulo]').textContent = vista === 'mes' ? `${MESES[mes]} ${ano}` : String(ano);
-    const proximo = vista === 'mes' ? new Date(ano, mes + 1, 1) : new Date(ano + 1, 0, 1);
-    $('[data-nav="1"]').disabled = proximo > hoje;
+    // Dá para ver meses/anos futuros (os dias futuros aparecem, mas ficam
+    // bloqueados: só se pinta um dia quando ele já chegou).
 
     $('[data-grade]').innerHTML = vista === 'mes' ? gradeMes() : gradeAno();
 

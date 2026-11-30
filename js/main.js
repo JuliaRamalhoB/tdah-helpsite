@@ -263,7 +263,7 @@ function ligarAvisos() {
     if (shellMontado) verificarFimDoDia(r);
 
     // O tempo no título da aba ajuda a ver quanto falta mesmo noutra aba.
-    if (fase === 'estudo' || fase === 'pausa' || fase === 'livre') {
+    if (fase === 'estudo' || fase === 'pausa') {
       document.title = `${formatCountdown(r.alvoS - r.agoraS)} ${r.rotulo} · Estudinho`;
     } else {
       document.title = 'Estudinho';

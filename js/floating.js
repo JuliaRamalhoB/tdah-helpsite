@@ -120,16 +120,18 @@ function desenhar(doc) {
   const agoraS = nowSeconds(agora);
   const r = calcularRelogio(blocosDoDia(cronograma, agora), agoraS);
 
-  let tempo = '☁︎';
+  let tempo = '00:00';
   let rotulo = 'dia livre';
   let materia = '';
   if (r.fase === 'fim') { tempo = 'Fim!'; rotulo = 'acabaram os blocos de hoje'; }
-  else if (r.fase !== 'vazio') {
+  else if (r.fase === 'livre') {
+    // Sem bloco agora: parado em 00:00, como no relógio grande.
+    rotulo = 'nada agendado agora';
+    materia = `Próximo: ${r.proximoBloco.materia || 'Pausa'} às ${r.proximoBloco.inicio}`;
+  } else if (r.fase !== 'vazio') {
     tempo = formatCountdown(r.alvoS - agoraS);
     rotulo = r.rotulo;
-    if (r.fase === 'estudo') materia = r.atual.materia;
-    else if (r.fase === 'pausa') materia = 'Pausa ☕';
-    else materia = `Próximo: ${r.proximoBloco.materia || 'Pausa'} às ${r.proximoBloco.inicio}`;
+    materia = r.fase === 'estudo' ? r.atual.materia : 'Pausa ☕';
   }
 
   const caixa = doc.querySelector('.flutuante');

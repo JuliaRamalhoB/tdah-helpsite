@@ -34,12 +34,15 @@ function gravarContagem(estado, dia, materia, acertos, erros) {
 
 // campo: 'acertos' ou 'erros'
 export function somar(dia, materia, campo) {
+  // Entra na pilha do "desfazer" ANTES de gravar: gravar avisa as telas,
+  // que se redesenham logo e já têm de ver o botão "Desfazer" ligado.
+  // (Antes estava ao contrário e o botão só ligava na 2.ª questão.)
+  pilhaDesfazer.push({ dia, materia, campo });
   atualizar((estado) => {
     const atual = estado.questoes?.[dia]?.[materia] ?? { acertos: 0, erros: 0 };
     const novo = { ...atual, [campo]: atual[campo] + 1 };
     gravarContagem(estado, dia, materia, novo.acertos, novo.erros);
   });
-  pilhaDesfazer.push({ dia, materia, campo });
 }
 
 export function podeDesfazer() {
@@ -48,7 +51,7 @@ export function podeDesfazer() {
 
 // Desfaz o último +1. Devolve o que foi desfeito (para a mensagem).
 export function desfazer() {
-  const ultimo = pilhaDesfazer.pop();
+  const ultimo = pilhaDesfazer.pop(); // sai da pilha antes de gravar (mesmo motivo)
   if (!ultimo) return null;
   atualizar((estado) => {
     const atual = estado.questoes?.[ultimo.dia]?.[ultimo.materia] ?? { acertos: 0, erros: 0 };

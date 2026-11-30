@@ -205,8 +205,14 @@ export function montarHoje(el) {
     let agoraHTML = '';
 
     if (r.fase === 'vazio') {
-      tempo.textContent = '☁︎';
+      tempo.textContent = '00:00';
       rotulo.textContent = 'dia livre';
+      fracaoPassada = 1;
+    } else if (r.fase === 'livre') {
+      // Sem bloco agora: o relógio fica parado em 00:00 (não conta até o
+      // próximo bloco). O próximo bloco aparece por baixo.
+      tempo.textContent = '00:00';
+      rotulo.textContent = 'nada agendado agora';
       fracaoPassada = 1;
     } else if (r.fase === 'fim') {
       tempo.textContent = 'Fim!';
