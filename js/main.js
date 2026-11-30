@@ -96,7 +96,7 @@ function montarShell() {
   app.innerHTML = `
     <div class="shell">
       <aside class="sidebar">
-        <a class="marca" href="#hoje">${mascoteSVG(perfil.mascote, 'feliz')}<span>NeurOn</span></a>
+        <a class="marca" href="#hoje">${mascoteSVG(perfil.mascote, 'feliz')}<span class="logo" aria-label="neurOn">neurOn<span class="logo-ic" aria-hidden="true">ic</span></span></a>
         <nav class="nav" aria-label="Principal">
           ${menuHTML()}
         </nav>
@@ -338,9 +338,9 @@ function ligarAvisos() {
 
     // O tempo no título da aba ajuda a ver quanto falta mesmo noutra aba.
     if (fase === 'estudo' || fase === 'pausa') {
-      document.title = `${formatCountdown(r.alvoS - r.agoraS)} ${r.rotulo} · NeurOn`;
+      document.title = `${formatCountdown(r.alvoS - r.agoraS)} ${r.rotulo} · neurOn`;
     } else {
-      document.title = 'NeurOn';
+      document.title = 'neurOn';
     }
   });
 }
@@ -379,7 +379,7 @@ function fecharSessao() {
   desmontarTela?.();
   desmontarTela = null;
   shellMontado = false;
-  document.title = 'NeurOn';
+  document.title = 'neurOn';
   aplicarTema('morango');
   montarEntrada(app);
 }

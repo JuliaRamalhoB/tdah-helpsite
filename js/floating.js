@@ -7,7 +7,7 @@
 // página HTML lá dentro. Limitações a saber:
 //  - só abre depois de um CLIQUE (o navegador não deixa abrir sozinho);
 //  - só existe uma de cada vez;
-//  - fecha se fechares a aba do NeurOn (pode ficar noutra aba, só não
+//  - fecha se fechares a aba do neurOn (pode ficar noutra aba, só não
 //    pode ser fechada);
 //  - Firefox e Safari ainda não têm esta API → o botão nem aparece.
 //
@@ -46,7 +46,7 @@ export async function abrirRelogioFlutuante() {
 
   janela = await window.documentPictureInPicture.requestWindow({ width: 260, height: 150 });
   const doc = janela.document;
-  doc.title = 'NeurOn · relógio';
+  doc.title = 'neurOn · relógio';
 
   // A janela nova nasce vazia: copio para lá os mesmos CSS do site
   // (assim o tema, as fontes e o modo noturno funcionam igual).

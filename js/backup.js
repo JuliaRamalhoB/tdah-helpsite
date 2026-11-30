@@ -29,7 +29,7 @@ export async function lerBackup(arquivo) {
     return { ok: false, mensagem: 'Esse arquivo não é um backup válido (o JSON está estragado).' };
   }
   if (json?.app !== ASSINATURA || typeof json.dados !== 'object' || json.dados === null) {
-    return { ok: false, mensagem: 'Esse arquivo não parece um backup do NeurOn.' };
+    return { ok: false, mensagem: 'Esse arquivo não parece um backup do neurOn.' };
   }
   const d = json.dados;
   if (!Array.isArray(d.cronograma ?? []) || typeof (d.progresso ?? {}) !== 'object') {

@@ -83,6 +83,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .marca svg { width: 52px; height: 52px; flex: none; }
 
+/* Logótipo "neurOn" + um "ic" pequenino, caído de lado (o endereço é
+   neuronic.pages.dev). O "ic" é só decoração: para leitores de ecrã o
+   nome é "neurOn". */
+.logo { white-space: nowrap; }
+.logo-ic {
+  display: inline-block;
+  margin-left: 1px;
+  font-size: .5em;
+  color: var(--acento-tinta);
+  transform: rotate(18deg) translateY(.35em);
+  transform-origin: left bottom;
+}
+
 .nav { display: flex; flex-direction: column; gap: 6px; }
 
 .nav a {
