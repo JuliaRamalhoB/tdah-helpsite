@@ -1,235 +1,186 @@
 /* =========================================================
    mural.css — a tela "Mural".
-   Estética de rede social adolescente do início dos anos 2010: fundo
-   escuro cheio de rabiscos neon (estrelas, corações, espirais), título
-   com letras coloridas tortas, posts como recortes de papel colados com
-   fita e um "humor do dia" em etiqueta brilhante.
-   O mural tem as SUAS cores (não segue o tema), mas o texto dos posts
-   fica sempre escuro sobre branco, com bom contraste.
+   Feed de rede social limpo: uma coluna central, publicações separadas
+   por linhas finas, avatares redondos, tipografia a fazer o trabalho.
+   Usa as variáveis do tema (--branco, --tinta, --acento...), por isso
+   segue a cor escolhida e o modo noturno sem regras extra.
    ========================================================= */
 
-.mural {
-  --neon-rosa: #ff4fa3;
-  --neon-ciano: #2ee6e6;
-  --neon-amarelo: #ffe14d;
-  --neon-lima: #8cff5a;
-  --neon-roxo: #b47cff;
-  --mural-fundo: #17122a;
-  --mural-tinta: #241a33;
+.mural-topo {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  max-width: 640px; margin: 0 auto 24px;
+}
+.mural-topo h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
 
-  position: relative;
-  margin: -8px -8px 0;
-  padding: 36px 36px 48px;
-  border-radius: 28px;
-  color: #fff;
-  background-color: var(--mural-fundo);
-  /* Rabiscos: um SVG pequeno repetido (estrela, coração, espiral, raio). */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 22l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z' stroke='%23ff4fa3' opacity='.35'/%3E%3Cpath d='M160 40c-6-10-22-4-16 8l16 14 16-14c6-12-10-18-16-8z' stroke='%232ee6e6' opacity='.3'/%3E%3Cpath d='M70 150c0-8 12-8 12 0s-20 8-20-2 22-14 26 0-22 22-30 6' stroke='%23ffe14d' opacity='.28'/%3E%3Cpath d='M170 150l-12 18h12l-10 20' stroke='%238cff5a' opacity='.3'/%3E%3Ccircle cx='120' cy='100' r='3' fill='%23b47cff' stroke='none' opacity='.5'/%3E%3Ccircle cx='20' cy='190' r='2.5' fill='%232ee6e6' stroke='none' opacity='.5'/%3E%3Cpath d='M110 200h18M119 191v18' stroke='%23ff4fa3' opacity='.3'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  box-shadow: 0 24px 60px -24px rgb(23 18 42 / .6);
+/* "Aberto · fecha em 7:28" / "Fechado" */
+.mural-estado {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--branco);
+  box-shadow: 0 0 0 1.5px var(--linha);
+  color: var(--tinta-suave);
+  font-size: .9rem; font-weight: 600;
+  white-space: nowrap;
+}
+.mural-estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--linha); }
+.mural-estado--aberto { color: var(--tinta); }
+.mural-estado--aberto::before { background: #3fb46a; box-shadow: 0 0 0 3px rgb(63 180 106 / .2); }
+.mural-estado strong { font-variant-numeric: tabular-nums; }
+
+/* Uma só coluna, com cartão único: compositor no topo, feed por baixo. */
+.mural-coluna {
+  max-width: 640px; margin: 0 auto;
+  background: var(--branco);
+  border-radius: var(--raio-g);
+  box-shadow: 0 0 0 1.5px var(--linha), 0 18px 40px -24px rgb(0 0 0 / .25);
+  overflow: hidden;
 }
 
-/* ---------- Título com letras coloridas ---------- */
-.mural-topo { margin-bottom: 28px; }
-.mural-titulo {
-  display: flex; gap: 2px;
-  font-family: var(--fonte-titulo); font-weight: 700;
-  font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1;
-  letter-spacing: .02em;
+/* ---------- Avatar (mascote num círculo) ---------- */
+.post-avatar {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--acento-suave);
+  overflow: hidden;
+  display: grid; place-items: center;
 }
-.mural-titulo span {
-  display: inline-block;
-  /* 5 cores em roda, cada letra com um ângulo diferente. */
-  color: var(--neon-rosa);
-  transform: rotate(calc((var(--i) - 2) * 3deg));
-  text-shadow: 3px 3px 0 #000, 0 0 18px currentColor;
-}
-.mural-titulo span:nth-child(even) { translate: 0 4px; }
-.mural-titulo span:nth-child(5n+2) { color: var(--neon-ciano); }
-.mural-titulo span:nth-child(5n+3) { color: var(--neon-amarelo); }
-.mural-titulo span:nth-child(5n+4) { color: var(--neon-lima); }
-.mural-titulo span:nth-child(5n+5) { color: var(--neon-roxo); }
-.mural-sub { margin: 8px 0 0; color: #d9d0ee; font-family: var(--fonte-titulo); font-size: 1.05rem; }
+.post-avatar svg { width: 112%; height: 112%; display: block; margin-top: 4px; }
 
-.mural-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-@media (max-width: 900px) { .mural-grid { grid-template-columns: 1fr; } }
-
-/* ---------- Botões do mural ---------- */
-.mural-botao {
-  min-height: var(--toque);
-  padding: 10px 22px;
-  border: 3px solid #000;
-  border-radius: 14px;
-  background: var(--neon-amarelo);
-  color: #1a1426;
-  font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.05rem;
-  box-shadow: 4px 4px 0 #000;
-  cursor: pointer;
-  transition: transform var(--rapido) var(--mola), box-shadow var(--rapido);
-}
-.mural-botao:hover { transform: translate(-1px, -1px) rotate(-1deg); box-shadow: 5px 5px 0 #000; }
-.mural-botao:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
-.mural-botao[disabled] { opacity: .6; cursor: progress; }
-.mural-botao--claro { background: #fff; display: block; margin: 20px auto 0; }
-
-/* ---------- Postar ---------- */
+/* ---------- Compositor ---------- */
 .mural-postar {
-  position: relative;
-  display: grid; gap: 12px;
-  padding: 26px 20px 20px;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--mural-tinta);
-  transform: rotate(-1.2deg);
-  box-shadow: 6px 6px 0 var(--neon-ciano);
+  display: flex; gap: 14px;
+  padding: 20px 22px 16px;
+  border-bottom: 1.5px solid var(--linha);
 }
-.mural-fita {
-  position: absolute; top: -14px; left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  padding: 3px 16px;
-  background: rgb(255 225 77 / .9);
-  color: #1a1426;
-  font-family: var(--fonte-titulo); font-weight: 700; font-size: .85rem;
-  text-transform: lowercase;
-}
-.postar-topo { display: flex; align-items: center; gap: 10px; font-family: var(--fonte-titulo); font-size: 1.1rem; }
+.postar-corpo { flex: 1; min-width: 0; display: grid; gap: 12px; }
 .mural-postar textarea {
   width: 100%;
-  resize: vertical;
-  padding: 12px;
-  border: 2px dashed #c9bfe0;
-  border-radius: 10px;
-  background: #fbf9ff;
-  color: var(--mural-tinta);
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 10px 0 4px;
+  border: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1.1rem; line-height: 1.45;
 }
-.mural-postar textarea:focus { outline: none; border-color: var(--neon-roxo); border-style: solid; box-shadow: 0 0 0 4px rgb(180 124 255 / .25); }
+.mural-postar textarea::placeholder { color: var(--tinta-suave); }
+.mural-postar textarea:focus { outline: none; }
+.mural-postar:focus-within { background: color-mix(in srgb, var(--acento-suave) 35%, var(--branco)); }
 
-.postar-humor { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--fonte-titulo); font-weight: 600; font-size: .92rem; }
+.postar-opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.postar-humor { display: flex; gap: 6px; }
 .postar-humor button {
-  min-height: 40px;
-  padding: 6px 12px;
-  border: 2px solid #000;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--linha);
   border-radius: 999px;
-  background: #fff;
-  color: var(--mural-tinta);
-  font-family: var(--fonte-titulo); font-weight: 600;
+  background: transparent;
+  color: var(--tinta-suave);
+  font-size: .88rem; font-weight: 600;
   cursor: pointer;
 }
-.postar-humor button[data-humor="sim"][aria-checked="true"] { background: var(--neon-rosa); color: #1a1426; box-shadow: 2px 2px 0 #000; }
-.postar-humor button[data-humor="nao"][aria-checked="true"] { background: var(--neon-ciano); color: #1a1426; box-shadow: 2px 2px 0 #000; }
-
-.postar-resumo { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; cursor: pointer; }
-.postar-resumo input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--neon-roxo); }
-.postar-resumo-chips { color: #6a5f80; }
-.postar-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.postar-conta { font-size: .85rem; color: #6a5f80; font-variant-numeric: tabular-nums; }
-
-/* ---------- Feed ---------- */
-.mural-tempo {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 6px 14px;
-  border: 2px solid var(--neon-lima);
-  border-radius: 999px;
-  color: var(--neon-lima);
-  font-family: var(--fonte-titulo); font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 14px rgb(140 255 90 / .35);
+.postar-humor button:hover { color: var(--tinta); border-color: var(--tinta-suave); }
+.postar-humor button[aria-checked="true"] {
+  border-color: var(--acento-tinta);
+  background: var(--acento-suave);
+  color: var(--tinta);
 }
-.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.postar-resumo { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--tinta-suave); cursor: pointer; }
+.postar-resumo input { width: 16px; height: 16px; accent-color: var(--acento-tinta); }
+.postar-resumo-texto { font-variant-numeric: tabular-nums; }
 
+.postar-rodape { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.postar-conta { font-size: .82rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.postar-rodape .botao { min-height: 40px; padding: 6px 20px; font-size: .95rem; }
+
+/* ---------- Publicações ---------- */
+.posts { list-style: none; margin: 0; padding: 0; }
 .post {
-  display: flex; gap: 16px; align-items: flex-start;
-  padding: 18px;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--mural-tinta);
-  transform: rotate(var(--inclina, 0deg));
-  box-shadow: 5px 5px 0 #000;
+  display: flex; gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--linha);
 }
-.post:nth-child(3n+1) { box-shadow: 5px 5px 0 var(--neon-rosa); }
-.post:nth-child(3n+2) { box-shadow: 5px 5px 0 var(--neon-ciano); }
-.post:nth-child(3n+3) { box-shadow: 5px 5px 0 var(--neon-amarelo); }
-
-/* "Foto de perfil" = o mascote numa moldura polaroid torta. */
-.post-foto {
-  flex: none;
-  width: 72px; height: 72px;
-  padding: 5px 5px 12px;
-  background: #fff;
-  border: 2px solid #000;
-  transform: rotate(-4deg);
-  box-shadow: 2px 2px 0 #000;
-}
-.post-foto svg { width: 100%; height: 100%; display: block; background: #f3eefc; }
-.post-foto--pequena { width: 48px; height: 48px; padding: 3px 3px 8px; }
-
-.post-corpo { flex: 1; min-width: 0; display: grid; gap: 8px; }
-.post-topo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.post-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.15rem; color: #5a1f8a; }
-.post-quando { font-size: .85rem; color: #6a5f80; }
+.post:last-child { border-bottom: 0; }
+.post-corpo { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.post-topo { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.post-nome { font-weight: 800; }
+.post-quando { color: var(--tinta-suave); font-size: .92rem; white-space: nowrap; }
 .post-apagar {
   margin-left: auto;
-  border: 0; background: none; padding: 4px;
-  color: #6a5f80; font-size: .85rem; text-decoration: underline; cursor: pointer;
+  border: 0; background: none; padding: 2px 4px;
+  color: var(--tinta-suave); font-size: .85rem; cursor: pointer;
+  opacity: 0; transition: opacity var(--rapido);
 }
-.post-humor {
-  justify-self: start;
-  padding: 2px 10px;
-  border: 2px solid #000;
-  border-radius: 6px;
-  font-family: var(--fonte-titulo); font-weight: 600; font-size: .85rem;
-  color: #1a1426;
-  transform: rotate(-1.5deg);
-}
-.post-humor--sim { background: var(--neon-rosa); }
-.post-humor--nao { background: var(--neon-ciano); }
-.post-texto { margin: 0; font-size: 1.08rem; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-line; }
-.post-resumo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.post-resumo li { padding: 2px 10px; border-radius: 999px; background: #f0ebfa; font-size: .85rem; font-weight: 700; }
+.post:hover .post-apagar, .post-apagar:focus-visible { opacity: 1; }
+.post-apagar:hover { color: var(--tinta); text-decoration: underline; }
+.post-texto { margin: 0; font-size: 1.04rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 
-/* ---------- Cadeado (mural fechado) ---------- */
-.mural-cadeado, .mural-aviso {
-  padding: 28px;
-  border: 3px dashed rgb(255 255 255 / .35);
-  border-radius: 18px;
-  background: rgb(23 18 42 / .75);
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 2px; font-size: .88rem; }
+.post-humor {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 700;
+}
+.post-humor::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.post-humor--sim { color: var(--acento-tinta); }
+.post-humor--sim::before { background: var(--acento-tinta); }
+.post-humor--nao { color: var(--tinta-suave); }
+.post-humor--nao::before { background: var(--linha); }
+.post-resumo { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+
+.mural-mais { display: block; width: 100%; border-radius: 0; border-top: 1px solid var(--linha); }
+.mural-vazio { margin: 0; padding: 36px 24px; text-align: center; color: var(--tinta-suave); }
+
+/* ---------- Mural fechado ---------- */
+.mural-fechado {
+  display: grid; justify-items: center; gap: 10px;
+  padding: 40px 28px 36px;
   text-align: center;
 }
-.mural-aviso { color: #e8e1f7; }
-.cadeado-icone { font-size: 3rem; line-height: 1; filter: drop-shadow(0 0 12px rgb(255 225 77 / .5)); }
-.mural-cadeado h2 { margin: 10px 0 6px; font-size: 1.6rem; color: var(--neon-amarelo); }
-.mural-cadeado > p { margin: 0 auto 18px; max-width: 44ch; color: #e8e1f7; }
-.cadeado-aberturas {
-  list-style: none; margin: 0 auto 20px; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
-  max-width: 520px; text-align: left;
+.mural-fechado-icone {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--acento-suave);
+  color: var(--acento-tinta);
 }
-.cadeado-aberturas li {
-  display: grid; gap: 4px;
+.mural-fechado-icone svg { width: 26px; height: 26px; }
+.mural-fechado h2 { font-size: 1.35rem; margin-top: 4px; }
+.mural-fechado > p { margin: 0; max-width: 42ch; }
+
+.aberturas {
+  list-style: none; margin: 14px 0 8px; padding: 0;
+  display: grid; gap: 8px;
+  width: min(100%, 380px);
+  text-align: left;
+}
+.abertura {
+  display: flex; align-items: center; gap: 12px;
   padding: 12px 14px;
-  border: 2px solid rgb(255 255 255 / .3);
-  border-radius: 12px;
-  color: #e8e1f7;
+  border-radius: var(--raio-p);
+  box-shadow: 0 0 0 1.5px var(--linha);
 }
-.cadeado-aberturas li span { font-size: .9rem; color: #cfc4e6; }
-.cadeado-aberturas li.liberada { border-color: var(--neon-lima); box-shadow: 0 0 12px rgb(140 255 90 / .3); }
-.cadeado-aberturas li.usada { opacity: .6; }
-.cadeado-nota { margin: 0; color: #cfc4e6; }
+.abertura-icone {
+  flex: none; width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--tinta-suave);
+}
+.abertura-icone svg { width: 16px; height: 16px; }
+.abertura-texto { display: grid; font-size: .92rem; }
+.abertura-texto span { color: var(--tinta-suave); }
+.abertura--liberada { box-shadow: 0 0 0 1.5px var(--acento-tinta); }
+.abertura--liberada .abertura-icone { background: var(--acento-tinta); color: var(--branco); }
+.abertura--usada { opacity: .55; }
+.mural-nota { margin: 4px 0 0; font-size: .92rem; }
 
-/* Telas estreitas: menos margem, posts sem inclinação (lê-se melhor). */
+/* Telas estreitas */
 @media (max-width: 620px) {
-  .mural { padding: 24px 16px 32px; margin: 0; border-radius: 20px; }
-  .post { transform: none; padding: 14px; gap: 12px; }
-  .post-foto { width: 56px; height: 56px; }
-  .mural-postar { transform: none; }
+  .mural-topo { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .mural-postar, .post { padding-left: 16px; padding-right: 16px; gap: 12px; }
+  .post-avatar { width: 38px; height: 38px; }
+  .post-apagar { opacity: 1; } /* sem rato não há "hover" */
 }
-
-/* Sem animações = sem inclinações. */
-.sem-animacoes .mural-titulo span, .sem-animacoes .post, .sem-animacoes .mural-postar { transform: none; }

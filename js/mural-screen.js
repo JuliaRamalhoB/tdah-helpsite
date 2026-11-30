@@ -1,8 +1,8 @@
 // =========================================================
 // mural-screen.js — a tela "Mural": publicar o dia e ver o dos amigos.
 //
-// Estética: mural de rede social adolescente dos anos 2010 (fundo escuro
-// cheio de rabiscos neon, posts como recortes colados, "humor do dia").
+// Visual: feed limpo de rede social (uma coluna, posts separados por
+// linhas finas), com as cores do tema e o modo noturno do resto do site.
 // Regras: publicar é sempre livre; VER o mural só nas 2 aberturas do dia
 // (ver feed.js). Enquanto está aberto, mostra quanto tempo falta.
 // =========================================================
@@ -12,42 +12,41 @@ import {
 } from './feed.js';
 import { formatMinutos } from './social.js';
 import { mascoteSVG } from './mascot.js';
-import { esc, toast, confete } from './ui.js';
+import { esc, toast } from './ui.js';
 import { formatCountdown } from './time.js';
 import { getEstado, aoMudar } from './storage.js';
 
 const MAX_TEXTO = 280;
 
-// "MURAL" com cada letra de uma cor neon, ligeiramente torta.
-function tituloNeon(texto) {
-  return [...texto].map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join('');
+// Ícones pequenos de traço, desenhados aqui (só o mural usa).
+const ICONE_CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+const ICONE_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// "2h30 · 3 blocos · 30 questões (83%)"
+function textoResumo(r) {
+  const partes = [];
+  if (r.minutos) partes.push(formatMinutos(r.minutos));
+  if (r.blocos) partes.push(`${r.blocos} ${r.blocos === 1 ? 'bloco' : 'blocos'}`);
+  if (r.questoes) partes.push(`${r.questoes} questões${r.acerto !== null && r.acerto !== undefined ? ` (${r.acerto}%)` : ''}`);
+  return partes.join(' · ');
 }
 
-function chipsResumo(r) {
-  const chips = [];
-  if (r.minutos) chips.push(`⏱ ${formatMinutos(r.minutos)}`);
-  if (r.blocos) chips.push(`⭐ ${r.blocos} ${r.blocos === 1 ? 'bloco' : 'blocos'}`);
-  if (r.questoes) chips.push(`✏️ ${r.questoes} questões${r.acerto !== null && r.acerto !== undefined ? ` (${r.acerto}%)` : ''}`);
-  return chips;
-}
-
-function htmlPost(p, indice) {
-  const resumo = chipsResumo({ minutos: p.resumo_minutos, blocos: p.resumo_blocos, questoes: p.resumo_questoes, acerto: p.resumo_acerto });
+function htmlPost(p) {
+  const resumo = textoResumo({ minutos: p.resumo_minutos, blocos: p.resumo_blocos, questoes: p.resumo_questoes, acerto: p.resumo_acerto });
   const humor = p.produtivo === true
-    ? '<span class="post-humor post-humor--sim">humor: produtivo 🔥</span>'
-    : p.produtivo === false ? '<span class="post-humor post-humor--nao">humor: não rolou 💤</span>' : '';
+    ? '<span class="post-humor post-humor--sim">Produtivo</span>'
+    : p.produtivo === false ? '<span class="post-humor post-humor--nao">Não rolou</span>' : '';
   return `
-    <li class="post" style="--inclina:${indice % 2 ? 0.6 : -0.6}deg">
-      <div class="post-foto">${mascoteSVG(p.mascote, p.produtivo === false ? 'dormindo' : 'feliz')}</div>
+    <li class="post">
+      <div class="post-avatar">${mascoteSVG(p.mascote, 'feliz')}</div>
       <div class="post-corpo">
         <header class="post-topo">
           <strong class="post-nome">${esc(p.nome)}</strong>
-          <span class="post-quando">${esc(haQuanto(p.criado_em))}</span>
-          ${p.minha ? `<button type="button" class="post-apagar" data-apagar="${esc(p.id)}">apagar</button>` : ''}
+          <span class="post-quando">· ${esc(haQuanto(p.criado_em))}</span>
+          ${p.minha ? `<button type="button" class="post-apagar" data-apagar="${esc(p.id)}">Apagar</button>` : ''}
         </header>
-        ${humor}
         <p class="post-texto">${esc(p.texto)}</p>
-        ${resumo.length ? `<ul class="post-resumo">${resumo.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        ${humor || resumo ? `<div class="post-meta">${humor}${resumo ? `<span class="post-resumo">${esc(resumo)}</span>` : ''}</div>` : ''}
       </div>
     </li>`;
 }
@@ -65,30 +64,32 @@ export function montarMural(el) {
   el.innerHTML = `
     <section class="mural">
       <header class="mural-topo">
-        <h1 class="mural-titulo" aria-label="Mural">${tituloNeon('MURAL')}</h1>
-        <p class="mural-sub">o que rolou no estudo da galera hoje</p>
+        <div>
+          <p class="eyebrow">estudar junto</p>
+          <h1>Mural</h1>
+        </div>
+        <span class="mural-estado" data-estado></span>
       </header>
 
-      <div class="mural-grid">
+      <div class="mural-coluna">
         <form class="mural-postar" data-form novalidate>
-          <span class="mural-fita">postar</span>
-          <div class="postar-topo">
-            <div class="post-foto post-foto--pequena">${mascoteSVG(perfil?.mascote, 'feliz')}</div>
-            <strong>${esc(perfil?.nome ?? '')}</strong>
-          </div>
-          <textarea name="texto" rows="4" maxlength="${MAX_TEXTO}" placeholder="O que você estudou hoje? Conta aí ✨" aria-label="Texto da publicação"></textarea>
-          <div class="postar-humor" role="radiogroup" aria-label="Humor do dia (opcional)">
-            <span>humor do dia:</span>
-            <button type="button" role="radio" aria-checked="false" data-humor="sim">produtivo 🔥</button>
-            <button type="button" role="radio" aria-checked="false" data-humor="nao">não rolou 💤</button>
-          </div>
-          <label class="postar-resumo">
-            <input type="checkbox" name="resumo" checked>
-            <span>Juntar o resumo de hoje <span class="postar-resumo-chips" data-resumo></span></span>
-          </label>
-          <div class="postar-rodape">
-            <span class="postar-conta" data-conta>0/${MAX_TEXTO}</span>
-            <button class="mural-botao" type="submit">Postar!</button>
+          <div class="post-avatar">${mascoteSVG(perfil?.mascote, 'feliz')}</div>
+          <div class="postar-corpo">
+            <textarea name="texto" rows="2" maxlength="${MAX_TEXTO}" placeholder="O que você estudou hoje?" aria-label="Texto da publicação"></textarea>
+            <div class="postar-opcoes">
+              <div class="postar-humor" role="radiogroup" aria-label="Como foi o dia (opcional)">
+                <button type="button" role="radio" aria-checked="false" data-humor="sim">Produtivo</button>
+                <button type="button" role="radio" aria-checked="false" data-humor="nao">Não rolou</button>
+              </div>
+              <label class="postar-resumo" title="Junta os números de hoje ao post">
+                <input type="checkbox" name="resumo" checked>
+                <span>Resumo do dia <span class="postar-resumo-texto" data-resumo></span></span>
+              </label>
+            </div>
+            <div class="postar-rodape">
+              <span class="postar-conta" data-conta>0/${MAX_TEXTO}</span>
+              <button class="botao" type="submit">Publicar</button>
+            </div>
           </div>
         </form>
 
@@ -98,15 +99,19 @@ export function montarMural(el) {
 
   const $ = (s) => el.querySelector(s);
   const form = $('[data-form]');
+  const textarea = form.elements.texto;
 
   // ---------- Compositor ----------
   function desenharResumo() {
-    const chips = chipsResumo(resumoDeHoje());
-    $('[data-resumo]').textContent = chips.length ? `(${chips.join(' · ')})` : '(ainda vazio hoje)';
+    const texto = textoResumo(resumoDeHoje());
+    $('[data-resumo]').textContent = texto ? `(${texto})` : '(ainda vazio hoje)';
   }
 
   form.addEventListener('input', () => {
-    $('[data-conta]').textContent = `${form.elements.texto.value.length}/${MAX_TEXTO}`;
+    $('[data-conta]').textContent = `${textarea.value.length}/${MAX_TEXTO}`;
+    // A caixa cresce com o texto, como nas redes sociais.
+    textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
   });
 
   form.addEventListener('click', (e) => {
@@ -121,24 +126,25 @@ export function montarMural(el) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const texto = form.elements.texto.value.trim();
-    if (!texto) { form.elements.texto.focus(); toast('Escreve alguma coisinha antes de postar 🙂'); return; }
+    const texto = textarea.value.trim();
+    if (!texto) { textarea.focus(); toast('Escreve alguma coisa antes de publicar.'); return; }
     const botao = form.querySelector('[type="submit"]');
     botao.disabled = true;
     try {
       await publicar({ texto, produtivo, resumo: form.elements.resumo.checked ? resumoDeHoje() : null });
       form.reset();
+      textarea.style.height = '';
       produtivo = null;
       form.querySelectorAll('[data-humor]').forEach((x) => x.setAttribute('aria-checked', 'false'));
       $('[data-conta]').textContent = `0/${MAX_TEXTO}`;
-      if (getEstado().config.animacoes) confete(24);
-      toast(acessoDeHoje().ativa ? 'Postado! ✨' : 'Postado! Os amigos veem quando abrirem o mural ✨');
-      if (acessoDeHoje().ativa) carregar(true);
+      const aberto = Boolean(acessoDeHoje().ativa);
+      toast(aberto ? 'Publicado.' : 'Publicado. Os amigos veem quando abrirem o mural.');
+      if (aberto) carregar(true);
     } catch (erro) {
       console.warn(erro);
       toast(erro.message === 'limite_diario'
-        ? 'Já postaste 10 vezes nas últimas 24 h. Volta amanhã 💛'
-        : 'Não consegui postar agora. Confere a internet e tenta de novo.', 4000);
+        ? 'Já publicaste 10 vezes nas últimas 24 h. Volta amanhã.'
+        : 'Não consegui publicar agora. Confere a internet e tenta de novo.', 4000);
     } finally {
       botao.disabled = false;
     }
@@ -156,57 +162,75 @@ export function montarMural(el) {
     } catch (erro) {
       console.warn('mural:', erro);
       if (!ativa) return;
-      $('[data-feed]').innerHTML = `<div class="mural-aviso">Não consegui carregar o mural agora.
-        Confere a internet${String(erro?.message ?? '').includes('estudinho_feed') ? ' (ou falta correr o publicacoes.sql no Supabase)' : ''}.</div>`;
+      $('[data-feed]').innerHTML = `<p class="mural-vazio">Não consegui carregar o mural agora.
+        Confere a internet${String(erro?.message ?? '').includes('estudinho_feed') ? ' (ou falta correr o publicacoes.sql no Supabase)' : ''}.</p>`;
+    }
+  }
+
+  function desenharEstado(acesso) {
+    const estado = $('[data-estado]');
+    if (acesso.ativa) {
+      const s = Math.max(0, Math.round((acesso.ativa.ateMs - Date.now()) / 1000));
+      estado.className = 'mural-estado mural-estado--aberto';
+      estado.innerHTML = `Aberto · fecha em <strong data-restante>${formatCountdown(s)}</strong>`;
+    } else {
+      estado.className = 'mural-estado';
+      estado.textContent = 'Fechado';
     }
   }
 
   function desenharCadeado(acesso) {
     const disponivel = acesso.aberturas.find((a) => a.liberada && !a.usada);
+    const todasUsadas = acesso.aberturas.every((a) => a.usada);
     $('[data-feed]').innerHTML = `
-      <div class="mural-cadeado">
-        <div class="cadeado-icone" aria-hidden="true">🔒</div>
-        <h2>O mural está fechado</h2>
-        <p>Ele abre 2 vezes por dia, 10 minutos de cada vez, para o foco continuar nos estudos.</p>
-        <ul class="cadeado-aberturas">
+      <div class="mural-fechado">
+        <span class="mural-fechado-icone">${ICONE_CADEADO}</span>
+        <h2>O mural abre 2 vezes por dia</h2>
+        <p class="suave">10 minutos de cada vez, para o foco ficar nos estudos. Publicar está sempre liberado.</p>
+        <ul class="aberturas">
           ${acesso.aberturas.map((a) => `
-            <li class="${a.usada ? 'usada' : a.liberada ? 'liberada' : ''}">
-              <strong>${a.usada ? '✓' : a.liberada ? '🔓' : '🔒'} ${esc(a.titulo)}</strong>
-              <span>${a.usada ? 'já usada hoje' : esc(a.dica)}</span>
+            <li class="abertura ${a.usada ? 'abertura--usada' : a.liberada ? 'abertura--liberada' : ''}">
+              <span class="abertura-icone">${a.usada || a.liberada ? ICONE_OK : ICONE_CADEADO}</span>
+              <span class="abertura-texto"><strong>${esc(a.titulo)}</strong>
+                <span>${a.usada ? 'Já usada hoje' : a.liberada ? 'Liberada' : esc(a.dica)}</span></span>
             </li>`).join('')}
         </ul>
         ${disponivel
-          ? `<button type="button" class="mural-botao" data-abrir="${disponivel.id}">Abrir o mural (10 min)</button>`
-          : `<p class="cadeado-nota">${acesso.aberturas.every((a) => a.usada) ? 'As 2 aberturas de hoje já foram. Amanhã tem mais 🌙' : 'Enquanto isso, dá para postar ali ao lado.'}</p>`}
+          ? `<button type="button" class="botao" data-abrir="${disponivel.id}">Abrir o mural · 10 min</button>`
+          : `<p class="suave mural-nota">${todasUsadas ? 'As 2 aberturas de hoje já foram. Amanhã tem mais.' : 'Assim que uma abertura for liberada, o botão aparece aqui.'}</p>`}
       </div>`;
   }
 
   function desenharFeed() {
     const acesso = acessoDeHoje();
+    desenharEstado(acesso);
     if (!acesso.ativa) { desenharCadeado(acesso); return; }
-    const restante = Math.max(0, Math.round((acesso.ativa.ateMs - Date.now()) / 1000));
-    $('[data-feed]').innerHTML = `
-      <div class="mural-tempo">mural aberto · fecha em <strong data-restante>${formatCountdown(restante)}</strong></div>
-      ${posts.length ? `<ul class="posts">${posts.map(htmlPost).join('')}</ul>` : `
-        <div class="mural-aviso">Ninguém postou ainda. Seja a primeira pessoa! ✨<br>
-          <small>Só aparecem posts seus e dos seus amigos (aba Amigos).</small></div>`}
-      ${haMais ? '<button type="button" class="mural-botao mural-botao--claro" data-mais>Ver mais antigos</button>' : ''}`;
+    $('[data-feed]').innerHTML = posts.length
+      ? `<ul class="posts">${posts.map(htmlPost).join('')}</ul>
+         ${haMais ? '<button type="button" class="botao botao--fantasma mural-mais" data-mais>Ver publicações mais antigas</button>' : ''}`
+      : `<p class="mural-vazio">Ainda não há publicações. Aparecem aqui as suas e as dos seus amigos (aba Amigos).</p>`;
   }
 
-  // A cada segundo: atualiza o relógio "fecha em", e redesenha quando o
-  // mural abre ou fecha (ou quando uma abertura fica liberada).
+  // A cada segundo: atualiza o "fecha em", e redesenha quando o mural
+  // abre ou fecha (ou quando uma abertura fica liberada).
   function tique() {
     const acesso = acessoDeHoje();
     const chave = JSON.stringify(acesso.aberturas.map((a) => [a.liberada, a.usada, a.ativa]));
     if (chave !== chaveAcesso) {
       chaveAcesso = chave;
-      if (acesso.ativa && !ultimaCarga) { $('[data-feed]').innerHTML = '<div class="mural-aviso">Carregando…</div>'; carregar(true); } else desenharFeed();
+      if (acesso.ativa && !ultimaCarga) {
+        desenharEstado(acesso);
+        $('[data-feed]').innerHTML = '<p class="mural-vazio">Carregando…</p>';
+        carregar(true);
+      } else {
+        desenharFeed();
+      }
       return;
     }
     if (acesso.ativa) {
-      const el2 = $('[data-restante]');
-      if (el2) el2.textContent = formatCountdown(Math.max(0, Math.round((acesso.ativa.ateMs - Date.now()) / 1000)));
-      // Com o mural aberto, busca posts novos a cada minuto.
+      const restante = $('[data-restante]');
+      if (restante) restante.textContent = formatCountdown(Math.max(0, Math.round((acesso.ativa.ateMs - Date.now()) / 1000)));
+      // Com o mural aberto, busca publicações novas a cada minuto.
       if (Date.now() - ultimaCarga > 60 * 1000) carregar(true);
     }
   }
@@ -223,7 +247,7 @@ export function montarMural(el) {
         desenharFeed();
         toast('Publicação apagada.');
       } catch {
-        toast('Não consegui apagar agora 😕');
+        toast('Não consegui apagar agora.');
       }
     }
   });
