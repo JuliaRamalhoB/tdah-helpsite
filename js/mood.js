@@ -82,7 +82,7 @@ export function cartaoAberto() {
 // dia); nesse caso, "Agora não" lembra-se e não insiste outra vez hoje.
 export function abrirCartaoHumor(dia = dateKey(), { auto = false, aoGuardar } = {}) {
   // Um dia que ainda não chegou não pode ser preenchido.
-  if (dia > dateKey()) { toast('Esse dia ainda não chegou 🙂'); return; }
+  if (dia > dateKey()) { toast('Esse dia ainda não chegou'); return; }
   const d = garantirDialogo();
   if (d.open) return;
   const atual = humorDoDia(dia);
@@ -109,7 +109,7 @@ export function abrirCartaoHumor(dia = dateKey(), { auto = false, aoGuardar } = 
         <div>
           <p class="eyebrow">${ehHoje ? 'fechar o dia' : formatDataCurta(dia)}</p>
           <h2 id="titulo-humor" tabindex="-1">${ehHoje ? 'Como foi o seu dia?' : 'Como foi esse dia?'}</h2>
-          <p class="suave" style="margin:2px 0 0">Só tocar. Não precisa escrever nada 💛</p>
+          <p class="suave" style="margin:2px 0 0">Só tocar. Não precisa escrever nada</p>
         </div>
       </div>
       ${grupo('produtividade')}
@@ -133,7 +133,7 @@ export function abrirCartaoHumor(dia = dateKey(), { auto = false, aoGuardar } = 
     if (!escolha.produtividade || !escolha.gostei) return;
     guardarHumor(dia, escolha.produtividade, escolha.gostei);
     d.close();
-    toast(ehHoje ? 'Pixel de hoje pintado 🎨 Descansa bem!' : 'Pixel atualizado 🎨');
+    toast(ehHoje ? 'Pixel de hoje pintado. Descansa bem!' : 'Pixel atualizado');
     aoGuardar?.();
   });
 

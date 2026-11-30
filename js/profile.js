@@ -5,6 +5,7 @@
 
 import { MASCOTES, mascoteSVG, normalizarMascote } from './mascot.js';
 import { esc, icone } from './ui.js';
+import { aplicarIcone } from './app-icon.js';
 
 export const TEMAS = [
   { id: 'morango', nome: 'Morango', cor: '#ffb3c8' },
@@ -15,7 +16,10 @@ export const TEMAS = [
 ];
 
 export function aplicarTema(id) {
-  document.documentElement.dataset.theme = TEMAS.some((t) => t.id === id) ? id : 'morango';
+  const valido = TEMAS.some((t) => t.id === id);
+  document.documentElement.dataset.theme = valido ? id : 'morango';
+  // O ícone (neurónio) segue a cor escolhida; sem cor escolhida, azul.
+  aplicarIcone(valido ? id : 'padrao');
 }
 
 // Modo noturno. Também fica lembrado no navegador (fora da conta) para a

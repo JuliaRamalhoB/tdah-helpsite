@@ -212,7 +212,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
     fecharForm();
     desenhar();
     atualizarRelogioAgora();
-    toast(eraEdicao ? 'Bloco atualizado ✨' : 'Bloco salvo ✨');
+    toast(eraEdicao ? 'Bloco atualizado' : 'Bloco salvo');
   });
 
   // ---------- Importar ----------
@@ -241,7 +241,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
     if (temAntigo && !confirm(t('Isto troca o cronograma atual pelo do arquivo. O que você já marcou fica guardado. Continuar?'))) return;
 
     atualizar((estado) => { estado.cronograma = blocos; });
-    resultado.innerHTML = `<p class="ok">Pronto! ${blocos.length} blocos importados. 🎉</p>`;
+    resultado.innerHTML = `<p class="ok">Pronto! ${blocos.length} blocos importados.</p>`;
     desenhar();
     atualizarRelogioAgora();
   }

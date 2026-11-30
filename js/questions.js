@@ -23,12 +23,12 @@ let ultimaAcao = null;        // 'acertos' | 'erros' (para a frase gentil)
 // Frases positivas. Nenhuma fala de "nota baixa": o foco é o esforço.
 function fraseDoMomento(acertos, erros) {
   const feitas = acertos + erros;
-  if (feitas === 0) return 'Primeira questão do dia? Bora, sem pressa ✨';
+  if (feitas === 0) return 'Primeira questão do dia? Bora, sem pressa';
   if (ultimaAcao === 'erros') {
-    return ['Errar mostra o que revisar. Isso é ouro 💡', 'Erro anotado = assunto descoberto!', 'Tudo bem errar: é assim que o cérebro aprende.'][feitas % 3];
+    return ['Errar mostra o que revisar. Isso é ouro', 'Erro anotado = assunto descoberto!', 'Tudo bem errar: é assim que o cérebro aprende.'][feitas % 3];
   }
-  if (feitas % 10 === 0) return `${feitas} questões! Que constância 🌟`;
-  return ['Cada questão é um treino a mais.', 'Um passinho de cada vez 🐾', 'Você está construindo isso todo dia.'][feitas % 3];
+  if (feitas % 10 === 0) return `${feitas} questões! Que constância`;
+  return ['Cada questão é um treino a mais.', 'Um passinho de cada vez', 'Você está construindo isso todo dia.'][feitas % 3];
 }
 
 export function montarQuestoes(el) {
@@ -168,7 +168,7 @@ export function montarQuestoes(el) {
         <div><dt>Acerto</dt><dd>${pct === null ? '—' : `${pct}%`}</dd></div>
       </dl>
       ${r.acertos + r.erros ? graficoSemana(r.dias, hojeChave()) : `
-        <p class="suave semana-vazia">Nenhuma questão nesta semana${semana === 0 ? ' ainda. O gráfico enche conforme você treina 🌱' : '.'}</p>`}
+        <p class="suave semana-vazia">Nenhuma questão nesta semana${semana === 0 ? ' ainda. O gráfico enche conforme você treina' : '.'}</p>`}
       ${r.porMateria.length ? `
         <ul class="por-materia">
           ${r.porMateria.map((m) => `<li><span>${esc(m.materia)}</span><span class="num">${m.acertos + m.erros} feitas · ${percentual(m.acertos, m.erros)}%</span></li>`).join('')}
@@ -257,7 +257,7 @@ export function montarQuestoes(el) {
       }
       corrigindo = false;
       definir(hojeChave(), materiaAtiva(), a, r);
-      toast('Números corrigidos ✨');
+      toast('Números corrigidos');
     }
   }
 

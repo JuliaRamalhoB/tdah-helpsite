@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v24';
+const VERSAO = 'estudinho-v25';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -40,6 +40,7 @@ const ARQUIVOS = [
   'css/mural.css',
   'css/mobile.css',
   'js/alerts.js',
+  'js/app-icon.js',
   'js/auth.js',
   'js/backup.js',
   'js/chart.js',

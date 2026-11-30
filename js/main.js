@@ -196,12 +196,12 @@ function abrirDialogoPerfil() {
       <div data-form-perfil></div>
 
       <h2 style="margin:32px 0 8px">Preferências</h2>
-      <label class="interruptor"><span>Modo noturno 🌙</span><input type="checkbox" data-config="modoEscuro" ${config.modoEscuro ? 'checked' : ''}></label>
+      <label class="interruptor"><span>Modo noturno</span><input type="checkbox" data-config="modoEscuro" ${config.modoEscuro ? 'checked' : ''}></label>
       <label class="interruptor"><span>Som suave nos avisos de pausa</span><input type="checkbox" data-config="som" ${config.som ? 'checked' : ''}></label>
       <label class="interruptor"><span>Vibrar (onde houver suporte)</span><input type="checkbox" data-config="vibrar" ${config.vibrar ? 'checked' : ''}></label>
       <label class="interruptor"><span>Animações e estrelinhas</span><input type="checkbox" data-config="animacoes" ${config.animacoes ? 'checked' : ''}></label>
       ${nuvemAtiva ? `<label class="interruptor"><span>Mostrar aos amigos quando estou estudando</span><input type="checkbox" data-config="compartilharEstudo" ${config.compartilharEstudo !== false ? 'checked' : ''} ${config.semSocial ? 'disabled' : ''}></label>
-      <label class="interruptor"><span>Modo sem social 🔕<small class="suave dica-interruptor">Esconde Amigos e Mural, e os amigos deixam de ver quando você estuda.</small></span><input type="checkbox" data-config="semSocial" ${config.semSocial ? 'checked' : ''}></label>` : ''}
+      <label class="interruptor"><span>Modo sem social<small class="suave dica-interruptor">Esconde Amigos e Mural, e os amigos deixam de ver quando você estuda.</small></span><input type="checkbox" data-config="semSocial" ${config.semSocial ? 'checked' : ''}></label>` : ''}
       <p class="suave" style="font-size:.88rem">Os avisos só tocam com o site aberto (pode estar em outra aba).</p>
       <label class="linha-config" translate="no"><span>Idioma · Language</span>
         <select data-idioma class="hora-fechar">${IDIOMAS.map((i) => `<option value="${i.id}" ${i.id === idioma() ? 'selected' : ''}>${i.nome}</option>`).join('')}</select></label>
@@ -215,7 +215,7 @@ function abrirDialogoPerfil() {
       <h2 style="margin:32px 0 8px">Seus dados</h2>
       <p class="aviso-local">${nuvemAtiva
         ? 'Seus dados ficam guardados neste navegador e na sua conta (nuvem). Mesmo assim, vale baixar um backup de vez em quando.'
-        : '⚠️ Seus dados vivem SÓ neste navegador. Se limpar o navegador ou trocar de computador, eles somem. Baixe um backup de vez em quando!'}</p>
+        : 'Seus dados vivem SÓ neste navegador. Se limpar o navegador ou trocar de computador, eles somem. Baixe um backup de vez em quando!'}</p>
       <div class="grupo-botoes">
         <button type="button" class="botao botao--secundario" data-backup>${icone('baixar')} Baixar backup</button>
         <label class="botao botao--secundario">${icone('subir')} Restaurar backup
@@ -239,7 +239,7 @@ function abrirDialogoPerfil() {
       aplicarTema(novo.tema);
       dialogo.close();
       montarShell(); // redesenha o menu com o nome/mascote novos
-      toast('Perfil salvo 💛');
+      toast('Perfil salvo');
     },
   });
 
@@ -264,7 +264,7 @@ function abrirDialogoPerfil() {
       aplicarAnimacoes(getEstado().config.animacoes);
       aplicarModo(getEstado().config.modoEscuro);
       montarShell();
-      toast('Backup restaurado ✨');
+      toast('Backup restaurado');
       return;
     }
     if ('idioma' in e.target.dataset) { definirIdioma(e.target.value); return; } // recarrega a página
@@ -283,7 +283,7 @@ function abrirDialogoPerfil() {
       // "Mostrar aos amigos" não faz sentido com o modo sem social ligado.
       const mostrar = dialogo.querySelector('[data-config="compartilharEstudo"]');
       if (mostrar) mostrar.disabled = e.target.checked;
-      toast(e.target.checked ? 'Modo sem social ligado 🔕' : 'Amigos e Mural de volta 👋');
+      toast(e.target.checked ? 'Modo sem social ligado' : 'Amigos e Mural de volta');
     }
   };
   // Ao fechar sem salvar, volta ao tema guardado (a pré-visualização pode tê-lo mudado).
@@ -328,7 +328,7 @@ function ligarAvisos() {
         toast(`Hora da pausa! ${r.atual.objetivo || sortear(SUGESTOES_PAUSA)}`, 6000);
       } else if (faseAnterior === 'pausa' && fase === 'estudo') {
         avisarTransicao(false, config);
-        toast(`Bora voltar? Agora: ${r.atual.materia} ✨`, 5000);
+        toast(`Bora voltar? Agora: ${r.atual.materia}`, 5000);
       }
     }
     faseAnterior = fase;
@@ -380,7 +380,7 @@ function fecharSessao() {
   desmontarTela = null;
   shellMontado = false;
   document.title = 'neurOn';
-  aplicarTema('morango');
+  aplicarTema(null); // sem conta: cores padrão e ícone azul
   montarEntrada(app);
 }
 
@@ -403,7 +403,7 @@ aoMudar((_estado, origem) => {
     const novos = STICKERS.filter((s) => agora.has(s.id) && !stickersConhecidos.has(s.id));
     if (novos.length) {
       setTimeout(() => {
-        toast(`Sticker novo: ${novos.map((s) => s.nome).join(', ')}! Veja na Coleção 🎉`, 4500);
+        toast(`Sticker novo: ${novos.map((s) => s.nome).join(', ')}! Veja na Coleção`, 4500);
         if (getEstado().config.animacoes) confete();
       }, 2200);
     }
@@ -453,7 +453,7 @@ async function arrancar() {
         usuarioAtual = id;
         history.replaceState(null, '', location.pathname + '#hoje');
         montarNovaSenha(app, () => {
-          toast('Senha nova salva 💛');
+          toast('Senha nova salva');
           iniciarComUsuario(id);
         });
         return;

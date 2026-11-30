@@ -144,8 +144,8 @@ export function montarPixels(el) {
     const prefixo = vista === 'mes' ? `${ano}-${pad2(mes + 1)}` : `${ano}`;
     const n = Object.keys(humor).filter((k) => k.startsWith(prefixo)).length;
     $('[data-conta]').textContent = n
-      ? `${n} ${n === 1 ? 'pixel pintado' : 'pixels pintados'} ${vista === 'mes' ? 'neste mês' : 'neste ano'} ✨`
-      : 'Nenhum pixel ainda. O primeiro aparece quando fechar o dia 🌱';
+      ? `${n} ${n === 1 ? 'pixel pintado' : 'pixels pintados'} ${vista === 'mes' ? 'neste mês' : 'neste ano'}`
+      : 'Nenhum pixel ainda. O primeiro aparece quando fechar o dia';
   }
 
   // ---------- Resumo do dia escolhido ----------

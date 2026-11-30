@@ -14,23 +14,23 @@ export const PARABENS = [
   'Uhul! Seu cérebro agradece.',
   'Bloco concluído. Você é constância pura.',
   'Isso! Pequenos blocos, grandes resultados.',
-  'Mandou bem! Uma estrelinha para você ⭐',
-  'Feito é melhor que perfeito ✨',
+  'Mandou bem! Uma estrelinha para você',
+  'Feito é melhor que perfeito',
   'Mais um! O mascote está orgulhoso.',
   'Você apareceu e fez. Isso é enorme.',
   'Que ritmo bonito!',
-  'Check fofo registrado 💛',
+  'Check fofo registrado',
 ];
 
 export const DIA_COMPLETO = [
-  'Todos os blocos de hoje feitos! Que dia! 🎉',
-  'Dia completinho! Hora de descansar com orgulho 🌙',
-  'Você fechou tudo hoje. Comemora! 🎊',
+  'Todos os blocos de hoje feitos! Que dia!',
+  'Dia completinho! Hora de descansar com orgulho',
+  'Você fechou tudo hoje. Comemora!',
 ];
 
 // Ideias leves para as pausas (aparecem quando a pausa não tem objetivo).
 export const SUGESTOES_PAUSA = [
-  'Beber um copo de água 💧',
+  'Beber um copo de água',
   'Alongar os braços e o pescoço',
   'Olhar pela janela uns minutinhos',
   'Levantar e dar uma voltinha pela casa',
@@ -44,7 +44,7 @@ export const SUGESTOES_PAUSA = [
   'Arrumar uma coisinha na mesa',
   'Tomar um pouco de sol',
   'Dançar uma música inteira',
-  'Espreguiçar como um gatinho 🐱',
+  'Espreguiçar como um gatinho',
 ];
 
 export function sortear(lista) {

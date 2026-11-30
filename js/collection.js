@@ -20,8 +20,8 @@ export function montarColecao(el) {
     // Frase da semana: sempre a valorizar o que EXISTE, nunca o que falta.
     const algo = semana.blocos + semana.questoes + semana.pixels > 0;
     const frase = algo
-      ? `Você esteve presente em ${semana.ativos} ${semana.ativos === 1 ? 'dia' : 'dias'} esta semana. Isso é constância! 💛`
-      : 'A semana está só começando. Qualquer passinho já conta 🌱';
+      ? `Você esteve presente em ${semana.ativos} ${semana.ativos === 1 ? 'dia' : 'dias'} esta semana. Isso é constância!`
+      : 'A semana está só começando. Qualquer passinho já conta';
 
     el.innerHTML = `
       <section class="colecao">
@@ -53,8 +53,8 @@ export function montarColecao(el) {
             <p class="suave">seguidos com algum estudo</p>
             <p class="descanso ${seq.descansoUsadoEstaSemana ? 'usado' : ''}">
               ${seq.descansoUsadoEstaSemana
-                ? '☁️ Dia de descanso desta semana já usado. Tudo bem!'
-                : '☁️ Dia de descanso disponível esta semana: um dia parado não zera nada.'}
+                ? 'Dia de descanso desta semana já usado. Tudo bem!'
+                : 'Dia de descanso disponível esta semana: um dia parado não zera nada.'}
             </p>
           </article>
         </div>
@@ -63,7 +63,7 @@ export function montarColecao(el) {
           <span class="fita">álbum</span>
           <div class="album-cabeca">
             <h2>Stickers <span class="suave">${ganhos} de ${stickers.length}</span></h2>
-            <p class="estrelas-total" aria-label="${estrelas} estrelas">⭐ <strong>${estrelas}</strong> ${estrelas === 1 ? 'estrela' : 'estrelas'} <span class="suave">(1 por bloco concluído)</span></p>
+            <p class="estrelas-total" aria-label="${estrelas} estrelas"><strong>${estrelas}</strong> ${estrelas === 1 ? 'estrela' : 'estrelas'} <span class="suave">(1 por bloco concluído)</span></p>
           </div>
           <ul class="stickers">
             ${stickers.map((s) => `

@@ -95,7 +95,7 @@ export async function montarCartaoConvite(el) {
         campo.select();
         document.execCommand?.('copy');
       }
-      toast('Link copiado! É só colar numa mensagem 💌');
+      toast('Link copiado! É só colar numa mensagem');
     });
   } catch (erro) {
     console.warn('convite:', erro);

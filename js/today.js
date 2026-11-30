@@ -38,7 +38,7 @@ export function montarHoje(el) {
   function seloSequencia() {
     const { dias } = calcularSequencia();
     return dias >= 2
-      ? `<a class="selo selo-sequencia" href="#colecao">🌱 ${dias} dias seguidos</a>`
+      ? `<a class="selo selo-sequencia" href="#colecao">${dias} dias seguidos</a>`
       : '';
   }
 
@@ -117,7 +117,7 @@ export function montarHoje(el) {
         <span style="width:${(nFeitos / estudos.length) * 100}%"></span>
       </div>` : `
       <div class="progresso-topo"><h2>Hoje está livre</h2></div>
-      <p class="suave" style="margin:0">Nenhum bloco de estudo hoje. Descansar também faz parte! 💛</p>`;
+      <p class="suave" style="margin:0">Nenhum bloco de estudo hoje. Descansar também faz parte!</p>`;
 
     desenharObjetivos(r.dia);
 
@@ -172,7 +172,7 @@ export function montarHoje(el) {
       <ul class="mini-objetivos">
         ${lista.map((o) => {
           const p = progressoDe(o, dia);
-          return `<li class="${p.completo ? 'ok' : ''}"><span>${p.completo ? '⭐' : '○'} ${esc(o.titulo)}</span>
+          return `<li class="${p.completo ? 'ok' : ''}"><span>${p.completo ? '✓' : '○'} ${esc(o.titulo)}</span>
             ${o.tipo === 'tarefa' ? '' : `<span class="num">${p.valor}/${p.meta}</span>`}</li>`;
         }).join('')}
       </ul>` : `
@@ -218,7 +218,7 @@ export function montarHoje(el) {
       tempo.textContent = 'Fim!';
       rotulo.textContent = 'estudos de hoje concluídos';
       fracaoPassada = 1;
-      agoraHTML = '<p style="margin:0">Hora de descansar. Amanhã tem mais 🌙</p>';
+      agoraHTML = '<p style="margin:0">Hora de descansar. Amanhã tem mais</p>';
     } else {
       const restante = r.alvoS - r.agoraS;
       tempo.textContent = formatCountdown(restante);
@@ -369,7 +369,7 @@ export function montarHoje(el) {
       return;
     }
     if (e.target.closest('[data-flutuante]')) {
-      abrirRelogioFlutuante().catch(() => toast('Não consegui abrir o relógio flutuante 😕'));
+      abrirRelogioFlutuante().catch(() => toast('Não consegui abrir o relógio flutuante'));
       return;
     }
     if (e.target.closest('[data-foco]')) alternarFoco();
@@ -389,7 +389,7 @@ export function montarHoje(el) {
   el.addEventListener('click', aoClicar);
   document.addEventListener('keydown', aoTeclar);
 
-  // "🟢 2 amigos estudando agora" (só com contas na nuvem). Atualiza a
+  // " 2 amigos estudando agora" (só com contas na nuvem). Atualiza a
   // cada minuto. Fica escondido se ninguém estiver estudando: zero não
   // é notícia, e assim não distrai.
   async function atualizarAmigosAgora() {

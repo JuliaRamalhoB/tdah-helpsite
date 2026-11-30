@@ -96,7 +96,7 @@ export function montarAmigos(el) {
       ${agora.length
         ? `<ul class="amigos-lista">${agora.map((a) => cartaoAmigo(a)).join('')}</ul>`
         : `<p class="suave" style="margin:8px 0 0">${amigos.length
-          ? 'Ninguém está estudando neste momento. Que tal ser a primeira pessoa? 🌱'
+          ? 'Ninguém está estudando neste momento. Que tal ser a primeira pessoa?'
           : 'Ainda não tem amigos por aqui. Manda o seu link de convite ou adiciona alguém pelo código →'}</p>`}`;
 
     const lista = $('[data-lista]');
@@ -135,7 +135,7 @@ export function montarAmigos(el) {
       if (sucesso) toast(sucesso);
     } catch (erro) {
       console.warn(erro);
-      toast('Não deu certo agora. Tenta de novo 😕');
+      toast('Não deu certo agora. Tenta de novo');
     }
     desenhar();
   }
@@ -143,7 +143,7 @@ export function montarAmigos(el) {
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.aceitar) agir(() => responderPedido(b.dataset.aceitar, true), 'Agora são amigos! 🎉');
+    if (b.dataset.aceitar) agir(() => responderPedido(b.dataset.aceitar, true), 'Agora são amigos!');
     else if (b.dataset.recusar) agir(() => responderPedido(b.dataset.recusar, false));
     else if (b.dataset.remover) {
       if (!confirm(t(`Desfazer a amizade com ${b.dataset.nome}? Vocês deixam de se ver por aqui.`))) return;

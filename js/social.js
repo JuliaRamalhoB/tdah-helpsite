@@ -163,11 +163,11 @@ export async function contarEstudandoAgora() {
 // ---------- Pedidos de amizade ----------
 const RESPOSTAS_PEDIDO = {
   pedido_enviado: { ok: true, texto: 'Pedido enviado! Aparece aqui quando a pessoa aceitar.' },
-  agora_amigos: { ok: true, texto: 'Agora são amigos! 🎉' },
-  ja_amigos: { ok: false, texto: 'Vocês já são amigos 💛' },
+  agora_amigos: { ok: true, texto: 'Agora são amigos!' },
+  ja_amigos: { ok: false, texto: 'Vocês já são amigos' },
   ja_pedido: { ok: false, texto: 'Já pediste. Falta a pessoa aceitar.' },
   codigo_invalido: { ok: false, texto: 'Não encontrei ninguém com esse código. Confere as letras.' },
-  proprio: { ok: false, texto: 'Esse é o teu próprio código 😄' },
+  proprio: { ok: false, texto: 'Esse é o teu próprio código' },
 };
 
 export async function pedirAmizade(codigo) {

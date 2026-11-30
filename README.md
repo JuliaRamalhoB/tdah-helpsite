@@ -294,6 +294,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/alerts.js` | Som e vibração nas pausas |
 | `js/corner-stickers.js` | Stickers decorativos no topo de cada tela (livro, lápis, caneca, despertador, lâmpada) e onde fica cada um |
 | `js/i18n.js`, `js/i18n-en.js` | Idiomas: tradutor automático e dicionário de inglês |
+| `js/app-icon.js` | Ícone do site (neurónio) na cor do tema escolhido |
 | `js/mascot.js` | Mascotes em SVG (silhueta + olhos + boca) |
 | `js/face-picker.js` | Escolher olhos + boca (post e reações) |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |

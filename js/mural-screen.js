@@ -76,9 +76,10 @@ export function montarMural(el) {
           <div class="postar-corpo">
             <textarea name="texto" rows="2" maxlength="${MAX_TEXTO}" placeholder="O que você estudou hoje?" aria-label="Texto da publicação"></textarea>
             <div data-seletor-post hidden></div>
-            <label class="postar-resumo" title="Junta os números de hoje ao post">
+            <!-- Quem publica decide: com isto desmarcado, o post leva só o texto. -->
+            <label class="postar-resumo" title="Desmarque para publicar só o texto">
               <input type="checkbox" name="resumo" checked>
-              <span>Resumo do dia <span class="postar-resumo-texto" data-resumo></span></span>
+              <span>Mostrar o que fiz hoje <span class="postar-resumo-texto" data-resumo></span></span>
             </label>
             <div class="postar-rodape">
               <button type="button" class="link-cara" data-mudar-cara>Mudar a cara</button>

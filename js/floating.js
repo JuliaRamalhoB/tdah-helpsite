@@ -131,7 +131,7 @@ function desenhar(doc) {
   } else if (r.fase !== 'vazio') {
     tempo = formatCountdown(r.alvoS - agoraS);
     rotulo = r.rotulo;
-    materia = r.fase === 'estudo' ? r.atual.materia : 'Pausa ☕';
+    materia = r.fase === 'estudo' ? r.atual.materia : 'Pausa';
   }
 
   const caixa = doc.querySelector('.flutuante');

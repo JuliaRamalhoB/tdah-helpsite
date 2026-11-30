@@ -14,10 +14,10 @@ import { esc, icone, toast, confete, soltarEstrelinhas } from './ui.js';
 import { dateKey } from './time.js';
 
 const CELEBRAR = [
-  'Objetivo cumprido! 🎉',
-  'Conseguiu! Que orgulho ✨',
-  'Meta batida! Você é incrível 🌟',
-  'Feito! Pode riscar da lista 💛',
+  'Objetivo cumprido!',
+  'Conseguiu! Que orgulho',
+  'Meta batida! Você é incrível',
+  'Feito! Pode riscar da lista',
 ];
 
 function diaMais(chave, n) {
@@ -80,7 +80,7 @@ export function montarObjetivos(el) {
             aria-label="${esc(o.titulo)}: marcar como feito" ${futuro ? 'disabled' : ''}>${icone('estrela')}</button>
           <div class="objetivo-corpo">
             <p class="objetivo-titulo">${esc(o.titulo)}</p>
-            ${p.completo ? '<span class="selo">conseguiu! ✨</span>' : ''}
+            ${p.completo ? '<span class="selo">conseguiu!</span>' : ''}
           </div>
           ${acoes}
         </li>`;
@@ -99,7 +99,7 @@ export function montarObjetivos(el) {
     return `
       <li class="${classe}">
         <div class="objetivo-corpo">
-          <p class="objetivo-titulo">${esc(o.titulo)} ${p.completo ? '<span class="selo">conseguiu! ✨</span>' : ''}</p>
+          <p class="objetivo-titulo">${esc(o.titulo)} ${p.completo ? '<span class="selo">conseguiu!</span>' : ''}</p>
           <div class="objetivo-meta">
             <div class="progresso-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${p.meta}" aria-valuenow="${Math.min(p.valor, p.meta)}" aria-label="${esc(o.titulo)}">
               <span style="width:${p.fracao * 100}%"></span>
@@ -169,8 +169,8 @@ export function montarObjetivos(el) {
 
       ${lista.length ? `<ul class="lista-objetivos">${lista.map((o) => (o.id === editando ? `<li class="objetivo-editando">${formulario(o)}</li>` : cartaoObjetivo(o))).join('')}</ul>` : `
         <div class="objetivos-vazio">
-          <p>${dia > hoje ? 'Planeje os objetivos deste dia 🗓️' : 'Nenhum objetivo para este dia ainda.'}</p>
-          <p class="suave">Escolha 1 a 3 coisas importantes. Menos é mais 💛</p>
+          <p>${dia > hoje ? 'Planeje os objetivos deste dia' : 'Nenhum objetivo para este dia ainda.'}</p>
+          <p class="suave">Escolha 1 a 3 coisas importantes. Menos é mais</p>
         </div>`}
 
       ${editando === 'novo' ? formulario(null) : `
@@ -204,7 +204,7 @@ export function montarObjetivos(el) {
     $('[data-evolucao]').innerHTML = `
       <span class="fita fita--manteiga">evolução</span>
       <h2>Últimos 7 dias</h2>
-      <p class="evolucao-total"><strong>${cumpridos}</strong> ${cumpridos === 1 ? 'objetivo cumprido' : 'objetivos cumpridos'} ✨</p>
+      <p class="evolucao-total"><strong>${cumpridos}</strong> ${cumpridos === 1 ? 'objetivo cumprido' : 'objetivos cumpridos'}</p>
       <ul class="evolucao-lista">${linhas}</ul>
       <p class="suave legenda-pontos"><i class="ok"></i> cumprido &nbsp; <i></i> ainda não</p>`;
   }
@@ -250,7 +250,7 @@ export function montarObjetivos(el) {
     }
     if ('copiar' in d) {
       const n = copiarObjetivos(diaMais(dia, -1), dia);
-      toast(`${n} ${n === 1 ? 'objetivo copiado' : 'objetivos copiados'} ✨`);
+      toast(`${n} ${n === 1 ? 'objetivo copiado' : 'objetivos copiados'}`);
     }
   }
 
@@ -290,7 +290,7 @@ export function montarObjetivos(el) {
     editando = null;
     rascunho = null;
     salvarObjetivo(dia, obj); // o aoMudar redesenha a tela
-    toast(atual ? 'Objetivo atualizado ✨' : 'Objetivo adicionado ✨');
+    toast(atual ? 'Objetivo atualizado' : 'Objetivo adicionado');
   }
 
   el.addEventListener('click', aoClicar);
