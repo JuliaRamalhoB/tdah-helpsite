@@ -22,6 +22,7 @@ abre sem internet.
 | **Humor** | "Como foi o dia?" (2 perguntas, 5 carinhas) → mood pixels por mês e por ano |
 | **Cronograma** | Importar CSV/JSON, baixar modelo, editor de blocos, exportar CSV |
 | **Coleção** | Resumo da semana, sequência gentil de dias, estrelas e álbum de stickers |
+| **Mural** | Publicar o que estudou (com "humor do dia" e resumo automático) e ver os posts dos amigos — só 2× por dia, 10 min cada |
 | **Amigos** | Quem está estudando agora (matéria, até que horas), minutos estudados hoje, pedidos e "adicionar amigo" pelo código |
 
 No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
@@ -154,6 +155,20 @@ linha em `estudinho_status` ~1x por minuto; sem notícias há 3 minutos =
 offline. As tabelas não podem ser lidas pelo site: a lista vem da função
 `estudinho_meus_amigos()`, que só devolve amigos aceites.
 
+### Mural
+Publicar é sempre livre (até 10 posts por 24 h). **Ver** o mural só abre
+2 vezes por dia, 10 minutos de cada vez:
+1. depois de concluir **metade** dos blocos de estudo do dia (num dia sem
+   blocos, fica livre desde cedo);
+2. a partir da hora do **"como foi o dia?"** (Perfil → Preferências).
+
+As aberturas usadas ficam guardadas na conta (valem em todos os
+computadores). O limite é um "empurrão" para o foco, feito no site; não
+é uma regra de segurança do servidor.
+
+Configurar uma vez: **SQL Editor → New query**, cola
+[`supabase/publicacoes.sql`](supabase/publicacoes.sql) → **Run** (depois do `amigos.sql`).
+
 ### Esqueci a senha
 A tela de entrar tem **Esqueci a senha**: manda um email com um link para
 escolher uma senha nova. **Atenção:** o email grátis do Supabase só envia
@@ -216,6 +231,8 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/invites.js` | Convites: criar conta com código, "Convidar amigos" |
 | `js/social.js` | Amigos: publicar o meu estado, ler amigos, pedidos |
 | `js/friends-screen.js` | Tela Amigos |
+| `js/feed.js` | Mural: regras das 2 aberturas, publicar, ler, apagar |
+| `js/mural-screen.js` | Tela Mural |
 | `js/profile.js` | Perfil: nome, tema, mascote, matérias |
 | `js/schedule.js`, `js/csv.js` | Importar, validar e exportar o cronograma |
 | `js/timer.js` | Cálculo do relógio e "tique-taque" global |
@@ -240,4 +257,5 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `supabase/schema.sql` | Tabela e regras de segurança |
 | `supabase/convites.sql` | Tabelas e funções dos convites |
 | `supabase/amigos.sql` | Amizades, perfil público e "estudando agora" |
+| `supabase/publicacoes.sql` | Publicações do Mural |
 | `supabase/functions/estudinho-cadastro/` | Função do servidor que cria contas com convite |

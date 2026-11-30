@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v9';
+const VERSAO = 'estudinho-v10';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -37,6 +37,7 @@ const ARQUIVOS = [
   'css/dark.css',
   'css/floating.css',
   'css/friends.css',
+  'css/mural.css',
   'js/alerts.js',
   'js/auth.js',
   'js/backup.js',
@@ -46,6 +47,7 @@ const ARQUIVOS = [
   'js/counter.js',
   'js/csv.js',
   'js/editor.js',
+  'js/feed.js',
   'js/floating.js',
   'js/friends-screen.js',
   'js/invites.js',
@@ -55,6 +57,7 @@ const ARQUIVOS = [
   'js/mascot.js',
   'js/messages.js',
   'js/mood.js',
+  'js/mural-screen.js',
   'js/pixels.js',
   'js/profile.js',
   'js/questions.js',

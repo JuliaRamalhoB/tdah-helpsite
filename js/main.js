@@ -14,6 +14,7 @@ import { iniciarSync, pararSync, aoMudarEstadoSync } from './sync.js';
 import { montarEntrada, montarNovaSenha, sair } from './auth.js';
 import { montarCartaoConvite, limparURL } from './invites.js';
 import { montarAmigos } from './friends-screen.js';
+import { montarMural } from './mural-screen.js';
 import { ligarStatus, pararStatus, publicarPerfil } from './social.js';
 import { montarFormPerfil, aplicarTema, aplicarAnimacoes, aplicarModo } from './profile.js';
 import { montarHoje } from './today.js';
@@ -43,7 +44,10 @@ const ROTAS = {
   cronograma: { titulo: 'Cronograma', icone: 'cronograma', montar: montarCronograma },
   colecao: { titulo: 'Coleção', icone: 'estrela', montar: montarColecao },
   // Amigos precisa de contas na nuvem; no modo local nem aparece.
-  ...(nuvemAtiva ? { amigos: { titulo: 'Amigos', icone: 'amigos', montar: montarAmigos } } : {}),
+  ...(nuvemAtiva ? {
+    amigos: { titulo: 'Amigos', icone: 'amigos', montar: montarAmigos },
+    mural: { titulo: 'Mural', icone: 'mural', montar: montarMural },
+  } : {}),
 };
 
 let desmontarTela = null;
