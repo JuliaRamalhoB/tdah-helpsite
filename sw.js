@@ -15,7 +15,7 @@
 // IMPORTANTE: ao mudar a lista de ficheiros, aumenta o número da VERSAO.
 // =========================================================
 
-const VERSAO = 'estudinho-v10';
+const VERSAO = 'estudinho-v11';
 
 // Caminhos relativos a este ficheiro: funcionam em localhost e em
 // juliaramalhoB.github.io/tdah-helpsite/.
@@ -47,6 +47,7 @@ const ARQUIVOS = [
   'js/counter.js',
   'js/csv.js',
   'js/editor.js',
+  'js/face-picker.js',
   'js/feed.js',
   'js/floating.js',
   'js/friends-screen.js',

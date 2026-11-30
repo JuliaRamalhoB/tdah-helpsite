@@ -3,63 +3,61 @@
 //
 // Visual: feed limpo de rede social (uma coluna, posts separados por
 // linhas finas), com as cores do tema e o modo noturno do resto do site.
+//
+// Expressões: o avatar de cada post é o mascote de quem escreveu, com a
+// cara (olhos + boca) que a pessoa escolheu ao publicar. As reações são o
+// mascote de quem reage, também com olhos + boca à escolha, e podem levar
+// uma resposta em texto.
+//
 // Regras: publicar é sempre livre; VER o mural só nas 2 aberturas do dia
 // (ver feed.js). Enquanto está aberto, mostra quanto tempo falta.
 // =========================================================
 
 import {
-  acessoDeHoje, usarAbertura, resumoDeHoje, publicar, carregarMural, apagarPublicacao, haQuanto,
+  acessoDeHoje, usarAbertura, resumoDeHoje, produtividadeDeHoje,
+  publicar, carregarMural, apagarPublicacao, reagir, tirarReacao, haQuanto,
 } from './feed.js';
 import { formatMinutos } from './social.js';
-import { mascoteSVG } from './mascot.js';
+import { mascoteSVG, OLHOS_PADRAO, BOCA_PADRAO } from './mascot.js';
+import { seletorCaraHTML, lerCliquePeca } from './face-picker.js';
+import { ESCALAS } from './mood.js';
 import { esc, toast } from './ui.js';
 import { formatCountdown } from './time.js';
 import { getEstado, aoMudar } from './storage.js';
 
 const MAX_TEXTO = 280;
+const MAX_RESPOSTA = 200;
 
-// Ícones pequenos de traço, desenhados aqui (só o mural usa).
 const ICONE_CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const ICONE_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-// "2h30 · 3 blocos · 30 questões (83%)"
+// "Rendeu! · 2h30 · 3 blocos · 30 questões (83%)"
 function textoResumo(r) {
   const partes = [];
+  if (r.produtividade) partes.push(ESCALAS.produtividade.rotulos[r.produtividade - 1]);
   if (r.minutos) partes.push(formatMinutos(r.minutos));
   if (r.blocos) partes.push(`${r.blocos} ${r.blocos === 1 ? 'bloco' : 'blocos'}`);
   if (r.questoes) partes.push(`${r.questoes} questões${r.acerto !== null && r.acerto !== undefined ? ` (${r.acerto}%)` : ''}`);
   return partes.join(' · ');
 }
 
-function htmlPost(p) {
-  const resumo = textoResumo({ minutos: p.resumo_minutos, blocos: p.resumo_blocos, questoes: p.resumo_questoes, acerto: p.resumo_acerto });
-  const humor = p.produtivo === true
-    ? '<span class="post-humor post-humor--sim">Produtivo</span>'
-    : p.produtivo === false ? '<span class="post-humor post-humor--nao">Não rolou</span>' : '';
-  return `
-    <li class="post">
-      <div class="post-avatar">${mascoteSVG(p.mascote, 'feliz')}</div>
-      <div class="post-corpo">
-        <header class="post-topo">
-          <strong class="post-nome">${esc(p.nome)}</strong>
-          <span class="post-quando">· ${esc(haQuanto(p.criado_em))}</span>
-          ${p.minha ? `<button type="button" class="post-apagar" data-apagar="${esc(p.id)}">Apagar</button>` : ''}
-        </header>
-        <p class="post-texto">${esc(p.texto)}</p>
-        ${humor || resumo ? `<div class="post-meta">${humor}${resumo ? `<span class="post-resumo">${esc(resumo)}</span>` : ''}</div>` : ''}
-      </div>
-    </li>`;
-}
+const cara = (mascote, olhos, boca, classe = '') =>
+  mascoteSVG(mascote, 'feliz', { olhos: olhos || OLHOS_PADRAO, boca: boca || BOCA_PADRAO, classe });
 
 export function montarMural(el) {
+  const { perfil } = getEstado();
   let ativa = true;
-  let produtivo = null;      // true | false | null
   let posts = [];
   let haMais = false;
   let chaveAcesso = '';      // para só redesenhar o feed quando o acesso muda
   let ultimaCarga = 0;
 
-  const { perfil } = getEstado();
+  // Expressão do MEU post (lembrada enquanto a tela está aberta).
+  const minhaCara = { olhos: OLHOS_PADRAO, boca: BOCA_PADRAO };
+  let escolhendoCara = false;
+
+  // Reação a ser montada (só uma de cada vez).
+  let reagindo = null;       // { id, olhos, boca, texto, jaTinha }
 
   el.innerHTML = `
     <section class="mural">
@@ -73,20 +71,16 @@ export function montarMural(el) {
 
       <div class="mural-coluna">
         <form class="mural-postar" data-form novalidate>
-          <div class="post-avatar">${mascoteSVG(perfil?.mascote, 'feliz')}</div>
+          <button type="button" class="post-avatar post-avatar--botao" data-mudar-cara title="Escolher a cara do seu mascote" aria-label="Escolher a cara do seu mascote"></button>
           <div class="postar-corpo">
             <textarea name="texto" rows="2" maxlength="${MAX_TEXTO}" placeholder="O que você estudou hoje?" aria-label="Texto da publicação"></textarea>
-            <div class="postar-opcoes">
-              <div class="postar-humor" role="radiogroup" aria-label="Como foi o dia (opcional)">
-                <button type="button" role="radio" aria-checked="false" data-humor="sim">Produtivo</button>
-                <button type="button" role="radio" aria-checked="false" data-humor="nao">Não rolou</button>
-              </div>
-              <label class="postar-resumo" title="Junta os números de hoje ao post">
-                <input type="checkbox" name="resumo" checked>
-                <span>Resumo do dia <span class="postar-resumo-texto" data-resumo></span></span>
-              </label>
-            </div>
+            <div data-seletor-post hidden></div>
+            <label class="postar-resumo" title="Junta os números de hoje ao post">
+              <input type="checkbox" name="resumo" checked>
+              <span>Resumo do dia <span class="postar-resumo-texto" data-resumo></span></span>
+            </label>
             <div class="postar-rodape">
+              <button type="button" class="link-cara" data-mudar-cara>Mudar a cara</button>
               <span class="postar-conta" data-conta>0/${MAX_TEXTO}</span>
               <button class="botao" type="submit">Publicar</button>
             </div>
@@ -102,8 +96,20 @@ export function montarMural(el) {
   const textarea = form.elements.texto;
 
   // ---------- Compositor ----------
+  function desenharMinhaCara() {
+    $('.post-avatar--botao').innerHTML = cara(perfil?.mascote, minhaCara.olhos, minhaCara.boca);
+    const seletor = $('[data-seletor-post]');
+    seletor.hidden = !escolhendoCara;
+    seletor.innerHTML = escolhendoCara ? seletorCaraHTML({ mascote: perfil?.mascote, ...minhaCara }) : '';
+    form.querySelector('.link-cara').textContent = escolhendoCara ? 'Pronto' : 'Mudar a cara';
+  }
+
+  function resumoAtual() {
+    return { ...resumoDeHoje(), produtividade: produtividadeDeHoje() };
+  }
+
   function desenharResumo() {
-    const texto = textoResumo(resumoDeHoje());
+    const texto = textoResumo(resumoAtual());
     $('[data-resumo]').textContent = texto ? `(${texto})` : '(ainda vazio hoje)';
   }
 
@@ -115,13 +121,16 @@ export function montarMural(el) {
   });
 
   form.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-humor]');
-    if (!b) return;
-    const valor = b.dataset.humor === 'sim';
-    produtivo = produtivo === valor ? null : valor; // clicar de novo desmarca
-    form.querySelectorAll('[data-humor]').forEach((x) => {
-      x.setAttribute('aria-checked', String(produtivo !== null && (x.dataset.humor === 'sim') === produtivo));
-    });
+    if (e.target.closest('[data-mudar-cara]')) {
+      escolhendoCara = !escolhendoCara;
+      desenharMinhaCara();
+      return;
+    }
+    const peca = lerCliquePeca(e);
+    if (peca) {
+      Object.assign(minhaCara, peca);
+      desenharMinhaCara();
+    }
   });
 
   form.addEventListener('submit', async (e) => {
@@ -131,11 +140,19 @@ export function montarMural(el) {
     const botao = form.querySelector('[type="submit"]');
     botao.disabled = true;
     try {
-      await publicar({ texto, produtivo, resumo: form.elements.resumo.checked ? resumoDeHoje() : null });
+      const comResumo = form.elements.resumo.checked;
+      const r = resumoAtual();
+      await publicar({
+        texto,
+        olhos: minhaCara.olhos,
+        boca: minhaCara.boca,
+        produtividade: comResumo ? r.produtividade : null,
+        resumo: comResumo ? r : null,
+      });
       form.reset();
       textarea.style.height = '';
-      produtivo = null;
-      form.querySelectorAll('[data-humor]').forEach((x) => x.setAttribute('aria-checked', 'false'));
+      escolhendoCara = false;
+      desenharMinhaCara();
       $('[data-conta]').textContent = `0/${MAX_TEXTO}`;
       const aberto = Boolean(acessoDeHoje().ativa);
       toast(aberto ? 'Publicado.' : 'Publicado. Os amigos veem quando abrirem o mural.');
@@ -150,6 +167,62 @@ export function montarMural(el) {
     }
   });
 
+  // ---------- Um post ----------
+  function htmlPost(p) {
+    const resumo = textoResumo({
+      produtividade: p.produtividade, minutos: p.resumo_minutos, blocos: p.resumo_blocos,
+      questoes: p.resumo_questoes, acerto: p.resumo_acerto,
+    });
+    const reacoes = p.reacoes ?? [];
+    const respostas = reacoes.filter((r) => r.texto);
+    const minha = reacoes.find((r) => r.minha);
+    const aberto = reagindo?.id === p.id;
+
+    return `
+      <li class="post" data-post="${esc(p.id)}">
+        <div class="post-avatar">${cara(p.mascote, p.olhos, p.boca)}</div>
+        <div class="post-corpo">
+          <header class="post-topo">
+            <strong class="post-nome">${esc(p.nome)}</strong>
+            <span class="post-quando">· ${esc(haQuanto(p.criado_em))}</span>
+            ${p.minha ? `<button type="button" class="post-apagar" data-apagar="${esc(p.id)}">Apagar</button>` : ''}
+          </header>
+          <p class="post-texto">${esc(p.texto)}</p>
+          ${resumo ? `<p class="post-resumo">${esc(resumo)}</p>` : ''}
+
+          ${reacoes.length || !p.minha ? `
+            <div class="post-reacoes">
+              ${reacoes.map((r) => `<span class="reacao" title="${esc(r.nome)}">${cara(r.mascote, r.olhos, r.boca)}</span>`).join('')}
+              ${p.minha ? '' : `<button type="button" class="reagir" data-reagir="${esc(p.id)}" aria-expanded="${aberto}">
+                ${minha ? 'Sua reação' : 'Reagir'}</button>`}
+            </div>` : ''}
+
+          ${respostas.length ? `
+            <ul class="respostas">
+              ${respostas.map((r) => `
+                <li class="resposta">
+                  <span class="reacao reacao--pequena">${cara(r.mascote, r.olhos, r.boca)}</span>
+                  <p><strong>${esc(r.nome)}</strong> ${esc(r.texto)}</p>
+                </li>`).join('')}
+            </ul>` : ''}
+
+          ${aberto ? `
+            <div class="reagir-painel">
+              <div class="reagir-topo">
+                <span class="reagir-preview">${cara(perfil?.mascote, reagindo.olhos, reagindo.boca)}</span>
+                <input class="reagir-texto" data-texto-reacao maxlength="${MAX_RESPOSTA}" placeholder="Responder (opcional)" value="${esc(reagindo.texto)}" aria-label="Resposta em texto (opcional)">
+              </div>
+              ${seletorCaraHTML({ mascote: perfil?.mascote, olhos: reagindo.olhos, boca: reagindo.boca })}
+              <div class="reagir-acoes">
+                ${reagindo.jaTinha ? '<button type="button" class="botao botao--fantasma" data-tirar-reacao>Tirar reação</button>' : ''}
+                <button type="button" class="botao botao--fantasma" data-cancelar-reacao>Cancelar</button>
+                <button type="button" class="botao" data-enviar-reacao>Enviar</button>
+              </div>
+            </div>` : ''}
+        </div>
+      </li>`;
+  }
+
   // ---------- Feed (com cadeado) ----------
   async function carregar(doZero) {
     try {
@@ -163,7 +236,7 @@ export function montarMural(el) {
       console.warn('mural:', erro);
       if (!ativa) return;
       $('[data-feed]').innerHTML = `<p class="mural-vazio">Não consegui carregar o mural agora.
-        Confere a internet${String(erro?.message ?? '').includes('estudinho_feed') ? ' (ou falta correr o publicacoes.sql no Supabase)' : ''}.</p>`;
+        Confere a internet${String(erro?.message ?? '').includes('estudinho_feed') ? ' (ou falta correr o reacoes.sql no Supabase)' : ''}.</p>`;
     }
   }
 
@@ -204,11 +277,12 @@ export function montarMural(el) {
   function desenharFeed() {
     const acesso = acessoDeHoje();
     desenharEstado(acesso);
-    if (!acesso.ativa) { desenharCadeado(acesso); return; }
+    if (!acesso.ativa) { reagindo = null; desenharCadeado(acesso); return; }
     $('[data-feed]').innerHTML = posts.length
       ? `<ul class="posts">${posts.map(htmlPost).join('')}</ul>
          ${haMais ? '<button type="button" class="botao botao--fantasma mural-mais" data-mais>Ver publicações mais antigas</button>' : ''}`
-      : `<p class="mural-vazio">Ainda não há publicações. Aparecem aqui as suas e as dos seus amigos (aba Amigos).</p>`;
+      : '<p class="mural-vazio">Ainda não há publicações. Aparecem aqui as suas e as dos seus amigos (aba Amigos).</p>';
+    if (reagindo) el.querySelector('[data-texto-reacao]')?.focus({ preventScroll: true });
   }
 
   // A cada segundo: atualiza o "fecha em", e redesenha quando o mural
@@ -230,15 +304,59 @@ export function montarMural(el) {
     if (acesso.ativa) {
       const restante = $('[data-restante]');
       if (restante) restante.textContent = formatCountdown(Math.max(0, Math.round((acesso.ativa.ateMs - Date.now()) / 1000)));
-      // Com o mural aberto, busca publicações novas a cada minuto.
-      if (Date.now() - ultimaCarga > 60 * 1000) carregar(true);
+      // Com o mural aberto, busca novidades a cada minuto (mas não no
+      // meio de uma reação, para não apagar o que se está a escrever).
+      if (!reagindo && Date.now() - ultimaCarga > 60 * 1000) carregar(true);
     }
   }
 
+  // ---------- Cliques no feed ----------
+  $('[data-feed]').addEventListener('input', (e) => {
+    if (e.target.matches('[data-texto-reacao]') && reagindo) reagindo.texto = e.target.value;
+  });
+
   el.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-form]')) return; // o compositor trata dos seus
+
     const abrir = e.target.closest('[data-abrir]');
     if (abrir) { usarAbertura(abrir.dataset.abrir); ultimaCarga = 0; chaveAcesso = ''; tique(); return; }
     if (e.target.closest('[data-mais]')) { carregar(false); return; }
+
+    // Abrir / fechar o painel de reação de um post.
+    const btReagir = e.target.closest('[data-reagir]');
+    if (btReagir) {
+      const id = btReagir.dataset.reagir;
+      if (reagindo?.id === id) { reagindo = null; } else {
+        const minha = posts.find((p) => p.id === id)?.reacoes?.find((r) => r.minha);
+        reagindo = {
+          id, jaTinha: Boolean(minha),
+          olhos: minha?.olhos ?? 'brilho', boca: minha?.boca ?? 'risada', texto: minha?.texto ?? '',
+        };
+      }
+      desenharFeed();
+      return;
+    }
+    if (reagindo) {
+      const peca = lerCliquePeca(e);
+      if (peca) { Object.assign(reagindo, peca); desenharFeed(); return; }
+      if (e.target.closest('[data-cancelar-reacao]')) { reagindo = null; desenharFeed(); return; }
+      if (e.target.closest('[data-enviar-reacao]') || e.target.closest('[data-tirar-reacao]')) {
+        const tirar = Boolean(e.target.closest('[data-tirar-reacao]'));
+        const { id, olhos, boca, texto } = reagindo;
+        try {
+          if (tirar) await tirarReacao(id);
+          else await reagir(id, { olhos, boca, texto: texto.trim() });
+          reagindo = null;
+          toast(tirar ? 'Reação tirada.' : 'Reação enviada.');
+          carregar(true);
+        } catch (erro) {
+          console.warn(erro);
+          toast('Não consegui enviar agora. Tenta de novo.');
+        }
+        return;
+      }
+    }
+
     const apagar = e.target.closest('[data-apagar]');
     if (apagar && confirm('Apagar esta publicação?')) {
       try {
@@ -252,10 +370,19 @@ export function montarMural(el) {
     }
   });
 
+  // Enter na resposta = enviar.
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('[data-texto-reacao]')) {
+      e.preventDefault();
+      el.querySelector('[data-enviar-reacao]')?.click();
+    }
+  });
+
+  desenharMinhaCara();
   desenharResumo();
   tique();
   const temporizador = setInterval(tique, 1000);
-  // Marcou um bloco noutra tela/computador? O resumo e a abertura "metade" mudam.
+  // Marcou um bloco ou respondeu "como foi o dia?": o resumo muda.
   const pararEstado = aoMudar(() => { desenharResumo(); });
 
   return () => {

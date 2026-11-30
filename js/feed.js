@@ -101,11 +101,20 @@ export function resumoDeHoje(agora = new Date()) {
 }
 
 // ---------- Supabase ----------
-export async function publicar({ texto, produtivo, resumo }) {
+// Nota de produtividade (1 a 5) que a pessoa deu hoje no quadro de Humor,
+// ou null se ainda não respondeu "como foi o dia?".
+export function produtividadeDeHoje(agora = new Date()) {
+  return getEstado().humor?.[dateKey(agora)]?.produtividade ?? null;
+}
+
+// olhos/boca = a expressão do mascote de quem publica.
+export async function publicar({ texto, olhos, boca, produtividade, resumo }) {
   const sb = await getCliente();
   const { error } = await sb.rpc('estudinho_publicar', {
     p_texto: texto,
-    p_produtivo: produtivo,
+    p_olhos: olhos,
+    p_boca: boca,
+    p_produtividade: produtividade,
     p_minutos: resumo ? resumo.minutos : null,
     p_blocos: resumo ? resumo.blocos : null,
     p_questoes: resumo ? resumo.questoes : null,
@@ -122,6 +131,22 @@ export async function carregarMural(antes = null) {
   const { data, error } = await sb.rpc('estudinho_feed', { p_antes: antes, p_limite: 30 });
   if (error) throw error;
   return data ?? [];
+}
+
+// Reagir ao post de um amigo: o MEU mascote com olhos + boca, e uma
+// resposta em texto opcional. Reagir de novo troca a reação anterior.
+export async function reagir(publicacaoId, { olhos, boca, texto }) {
+  const sb = await getCliente();
+  const { error } = await sb.rpc('estudinho_reagir', {
+    p_publicacao: publicacaoId, p_olhos: olhos, p_boca: boca, p_texto: texto || null,
+  });
+  if (error) throw error;
+}
+
+export async function tirarReacao(publicacaoId) {
+  const sb = await getCliente();
+  const { error } = await sb.rpc('estudinho_tirar_reacao', { p_publicacao: publicacaoId });
+  if (error) throw error;
 }
 
 export async function apagarPublicacao(id) {

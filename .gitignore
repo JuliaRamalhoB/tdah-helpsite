@@ -7,3 +7,7 @@ desktop.ini
 
 # Ficheiros temporários do Supabase CLI
 supabase/.temp/
+
+# Imagens de referência e páginas de prévia (não vão para o site)
+/*.jpg
+/_previa*

@@ -178,7 +178,7 @@ export function montarNovaSenha(root, aoTerminar) {
   root.innerHTML = `
     <main class="entrada">
       <section class="card entrada-card">
-        <div class="entrada-mascotes">${mascoteSVG('cogumelo', 'feliz')}</div>
+        <div class="entrada-mascotes">${mascoteSVG('lontra', 'feliz')}</div>
         <h1>Senha nova</h1>
         <p class="subtitulo">Escolhe uma senha nova para a sua conta.</p>
         <form class="form-pilha" novalidate>

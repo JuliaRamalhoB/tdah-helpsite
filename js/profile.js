@@ -3,7 +3,7 @@
 // matérias. Aparece na 1.ª vez (depois do login) e pode ser editado depois.
 // =========================================================
 
-import { MASCOTES, mascoteSVG } from './mascot.js';
+import { MASCOTES, mascoteSVG, normalizarMascote } from './mascot.js';
 import { esc, icone } from './ui.js';
 
 export const TEMAS = [
@@ -34,7 +34,9 @@ export function aplicarAnimacoes(ligadas) {
 // Desenha o formulário de perfil dentro de "root".
 // aoSalvar(perfil) é chamado com { nome, tema, mascote, materias }.
 export function montarFormPerfil(root, { perfil, textoBotao = 'Salvar', aoSalvar }) {
-  const atual = perfil ?? { nome: '', tema: 'morango', mascote: 'gatinho', materias: [] };
+  const base = perfil ?? { nome: '', tema: 'morango', mascote: 'gatinho', materias: [] };
+  // Mascotes antigos (panda, cogumelo) aparecem já trocados pelo equivalente novo.
+  const atual = { ...base, mascote: normalizarMascote(base.mascote) };
   let materias = [...(atual.materias ?? [])];
 
   root.innerHTML = `

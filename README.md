@@ -22,11 +22,11 @@ abre sem internet.
 | **Humor** | "Como foi o dia?" (2 perguntas, 5 carinhas) → mood pixels por mês e por ano |
 | **Cronograma** | Importar CSV/JSON, baixar modelo, editor de blocos, exportar CSV |
 | **Coleção** | Resumo da semana, sequência gentil de dias, estrelas e álbum de stickers |
-| **Mural** | Publicar o que estudou (com "humor do dia" e resumo automático) e ver os posts dos amigos — só 2× por dia, 10 min cada |
+| **Mural** | Publicar o que estudou (com a cara do seu mascote e resumo do dia) e reagir aos posts dos amigos com o seu mascote + resposta em texto — ver o mural só 2× por dia, 10 min cada |
 | **Amigos** | Quem está estudando agora (matéria, até que horas), minutos estudados hoje, pedidos e "adicionar amigo" pelo código |
 
 No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
-(gatinho, panda, cogumelo, nuvem, robô ou dino), **modo noturno**,
+(gato, coelho, lontra, robô, dino ou fantasma), **modo noturno**,
 som/animações, hora do "fechar o dia", **backup** e sair da conta.
 
 ### Relógio flutuante
@@ -166,8 +166,15 @@ As aberturas usadas ficam guardadas na conta (valem em todos os
 computadores). O limite é um "empurrão" para o foco, feito no site; não
 é uma regra de segurança do servidor.
 
-Configurar uma vez: **SQL Editor → New query**, cola
-[`supabase/publicacoes.sql`](supabase/publicacoes.sql) → **Run** (depois do `amigos.sql`).
+Cada post leva a **cara** do mascote de quem escreve (olhos + boca à
+escolha) e, se ligado, o resumo do dia — incluindo a produtividade que a
+pessoa marcou em "como foi o dia?" (quadro de Humor). Os amigos **reagem**
+com o próprio mascote (olhos + boca) e podem responder em texto; 1 reação
+por pessoa em cada post (dá para trocar ou tirar).
+
+Configurar uma vez (SQL Editor → New query → Run, por esta ordem, depois
+do `amigos.sql`): [`supabase/publicacoes.sql`](supabase/publicacoes.sql) e
+[`supabase/reacoes.sql`](supabase/reacoes.sql).
 
 ### Esqueci a senha
 A tela de entrar tem **Esqueci a senha**: manda um email com um link para
@@ -251,11 +258,13 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/messages.js` | Frases motivacionais e sugestões de pausa |
 | `js/backup.js` | Baixar e restaurar backup |
 | `js/alerts.js` | Som e vibração nas pausas |
-| `js/mascot.js` | Mascotes em SVG |
+| `js/mascot.js` | Mascotes em SVG (silhueta + olhos + boca) |
+| `js/face-picker.js` | Escolher olhos + boca (post e reações) |
 | `js/ui.js`, `js/time.js` | Ajudantes (toast, ícones, confete, datas) |
 | `css/*.css` | `tokens` (cores/temas), `layout`, `components`, `dark` (modo noturno) e um por tela |
 | `supabase/schema.sql` | Tabela e regras de segurança |
 | `supabase/convites.sql` | Tabelas e funções dos convites |
 | `supabase/amigos.sql` | Amizades, perfil público e "estudando agora" |
 | `supabase/publicacoes.sql` | Publicações do Mural |
+| `supabase/reacoes.sql` | Cara do post, produtividade e reações |
 | `supabase/functions/estudinho-cadastro/` | Função do servidor que cria contas com convite |

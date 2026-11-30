@@ -299,8 +299,14 @@ dialog.dialogo::backdrop { background: rgb(58 44 64 / .35); }
 .interruptor input:checked::after { transform: translateX(22px); }
 
 /* ---------- Mascote ---------- */
-.mascote { display: block; }
-.mascote .zzz { font-family: var(--fonte-titulo); font-weight: 700; fill: var(--tinta-suave); }
+.mascote {
+  display: block;
+  overflow: visible;
+  /* Silhueta escura + olhos claros (no modo noturno inverte, ver dark.css). */
+  --m-corpo: #1d1b20;
+  --m-olho: #fbf8f3;
+}
+.mascote .zzz { font-family: var(--fonte-titulo); font-weight: 700; fill: var(--m-corpo); }
 .mascote--respira { animation: respira 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes respira {
   0%, 100% { transform: scale(1); }

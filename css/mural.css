@@ -46,7 +46,7 @@
   overflow: hidden;
   display: grid; place-items: center;
 }
-.post-avatar svg { width: 112%; height: 112%; display: block; margin-top: 4px; }
+.post-avatar svg { width: 100%; height: 100%; display: block; margin-top: 5px; }
 
 /* ---------- Compositor ---------- */
 .mural-postar {
@@ -70,29 +70,12 @@
 .mural-postar textarea:focus { outline: none; }
 .mural-postar:focus-within { background: color-mix(in srgb, var(--acento-suave) 35%, var(--branco)); }
 
-.postar-opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.postar-humor { display: flex; gap: 6px; }
-.postar-humor button {
-  min-height: 34px;
-  padding: 4px 12px;
-  border: 1.5px solid var(--linha);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--tinta-suave);
-  font-size: .88rem; font-weight: 600;
-  cursor: pointer;
-}
-.postar-humor button:hover { color: var(--tinta); border-color: var(--tinta-suave); }
-.postar-humor button[aria-checked="true"] {
-  border-color: var(--acento-tinta);
-  background: var(--acento-suave);
-  color: var(--tinta);
-}
 .postar-resumo { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--tinta-suave); cursor: pointer; }
 .postar-resumo input { width: 16px; height: 16px; accent-color: var(--acento-tinta); }
 .postar-resumo-texto { font-variant-numeric: tabular-nums; }
 
 .postar-rodape { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.postar-rodape .link-cara { margin-right: auto; }
 .postar-conta { font-size: .82rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .postar-rodape .botao { min-height: 40px; padding: 6px 20px; font-size: .95rem; }
 
@@ -118,17 +101,7 @@
 .post-apagar:hover { color: var(--tinta); text-decoration: underline; }
 .post-texto { margin: 0; font-size: 1.04rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 
-.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 2px; font-size: .88rem; }
-.post-humor {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-weight: 700;
-}
-.post-humor::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
-.post-humor--sim { color: var(--acento-tinta); }
-.post-humor--sim::before { background: var(--acento-tinta); }
-.post-humor--nao { color: var(--tinta-suave); }
-.post-humor--nao::before { background: var(--linha); }
-.post-resumo { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.post-resumo { margin: 0; color: var(--tinta-suave); font-size: .88rem; font-variant-numeric: tabular-nums; }
 
 .mural-mais { display: block; width: 100%; border-radius: 0; border-top: 1px solid var(--linha); }
 .mural-vazio { margin: 0; padding: 36px 24px; text-align: center; color: var(--tinta-suave); }
@@ -176,6 +149,65 @@
 .abertura--liberada .abertura-icone { background: var(--acento-tinta); color: var(--branco); }
 .abertura--usada { opacity: .55; }
 .mural-nota { margin: 4px 0 0; font-size: .92rem; }
+
+/* ---------- Avatar do compositor = botão para escolher a cara ---------- */
+.post-avatar--botao { border: 0; padding: 0; cursor: pointer; transition: transform var(--rapido) var(--mola); }
+.post-avatar--botao:hover { transform: scale(1.06); box-shadow: 0 0 0 2px var(--acento-tinta); }
+.link-cara {
+  border: 0; background: none; padding: 4px 0; cursor: pointer;
+  color: var(--acento-tinta); font-weight: 700; font-size: .88rem;
+}
+.link-cara:hover { text-decoration: underline; }
+
+/* ---------- Seletor de olhos + boca ---------- */
+.cara-seletor { display: grid; gap: 10px; padding: 12px; border-radius: var(--raio-p); background: var(--papel); }
+.cara-grupo { display: grid; gap: 6px; }
+.cara-rotulo { font-size: .8rem; font-weight: 700; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .06em; }
+.cara-pecas { display: flex; flex-wrap: wrap; gap: 6px; }
+.cara-peca {
+  width: 46px; height: 46px; padding: 3px;
+  border: 1.5px solid var(--linha); border-radius: 12px;
+  background: var(--branco); cursor: pointer; overflow: hidden;
+}
+.cara-peca:hover { border-color: var(--tinta-suave); }
+.cara-peca[aria-pressed="true"] { border-color: var(--acento-tinta); box-shadow: 0 0 0 3px var(--acento-suave); }
+.cara-peca svg { width: 100%; height: 100%; }
+/* nos botões, aproxima a zona dos olhos / da boca */
+.cara-zoom-olhos { transform: scale(1.6); transform-origin: 50% 55%; }
+.cara-zoom-boca { transform: scale(1.6); transform-origin: 50% 72%; }
+
+/* ---------- Reações e respostas ---------- */
+.post-reacoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+.reacao {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--acento-suave); overflow: hidden; display: grid; place-items: center;
+}
+.reacao svg { width: 100%; height: 100%; margin-top: 4px; }
+.reacao--pequena { width: 26px; height: 26px; }
+.reagir {
+  margin-left: 4px; min-height: 30px; padding: 2px 12px;
+  border: 1.5px dashed var(--linha); border-radius: 999px;
+  background: transparent; color: var(--tinta-suave);
+  font-size: .85rem; font-weight: 700; cursor: pointer;
+}
+.reagir:hover, .reagir[aria-expanded="true"] { border-style: solid; border-color: var(--acento-tinta); color: var(--tinta); }
+
+.respostas { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.resposta { display: flex; gap: 8px; align-items: flex-start; }
+.resposta p { margin: 2px 0 0; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+.reagir-painel { display: grid; gap: 10px; margin-top: 8px; padding: 12px; border-radius: var(--raio-m); box-shadow: 0 0 0 1.5px var(--linha); }
+.reagir-topo { display: flex; gap: 10px; align-items: center; }
+.reagir-preview { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--acento-suave); overflow: hidden; display: grid; place-items: center; }
+.reagir-preview svg { width: 100%; height: 100%; margin-top: 6px; }
+.reagir-texto {
+  flex: 1; min-width: 0; min-height: 42px; padding: 8px 12px;
+  border: 1.5px solid var(--linha); border-radius: 999px;
+  background: var(--branco);
+}
+.reagir-texto:focus { outline: none; border-color: var(--acento-tinta); box-shadow: 0 0 0 3px var(--acento-suave); }
+.reagir-acoes { display: flex; justify-content: flex-end; gap: 8px; }
+.reagir-acoes .botao { min-height: 38px; padding: 6px 16px; font-size: .92rem; }
 
 /* Telas estreitas */
 @media (max-width: 620px) {

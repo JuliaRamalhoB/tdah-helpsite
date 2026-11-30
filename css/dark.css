@@ -87,6 +87,9 @@
 [data-modo="escuro"] .carinha.nivel-4 .carinha-fundo,
 [data-modo="escuro"] .carinha.nivel-5 .carinha-fundo { stroke: #1b1d20; }
 
+/* Mascotes: silhueta creme e olhos escuros, para não sumirem no fundo. */
+[data-modo="escuro"] .mascote { --m-corpo: #ece6dc; --m-olho: #222428; }
+
 /* O toast (fundo = --tinta) fica claro com texto escuro: continua a destacar. */
 [data-modo="escuro"] .toast { color: #222428; }
 
