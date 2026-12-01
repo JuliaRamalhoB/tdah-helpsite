@@ -8,6 +8,7 @@
 // nunca pede ao servidor uma página que não existe.
 // =========================================================
 
+import { abrirGuia } from './guide.js';
 import { ligarTraducao, t, idioma, IDIOMAS, definirIdioma } from './i18n.js';
 import { nuvemAtiva, getCliente } from './supabase.js';
 import { carregar, getEstado, atualizar, aoMudar } from './storage.js';
@@ -192,7 +193,8 @@ function abrirDialogoPerfil() {
   dialogo.innerHTML = `
     <div class="dialogo-corpo">
       <button type="button" class="botao botao--fantasma botao--icone dialogo-fechar" data-fechar aria-label="Fechar">${icone('fechar')}</button>
-      <h2 style="margin-bottom:20px">Seu perfil</h2>
+      <h2 style="margin-bottom:12px">Seu perfil</h2>
+      <button type="button" class="botao botao--secundario botao-guia" data-abrir-guia>${icone('ajuda')} Como o neurOn funciona</button>
       <div data-form-perfil></div>
 
       <h2 style="margin:32px 0 8px">Preferências</h2>
@@ -247,6 +249,7 @@ function abrirDialogoPerfil() {
     if (e.target.closest('[data-fechar]')) dialogo.close();
     if (e.target.closest('[data-sair]')) { dialogo.close(); await sair(); }
     if (e.target.closest('[data-backup]')) baixarBackup();
+    if (e.target.closest('[data-abrir-guia]')) { dialogo.close(); abrirGuia({ comSocial: nuvemAtiva && !getEstado().config.semSocial }); }
   };
   dialogo.onchange = async (e) => {
     if ('restaurar' in e.target.dataset) {

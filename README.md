@@ -29,6 +29,10 @@ No botão com o nome (canto inferior esquerdo): perfil, cores, mascote
 (gato, coelho, lontra, robô, guaxinim ou fantasma), **modo noturno**,
 som/animações, hora do "fechar o dia", **backup** e sair da conta.
 
+Lá também está o botão **Como o neurOn funciona**: um guia com o que cada
+aba faz e, mais discreto, o porquê de ser assim (ex.: por que o Mural só
+abre 2 vezes por dia). Os textos estão em `js/guide.js`.
+
 ### Relógio flutuante
 Na tela Hoje, **Relógio flutuante** abre uma janelinha que fica por cima de
 todas as abas e programas (como um widget), com o tempo até a pausa.
@@ -287,6 +291,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar
 | `js/pixels.js` | Tela Humor (mood pixels: mês e ano) |
 | `js/goals.js` | Dados dos objetivos do dia |
 | `js/goals-screen.js` | Tela Objetivos |
+| `js/guide.js` | Guia "Como o neurOn funciona" (o que cada aba faz e porquê) |
 | `js/rewards.js` | Estrelas, sequência, stickers |
 | `js/collection.js` | Tela Coleção |
 | `js/messages.js` | Frases motivacionais e sugestões de pausa |

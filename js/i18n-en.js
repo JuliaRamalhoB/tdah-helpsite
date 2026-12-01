@@ -316,6 +316,115 @@ export const EXATO = {
   'Esse dia ainda não chegou': 'That day hasn’t come yet',
   'Sticker novo': 'New sticker',
   Mais: 'More', 'Mais telas': 'More screens', Perfil: 'Profile',
+  // ---------- Guia "Como o neurOn funciona" ----------
+  "Mostra o bloco de estudo de agora, quanto tempo falta e o que vem a seguir.":
+    "Shows the study block happening now, how much time is left and what comes next.",
+  "Ao terminar um bloco, marca o check: cada bloco feito vale uma estrela.":
+    "When you finish a block, tick it: every block done is worth a star.",
+  "O mascote estuda com você nos blocos e dorme nas pausas e nos horários livres.":
+    "The mascot studies with you during blocks and sleeps during breaks and free time.",
+  "Nas pausas o site avisa com um som suave ou vibração (liga isso no perfil).":
+    "On breaks the site lets you know with a soft sound or a vibration (turn this on in your profile).",
+  "O Modo foco esconde tudo menos o relógio, e tem botões para marcar as questões que você acerta e erra.":
+    "Focus mode hides everything except the clock, and has buttons to mark the questions you get right and wrong.",
+  "O Relógio flutuante abre uma janelinha que fica por cima das outras abas. Se aumentar a janela, aparecem os botões de questões.":
+    "The floating clock opens a small window that stays on top of your other tabs. Make the window bigger and the question buttons appear.",
+  "No fim do dia, o site pergunta \"como foi o dia?\" (é o que pinta o pixel do Humor).":
+    "At the end of the day, the site asks \"how was the day?\" (that is what colours the Mood pixel).",
+  "Com TDAH, o difícil muitas vezes é saber o que fazer agora. Por isso a tela mostra só o bloco atual e o próximo, em vez do dia inteiro.":
+    "With ADHD, the hard part is often knowing what to do right now. That is why the screen shows only the current block and the next one, instead of the whole day.",
+  "Marcar o check dá uma pequena recompensa na hora, que ajuda a manter o ritmo.":
+    "Ticking a block gives you a small reward straight away, which helps you keep going.",
+  "As pausas fazem parte do plano: descansar no tempo certo ajuda a voltar com foco. O mascote dormindo lembra que nessa hora não é para estudar.":
+    "Breaks are part of the plan: resting at the right time helps you come back focused. The sleeping mascot is a reminder that this is not study time.",
+  "O Modo foco e o relógio flutuante existem para você não precisar trocar de aba (e não se perder no caminho).":
+    "Focus mode and the floating clock exist so you don't have to switch tabs (and get lost on the way).",
+  "Um quadro de cortiça com as metas de cada dia. A sugestão é escolher de 1 a 3.":
+    "A cork board with the goals for each day. We suggest picking 1 to 3.",
+  "Há três tipos: tarefa (feito ou não), número (ex.: ler 15 páginas) e questões, que contam sozinhas pelo contador.":
+    "There are three kinds: task (done or not), number (e.g. read 15 pages) and questions, which count by themselves from the counter.",
+  "Quando cumpre uma meta, ela ganha o carimbo \"conseguiu!\" e aparece com estrela na tela Hoje.":
+    "When you reach a goal it gets the \"done!\" stamp and shows with a star on the Today screen.",
+  "Embaixo dá para ver os últimos 7 dias.":
+    "Below you can see the last 7 days.",
+  "Poucas metas e bem claras são mais fáceis de começar do que uma lista enorme. Por isso a sugestão é 3, no máximo.":
+    "A few clear goals are easier to start than a huge list. That is why we suggest 3 at most.",
+  "Ver as metas cumpridas na semana ajuda a lembrar que você está avançando, mesmo nos dias mais difíceis.":
+    "Seeing the goals you reached this week reminds you that you are making progress, even on the harder days.",
+  "Conta as questões que você faz, por matéria: +1 acertei ou +1 errei.":
+    "Counts the questions you do, by subject: +1 right or +1 wrong.",
+  "Se marcar errado, o botão Desfazer volta atrás.":
+    "If you tap the wrong one, the Undo button takes it back.",
+  "Mostra o total do dia e um gráfico da semana.":
+    "Shows the day's total and a chart for the week.",
+  "Contar com um toque é mais rápido do que anotar num caderno, então dá para fazer sem parar o estudo.":
+    "Counting with one tap is quicker than writing it in a notebook, so you can do it without stopping.",
+  "Os erros também contam: mostram onde vale a pena rever, e não são motivo para desanimar.":
+    "Mistakes count too: they show what is worth revising, and they are no reason to lose heart.",
+  "Um calendário em que cada dia vira um pixel colorido.":
+    "A calendar where each day becomes a coloured pixel.",
+  "Você diz o quanto o dia foi produtivo e como se sentiu. Só tocar, não precisa escrever.":
+    "You say how productive the day was and how you felt. Just tap, no need to write.",
+  "Dá para preencher dias que passaram, mas não dias que ainda não chegaram.":
+    "You can fill in past days, but not days that haven't come yet.",
+  "Com o tempo, o calendário mostra padrões (dias da semana mais difíceis, fases boas) que são difíceis de perceber de cabeça.":
+    "Over time, the calendar shows patterns (harder weekdays, good stretches) that are hard to notice from memory.",
+  "É só tocar porque, no fim do dia, escrever um texto seria mais uma tarefa.":
+    "It is tap-only because, at the end of the day, writing would be one more task.",
+  "É onde você monta a semana: os blocos de estudo de cada dia, com matéria, horário e objetivo, e as pausas.":
+    "This is where you plan the week: each day's study blocks, with subject, time and goal, plus the breaks.",
+  "Dá para editar aqui mesmo ou carregar um arquivo (CSV) pronto.":
+    "You can edit it right here or load a ready-made file (CSV).",
+  "Tudo o que aparece na tela Hoje vem daqui.":
+    "Everything on the Today screen comes from here.",
+  "Decidir o que estudar gasta energia. Com a semana planejada antes, na hora é só seguir.":
+    "Deciding what to study takes energy. With the week planned ahead, in the moment you just follow it.",
+  "Blocos curtos com pausas no meio são mais fáceis de aguentar do que horas seguidas.":
+    "Short blocks with breaks in between are easier to keep up than hours in a row.",
+  "Junta as estrelas dos blocos feitos, os stickers que você vai ganhando e a sequência de dias com algum estudo.":
+    "Gathers the stars from finished blocks, the stickers you earn and your streak of days with some study.",
+  "Qualquer coisa conta para a sequência: um bloco, uma questão ou o pixel do humor.":
+    "Anything counts towards the streak: a block, a question or the mood pixel.",
+  "Recompensas visíveis ajudam a criar o hábito, porque o cérebro com TDAH responde melhor a coisas que se veem logo.":
+    "Visible rewards help build the habit, because the ADHD brain responds better to things it can see right away.",
+  "A sequência conta qualquer coisa de propósito: num dia difícil, fazer um pouco já mantém o ritmo.":
+    "The streak counts anything on purpose: on a hard day, doing a little still keeps the rhythm.",
+  "Mostra quais amigos estão estudando agora.":
+    "Shows which friends are studying right now.",
+  "Para adicionar alguém, troquem o código (está no perfil, em \"Convidar amigos\").":
+    "To add someone, swap codes (it's in your profile, under \"Invite friends\").",
+  "Novas contas só entram com convite de alguém.":
+    "New accounts can only join with someone's invite.",
+  "Saber que outra pessoa também está estudando agora ajuda a começar (é como estudar ao lado de alguém).":
+    "Knowing someone else is studying right now helps you start (it's like studying next to someone).",
+  "Só por convite para o site ficar um lugar pequeno e seguro, só com gente que você conhece.":
+    "Invite-only so the site stays a small, safe place, with only people you know.",
+  "Se não quiser aparecer, desliga \"Mostrar aos amigos quando estou estudando\" ou liga o Modo sem social no perfil.":
+    "If you don't want to show up, turn off \"Show friends when I’m studying\" or turn on No-social mode in your profile.",
+  "Um mural onde você e os amigos contam como foi o estudo, e reagem com carinhas de mascote ou com texto.":
+    "A wall where you and your friends share how studying went, and react with mascot faces or with text.",
+  "Ao publicar, dá para mostrar o que fez hoje (tempo de estudo, blocos e questões).":
+    "When you post, you can show what you did today (study time, blocks and questions).",
+  "Publicar está sempre liberado. Já ver o mural só abre 2 vezes por dia, por 10 minutos: uma quando você faz metade dos blocos do dia, e outra na hora do \"como foi o dia\".":
+    "Posting is always open. Seeing the wall only opens twice a day, for 10 minutes: once when you finish half of the day's blocks, and again at \"how was the day?\" time.",
+  "O mural não fica aberto o dia todo para não virar distração: rolar um feed é fácil de começar e difícil de parar.":
+    "The wall isn't open all day so it doesn't become a distraction: scrolling a feed is easy to start and hard to stop.",
+  "Abrir só depois de metade dos blocos faz do mural uma recompensa pelo esforço, e não uma fuga do estudo.":
+    "Opening only after half of the blocks makes the wall a reward for your effort, not an escape from studying.",
+  "Os 10 minutos dão tempo para ver e responder, sem roubar o resto do dia.":
+    "10 minutes is enough to look and reply, without eating into the rest of the day.",
+  "O neurOn foi pensado para quem tem TDAH: menos decisões na hora, recompensas pequenas e frequentes, e nada que puxe a atenção para fora do estudo.":
+    "neurOn was made for people with ADHD: fewer decisions in the moment, small and frequent rewards, and nothing that pulls your attention away from studying.",
+  "As suas informações ficam guardadas neste navegador e, com conta, também na nuvem. Vale baixar um backup de vez em quando.":
+    "Your information is saved in this browser and, with an account, in the cloud too. It's worth downloading a backup now and then.",
+  "Como o neurOn funciona":
+    "How neurOn works",
+  "Toque numa aba para ver o que ela faz e por que é assim.":
+    "Tap a tab to see what it does and why it works that way.",
+  "Por que é assim":
+    "Why it works this way",
+  "A ideia geral":
+    "The big idea",
 };
 
 // Traduz se souber; senão devolve igual.

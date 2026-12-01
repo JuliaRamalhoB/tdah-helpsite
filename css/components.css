@@ -321,3 +321,41 @@ dialog.dialogo::backdrop { background: rgb(58 44 64 / .35); }
   40% { transform: translateY(-14px) rotate(-6deg); }
   100% { transform: translateY(0) rotate(0); }
 }
+
+/* ---------- Guia "Como o neurOn funciona" ---------- */
+.botao-guia { margin-bottom: 22px; }
+dialog.dialogo-guia { width: min(94vw, 660px); }
+.guia-lista { display: grid; gap: 10px; }
+.guia-item {
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-m);
+  padding: 0 16px;
+  background: var(--papel);
+}
+.guia-item summary {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 0;
+  font-weight: 700; font-size: 1.05rem;
+  cursor: pointer; list-style: none;
+}
+.guia-item summary::-webkit-details-marker { display: none; }
+.guia-item summary svg { width: 22px; height: 22px; flex: none; color: var(--acento-tinta); }
+.guia-item summary::after {
+  content: ''; margin-left: auto; width: 8px; height: 8px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform .2s; opacity: .5;
+}
+.guia-item[open] summary::after { transform: rotate(-135deg); }
+.guia-faz { margin: 0 0 14px; padding-left: 20px; line-height: 1.55; }
+.guia-faz li + li { margin-top: 6px; }
+/* O "porquê": mais pequeno e discreto, separado por uma linha. */
+.guia-porque {
+  margin: 0 0 16px; padding-top: 12px;
+  border-top: 1px dashed var(--linha);
+  color: var(--tinta-suave); font-size: .88rem; line-height: 1.55;
+}
+.guia-porque p { margin: 0 0 6px; }
+.guia-porque-titulo {
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8;
+}
+.guia-geral { margin-top: 22px; border-top: 0; padding-top: 0; }

@@ -66,6 +66,7 @@ const ICONES = {
   amigos: `<circle cx="9" cy="9" r="3.5"/><path d="M3 19.5c.9-3 3.1-4.6 6-4.6s5.1 1.6 6 4.6"/><circle cx="16.5" cy="7.5" r="2.8"/><path d="M16 12.6c2.4 0 4.2 1.3 5 3.9"/>`,
   menu: `<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>`,
   mural: `<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7 8.5h6M7 12h10M7 15.5h4"/><path d="M15.5 15.2l1.3 1.3 2.2-2.6"/>`,
+  ajuda: `<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2h.01"/>`,
   perfil: `<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.3-3.6 4-5.3 7.5-5.3s6.2 1.7 7.5 5.3"/>`,
 };
 
