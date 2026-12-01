@@ -331,8 +331,8 @@ export const EXATO = {
     "The floating clock opens a small window that stays on top of your other tabs. Make the window bigger and the question buttons appear.",
   "No fim do dia, o site pergunta \"como foi o dia?\" (é o que pinta o pixel do Humor).":
     "At the end of the day, the site asks \"how was the day?\" (that is what colours the Mood pixel).",
-  "Com TDAH, o difícil muitas vezes é saber o que fazer agora. Por isso a tela mostra só o bloco atual e o próximo, em vez do dia inteiro.":
-    "With ADHD, the hard part is often knowing what to do right now. That is why the screen shows only the current block and the next one, instead of the whole day.",
+  "Muitas vezes o mais difícil é saber por onde começar. Por isso a tela mostra só o bloco atual e o próximo, em vez do dia inteiro.":
+    "Often the hardest part is knowing where to start. That is why the screen shows only the current block and the next one, instead of the whole day.",
   "Marcar o check dá uma pequena recompensa na hora, que ajuda a manter o ritmo.":
     "Ticking a block gives you a small reward straight away, which helps you keep going.",
   "As pausas fazem parte do plano: descansar no tempo certo ajuda a voltar com foco. O mascote dormindo lembra que nessa hora não é para estudar.":
@@ -385,8 +385,8 @@ export const EXATO = {
     "Gathers the stars from finished blocks, the stickers you earn and your streak of days with some study.",
   "Qualquer coisa conta para a sequência: um bloco, uma questão ou o pixel do humor.":
     "Anything counts towards the streak: a block, a question or the mood pixel.",
-  "Recompensas visíveis ajudam a criar o hábito, porque o cérebro com TDAH responde melhor a coisas que se veem logo.":
-    "Visible rewards help build the habit, because the ADHD brain responds better to things it can see right away.",
+  "Recompensas que se veem na hora ajudam a criar o hábito e dão vontade de voltar no dia seguinte.":
+    "Rewards you can see straight away help build the habit and make you want to come back the next day.",
   "A sequência conta qualquer coisa de propósito: num dia difícil, fazer um pouco já mantém o ritmo.":
     "The streak counts anything on purpose: on a hard day, doing a little still keeps the rhythm.",
   "Mostra quais amigos estão estudando agora.":
@@ -413,8 +413,8 @@ export const EXATO = {
     "Opening only after half of the blocks makes the wall a reward for your effort, not an escape from studying.",
   "Os 10 minutos dão tempo para ver e responder, sem roubar o resto do dia.":
     "10 minutes is enough to look and reply, without eating into the rest of the day.",
-  "O neurOn foi pensado para quem tem TDAH: menos decisões na hora, recompensas pequenas e frequentes, e nada que puxe a atenção para fora do estudo.":
-    "neurOn was made for people with ADHD: fewer decisions in the moment, small and frequent rewards, and nothing that pulls your attention away from studying.",
+  "O neurOn foi pensado para ajudar a focar e a vencer a procrastinação: menos decisões na hora, recompensas pequenas e frequentes, e nada que puxe a atenção para fora do estudo.":
+    "neurOn was made to help you focus and beat procrastination: fewer decisions in the moment, small and frequent rewards, and nothing that pulls your attention away from studying.",
   "As suas informações ficam guardadas neste navegador e, com conta, também na nuvem. Vale baixar um backup de vez em quando.":
     "Your information is saved in this browser and, with an account, in the cloud too. It's worth downloading a backup now and then.",
   "Como o neurOn funciona":

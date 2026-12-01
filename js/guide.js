@@ -25,7 +25,7 @@ const SECOES = [
       'No fim do dia, o site pergunta "como foi o dia?" (é o que pinta o pixel do Humor).',
     ],
     porque: [
-      'Com TDAH, o difícil muitas vezes é saber o que fazer agora. Por isso a tela mostra só o bloco atual e o próximo, em vez do dia inteiro.',
+      'Muitas vezes o mais difícil é saber por onde começar. Por isso a tela mostra só o bloco atual e o próximo, em vez do dia inteiro.',
       'Marcar o check dá uma pequena recompensa na hora, que ajuda a manter o ritmo.',
       'As pausas fazem parte do plano: descansar no tempo certo ajuda a voltar com foco. O mascote dormindo lembra que nessa hora não é para estudar.',
       'O Modo foco e o relógio flutuante existem para você não precisar trocar de aba (e não se perder no caminho).',
@@ -87,7 +87,7 @@ const SECOES = [
       'Qualquer coisa conta para a sequência: um bloco, uma questão ou o pixel do humor.',
     ],
     porque: [
-      'Recompensas visíveis ajudam a criar o hábito, porque o cérebro com TDAH responde melhor a coisas que se veem logo.',
+      'Recompensas que se veem na hora ajudam a criar o hábito e dão vontade de voltar no dia seguinte.',
       'A sequência conta qualquer coisa de propósito: num dia difícil, fazer um pouco já mantém o ritmo.',
     ],
   },
@@ -120,7 +120,7 @@ const SECOES = [
 ];
 
 const PORQUE_GERAL = [
-  'O neurOn foi pensado para quem tem TDAH: menos decisões na hora, recompensas pequenas e frequentes, e nada que puxe a atenção para fora do estudo.',
+  'O neurOn foi pensado para ajudar a focar e a vencer a procrastinação: menos decisões na hora, recompensas pequenas e frequentes, e nada que puxe a atenção para fora do estudo.',
   'As suas informações ficam guardadas neste navegador e, com conta, também na nuvem. Vale baixar um backup de vez em quando.',
 ];
 
