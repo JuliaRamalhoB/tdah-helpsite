@@ -230,6 +230,13 @@
   pointer-events: none;
 }
 .toast.visivel { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+.toast.com-acao { display: flex; align-items: center; gap: 14px; pointer-events: auto; padding-right: 10px; }
+.toast-acao {
+  border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  background: var(--branco); color: var(--tinta);
+  font: inherit; font-weight: 600;
+}
+.toast-acao:hover { filter: brightness(.92); }
 @media (max-width: 760px) { .toast { bottom: 96px; } }
 
 /* ---------- Diálogo (perfil) ---------- */

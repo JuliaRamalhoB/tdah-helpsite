@@ -124,7 +124,10 @@ export const EXATO = {
   'o JSON tem algum erro de formatação (talvez uma vírgula ou aspa a mais/a menos).': 'the JSON has a formatting error (maybe a comma or quote too many/too few).',
   'Isto troca o cronograma atual pelo do arquivo. O que você já marcou fica guardado. Continuar?':
     'This replaces the current schedule with the file’s. What you’ve already ticked is kept. Continue?',
-  'Apagar este bloco?': 'Delete this block?',
+  'Selecionar': 'Select', 'Marcar todos': 'Select all', 'Apagar selecionados': 'Delete selected',
+  'Apagar o cronograma inteiro': 'Delete the whole schedule',
+  'Bloco apagado': 'Block deleted', 'Cronograma apagado': 'Schedule deleted', '1 bloco apagado': '1 block deleted',
+  'Desfazer': 'Undo', 'Blocos de volta': 'Blocks restored', 'O cronograma já está vazio.': 'The schedule is already empty.',
 
   // ---------- Objetivos ----------
   'Novo objetivo': 'New goal', 'Adicionar objetivo': 'Add goal', 'Ideias rápidas:': 'Quick ideas:',
@@ -474,6 +477,9 @@ export const PADROES = [
   [/^Blocos de (.+)$/, (d) => `${tr(d)} blocks`],
   [/^(Segunda|Terça|Quarta|Quinta|Sexta|Sábado|Domingo) \(toda semana\)$/, (d) => `${DIAS[d]} (every week)`],
   [/^Editar bloco das (\d\d:\d\d)$/, (h) => `Edit the ${h} block`],
+  [/^Apagar selecionados \((\d+)\)$/, (n) => `Delete selected (${n})`],
+  [/^(\d+) blocos apagados$/, (n) => `${n} blocks deleted`],
+  [/^Selecionar bloco das (\d\d:\d\d)$/, (h) => `Select the ${h} block`],
   [/^Apagar bloco das (\d\d:\d\d)$/, (h) => `Delete the ${h} block`],
   [/^Pronto! (\d+) blocos importados\.$/, (n) => `Done! ${n} blocks imported.`],
   [/^…e mais (\d+)\.$/, (n) => `…and ${n} more.`],

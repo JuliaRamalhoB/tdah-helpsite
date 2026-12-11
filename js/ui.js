@@ -16,12 +16,30 @@ export function esc(texto) {
 }
 
 let temporizadorToast = null;
-export function toast(mensagem, duracaoMs = 2600) {
+// acao (opcional): { rotulo: 'Desfazer', aoClicar: () => {...} } mostra um
+// botão dentro do aviso (ex.: desfazer um apagar, sem pedir confirmação antes).
+export function toast(mensagem, duracaoMs = 2600, acao = null) {
   const el = document.getElementById('toast');
-  el.textContent = mensagem;
+  el.textContent = '';
+  const texto = document.createElement('span');
+  texto.textContent = mensagem;
+  el.append(texto);
+  el.classList.toggle('com-acao', Boolean(acao));
+  if (acao) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'toast-acao';
+    botao.textContent = acao.rotulo;
+    botao.addEventListener('click', () => {
+      clearTimeout(temporizadorToast);
+      el.classList.remove('visivel', 'com-acao');
+      acao.aoClicar();
+    }, { once: true });
+    el.append(botao);
+  }
   el.classList.add('visivel');
   clearTimeout(temporizadorToast);
-  temporizadorToast = setTimeout(() => el.classList.remove('visivel'), duracaoMs);
+  temporizadorToast = setTimeout(() => el.classList.remove('visivel', 'com-acao'), duracaoMs);
 }
 
 export function reduzirMovimento() {

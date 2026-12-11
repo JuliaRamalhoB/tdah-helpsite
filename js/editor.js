@@ -21,6 +21,8 @@ export function montarCronograma(el) {
   // Começa no dia da semana de hoje: é o mais provável de querer mexer.
   let aba = weekdayKey();
   let editandoId = null; // null = a criar um bloco novo
+  let selecionando = false; // modo "selecionar para apagar vários"
+  const selecionados = new Set();
 
   el.innerHTML = `
     <section>
@@ -60,7 +62,16 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
           <span class="fita fita--manteiga">editar</span>
           <div class="editor-cabecalho">
             <h2 data-titulo></h2>
-            <button type="button" class="botao" data-novo>${icone('mais')} Novo bloco</button>
+            <div class="grupo-botoes">
+              <button type="button" class="botao botao--secundario" data-selecionar>Selecionar</button>
+              <button type="button" class="botao" data-novo>${icone('mais')} Novo bloco</button>
+            </div>
+          </div>
+          <div class="barra-selecao" data-barra-selecao hidden>
+            <label class="marcar-todos"><input type="checkbox" data-todos> <span>Marcar todos</span></label>
+            <button type="button" class="botao" data-apagar-selecionados disabled>Apagar selecionados</button>
+            <button type="button" class="botao botao--fantasma" data-apagar-tudo>Apagar o cronograma inteiro</button>
+            <button type="button" class="botao botao--fantasma" data-sair-selecao>Pronto</button>
           </div>
           <div class="abas" role="tablist" aria-label="Escolher o dia" data-abas></div>
           <form class="form-bloco" data-form hidden novalidate></form>
@@ -74,6 +85,30 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
   const form = $('[data-form]');
 
   // ---------- Abas e lista ----------
+  function blocosDaAba() {
+    const { cronograma } = getEstado();
+    return aba === 'datas'
+      ? cronograma.filter((b) => ehData(b.dia)).sort((a, b) => a.dia.localeCompare(b.dia) || porInicio(a, b))
+      : cronograma.filter((b) => b.dia === aba).sort(porInicio);
+  }
+
+  function desenharBarraSelecao(lista) {
+    const barra = $('[data-barra-selecao]');
+    barra.hidden = !selecionando;
+    $('[data-selecionar]').hidden = selecionando;
+    $('[data-lista]').classList.toggle('selecionando', selecionando);
+    if (!selecionando) return;
+    const n = selecionados.size;
+    const botao = $('[data-apagar-selecionados]');
+    botao.disabled = n === 0;
+    botao.textContent = n ? `Apagar selecionados (${n})` : 'Apagar selecionados';
+    const todos = $('[data-todos]');
+    const marcadosAqui = lista.filter((b) => selecionados.has(b.id)).length;
+    todos.disabled = lista.length === 0;
+    todos.checked = lista.length > 0 && marcadosAqui === lista.length;
+    todos.indeterminate = marcadosAqui > 0 && marcadosAqui < lista.length;
+  }
+
   function desenhar() {
     const { cronograma } = getEstado();
     const contar = (dia) => cronograma.filter((b) => b.dia === dia).length;
@@ -88,9 +123,11 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
 
     $('[data-titulo]').textContent = aba === 'datas' ? 'Datas especiais' : `Blocos de ${NOMES_DIAS[aba]}`;
 
-    const lista = aba === 'datas'
-      ? cronograma.filter((b) => ehData(b.dia)).sort((a, b) => a.dia.localeCompare(b.dia) || porInicio(a, b))
-      : cronograma.filter((b) => b.dia === aba).sort(porInicio);
+    const lista = blocosDaAba();
+    // Seleções de blocos que já não existem não contam.
+    const existentes = new Set(cronograma.map((b) => b.id));
+    for (const id of selecionados) if (!existentes.has(id)) selecionados.delete(id);
+    desenharBarraSelecao(lista);
 
     if (!lista.length) {
       $('[data-lista]').innerHTML = `<li class="suave" style="background:none">
@@ -107,11 +144,13 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
         cabecalho = `<li class="data-grupo">${formatDataCurta(b.dia)}</li>`;
       }
       const titulo = b.tipo === 'pausa' ? 'Pausa' : esc(b.materia);
+      const marcado = selecionados.has(b.id);
       return `${cabecalho}
-        <li class="${b.tipo === 'pausa' ? 'e-pausa' : ''}">
+        <li class="${b.tipo === 'pausa' ? 'e-pausa' : ''}${marcado ? ' marcado' : ''}" ${selecionando ? `data-alternar="${b.id}"` : ''}>
+          ${selecionando ? `<input type="checkbox" class="caixa-selecao" data-caixa="${b.id}" ${marcado ? 'checked' : ''} aria-label="Selecionar bloco das ${b.inicio}">` : ''}
           <span class="hora">${b.inicio}–${b.fim}</span>
           <span class="texto"><strong>${titulo}</strong>${b.objetivo ? `<span>${esc(b.objetivo)}</span>` : ''}</span>
-          <span class="acoes">
+          <span class="acoes" ${selecionando ? 'hidden' : ''}>
             <button type="button" class="botao botao--fantasma botao--icone" data-editar="${b.id}" aria-label="Editar bloco das ${b.inicio}">${icone('editar')}</button>
             <button type="button" class="botao botao--fantasma botao--icone" data-apagar="${b.id}" aria-label="Apagar bloco das ${b.inicio}">${icone('lixo')}</button>
           </span>
@@ -261,10 +300,71 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
     importarArquivo(e.dataTransfer.files[0]);
   });
 
+  // ---------- Apagar (sem perguntar: o aviso tem "Desfazer") ----------
+  function apagarBlocos(ids, mensagem) {
+    if (!ids.size) return;
+    const antes = getEstado().cronograma.map((b) => ({ ...b }));
+    atualizar((estado) => { estado.cronograma = estado.cronograma.filter((b) => !ids.has(b.id)); });
+    for (const id of ids) selecionados.delete(id);
+    fecharForm();
+    desenhar();
+    atualizarRelogioAgora();
+    toast(mensagem, 6000, {
+      rotulo: 'Desfazer',
+      aoClicar: () => {
+        atualizar((estado) => { estado.cronograma = antes; });
+        desenhar();
+        atualizarRelogioAgora();
+        toast('Blocos de volta');
+      },
+    });
+  }
+
+  function sairSelecao() {
+    selecionando = false;
+    selecionados.clear();
+    desenhar();
+  }
+
+  // Caixinhas e linha inteira clicável no modo de seleção.
+  el.addEventListener('change', (e) => {
+    if (e.target.matches('[data-todos]')) {
+      for (const b of blocosDaAba()) {
+        if (e.target.checked) selecionados.add(b.id); else selecionados.delete(b.id);
+      }
+      desenhar();
+    } else if (e.target.dataset.caixa) {
+      const id = e.target.dataset.caixa;
+      if (e.target.checked) selecionados.add(id); else selecionados.delete(id);
+      desenhar();
+    }
+  });
+
   // ---------- Cliques gerais ----------
   el.addEventListener('click', (e) => {
+    const linha = e.target.closest('[data-alternar]');
+    if (linha && !e.target.closest('input')) {
+      const id = linha.dataset.alternar;
+      if (selecionados.has(id)) selecionados.delete(id); else selecionados.add(id);
+      desenhar();
+      return;
+    }
     const alvo = e.target.closest('button');
     if (!alvo) return;
+
+    if ('selecionar' in alvo.dataset) { selecionando = true; fecharForm(); desenhar(); return; }
+    if ('sairSelecao' in alvo.dataset) { sairSelecao(); return; }
+    if ('apagarSelecionados' in alvo.dataset) {
+      const n = selecionados.size;
+      apagarBlocos(new Set(selecionados), n === 1 ? '1 bloco apagado' : `${n} blocos apagados`);
+      return;
+    }
+    if ('apagarTudo' in alvo.dataset) {
+      const todos = getEstado().cronograma;
+      if (!todos.length) { toast('O cronograma já está vazio.'); return; }
+      apagarBlocos(new Set(todos.map((b) => b.id)), 'Cronograma apagado');
+      return;
+    }
 
     if (alvo.dataset.aba) { aba = alvo.dataset.aba; fecharForm(); desenhar(); return; }
     if ('novo' in alvo.dataset) { abrirForm(null); return; }
@@ -281,11 +381,7 @@ seg,14:50,15:00,pausa,,Beber água e alongar</code>
       return;
     }
     if (alvo.dataset.apagar) {
-      if (!confirm(t('Apagar este bloco?'))) return;
-      atualizar((estado) => { estado.cronograma = estado.cronograma.filter((b) => b.id !== alvo.dataset.apagar); });
-      fecharForm();
-      desenhar();
-      atualizarRelogioAgora();
+      apagarBlocos(new Set([alvo.dataset.apagar]), 'Bloco apagado');
     }
   });
 
